@@ -482,6 +482,8 @@ function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;retu
 var WA_NUMBER='918433601798';
 var WA_MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function waLink(text){return WA_MOBILE?'whatsapp://send?phone='+WA_NUMBER+'&text='+encodeURIComponent(text):'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);}
+/* wa-direct-v2: on mobile navigate in the click handler itself so iOS opens the WhatsApp app directly, no api.whatsapp.com interstitial */
+function waOpen(text){window.location.href='whatsapp://send?phone='+WA_NUMBER+'&text='+encodeURIComponent(text);}
 function memoText(){
   var rule='━━━━━━━━━━━━━━━',lines=['🟠 *SHAWARMA WAY*',rule,'      *ORDER MEMO*',rule,''],i=0;
   Object.keys(tray).forEach(function(k){var c=tray[k];i++;
@@ -513,7 +515,7 @@ function memoHTML(){
     '</div>'+
     '<p class="memo-to">Sends on WhatsApp to <b>+91 84336 01798</b></p></div>';
 }
-function refreshWa(){$('waOrder').href=waLink(memoText());}
+function refreshWa(){$('waOrder').href=waLink(memoText());if(WA_MOBILE)$('waOrder').removeAttribute('target');}
 /* marquees + outline */
 function fillTrack(id,words){
   var half=words.map(function(w){return '<span>'+w+' &nbsp;<i>◆</i></span>';}).join('');
@@ -659,14 +661,16 @@ function renderTray(){
 }
 function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
-$('waOrder').addEventListener('click',function(){refreshWa();if(WA_MOBILE)$('waOrder').removeAttribute('target');toast('Opening WhatsApp — order memo ready');});
+$('waOrder').addEventListener('click',function(e){toast('Opening WhatsApp — order memo ready');if(WA_MOBILE){e.preventDefault();waOpen(memoText());}else{refreshWa();}});
 document.addEventListener('input',function(e){
   if(e.target.id==='memoName'){memoName=e.target.value;refreshWa();}
   else if(e.target.id==='memoAddr'){memoAddr=e.target.value;refreshWa();}
 });
 document.querySelectorAll('[data-wa-generic]').forEach(function(a){
+  var genericText='🟠 *SHAWARMA WAY*\n━━━━━━━━━━━━━━━\n      *ORDER MEMO*\n━━━━━━━━━━━━━━━\n\nHi! I want to place an order.\n\n*Name:* \n*Address:* ';
   if(WA_MOBILE)a.removeAttribute('target');
-  a.href=waLink('🟠 *SHAWARMA WAY*\n━━━━━━━━━━━━━━━\n      *ORDER MEMO*\n━━━━━━━━━━━━━━━\n\nHi! I want to place an order.\n\n*Name:* \n*Address:* ');
+  a.href=waLink(genericText);
+  a.addEventListener('click',function(e){if(WA_MOBILE){e.preventDefault();waOpen(genericText);}});
 });
 $('copyOrder').addEventListener('click',function(){
   var text=memoText().replace(/\*/g,'');
