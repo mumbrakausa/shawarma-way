@@ -481,9 +481,8 @@ function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;retu
 /* WhatsApp order memo — website style */
 var WA_NUMBER='918433601798';
 var WA_MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-function waLink(text){return WA_MOBILE?'whatsapp://send?phone='+WA_NUMBER+'&text='+encodeURIComponent(text):'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);}
-/* wa-direct-v2: on mobile navigate in the click handler itself so iOS opens the WhatsApp app directly, no api.whatsapp.com interstitial */
-function waOpen(text){window.location.href='whatsapp://send?phone='+WA_NUMBER+'&text='+encodeURIComponent(text);}
+/* wa-universal-v3: always use the https://wa.me universal link (custom scheme is invalid on iOS Safari); same-tab on mobile helps the universal link open the app */
+function waLink(text){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);}
 function memoText(){
   var rule='━━━━━━━━━━━━━━━',lines=['🟠 *SHAWARMA WAY*',rule,'      *ORDER MEMO*',rule,''],i=0;
   Object.keys(tray).forEach(function(k){var c=tray[k];i++;
@@ -661,7 +660,7 @@ function renderTray(){
 }
 function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
-$('waOrder').addEventListener('click',function(e){toast('Opening WhatsApp — order memo ready');if(WA_MOBILE){e.preventDefault();waOpen(memoText());}else{refreshWa();}});
+$('waOrder').addEventListener('click',function(){toast('Opening WhatsApp — order memo ready');refreshWa();});
 document.addEventListener('input',function(e){
   if(e.target.id==='memoName'){memoName=e.target.value;refreshWa();}
   else if(e.target.id==='memoAddr'){memoAddr=e.target.value;refreshWa();}
@@ -670,7 +669,6 @@ document.querySelectorAll('[data-wa-generic]').forEach(function(a){
   var genericText='🟠 *SHAWARMA WAY*\n━━━━━━━━━━━━━━━\n      *ORDER MEMO*\n━━━━━━━━━━━━━━━\n\nHi! I want to place an order.\n\n*Name:* \n*Address:* ';
   if(WA_MOBILE)a.removeAttribute('target');
   a.href=waLink(genericText);
-  a.addEventListener('click',function(e){if(WA_MOBILE){e.preventDefault();waOpen(genericText);}});
 });
 $('copyOrder').addEventListener('click',function(){
   var text=memoText().replace(/\*/g,'');
