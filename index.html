@@ -480,7 +480,8 @@ function trayCount(){var n=0;for(var k in tray)n+=tray[k].qty;return n;}
 function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;return t;}
 /* WhatsApp order memo — website style */
 var WA_NUMBER='918433601798';
-function waLink(text){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);}
+var WA_MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function waLink(text){return WA_MOBILE?'whatsapp://send?phone='+WA_NUMBER+'&text='+encodeURIComponent(text):'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);}
 function memoText(){
   var rule='━━━━━━━━━━━━━━━',lines=['🟠 *SHAWARMA WAY*',rule,'      *ORDER MEMO*',rule,''],i=0;
   Object.keys(tray).forEach(function(k){var c=tray[k];i++;
@@ -658,12 +659,13 @@ function renderTray(){
 }
 function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
-$('waOrder').addEventListener('click',function(){refreshWa();toast('Opening WhatsApp — order memo ready');});
+$('waOrder').addEventListener('click',function(){refreshWa();if(WA_MOBILE)$('waOrder').removeAttribute('target');toast('Opening WhatsApp — order memo ready');});
 document.addEventListener('input',function(e){
   if(e.target.id==='memoName'){memoName=e.target.value;refreshWa();}
   else if(e.target.id==='memoAddr'){memoAddr=e.target.value;refreshWa();}
 });
 document.querySelectorAll('[data-wa-generic]').forEach(function(a){
+  if(WA_MOBILE)a.removeAttribute('target');
   a.href=waLink('🟠 *SHAWARMA WAY*\n━━━━━━━━━━━━━━━\n      *ORDER MEMO*\n━━━━━━━━━━━━━━━\n\nHi! I want to place an order.\n\n*Name:* \n*Address:* ');
 });
 $('copyOrder').addEventListener('click',function(){
