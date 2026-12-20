@@ -67,9 +67,9 @@ header.shrunk .nav{padding:9px 0}
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 560px at 82% 30%,rgba(255,106,0,.28),transparent 62%),radial-gradient(700px 500px at 8% 90%,rgba(255,168,18,.14),transparent 60%),linear-gradient(180deg,#140b04,var(--bg) 78%)}
 #embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .hero-outline{position:absolute;left:0;right:0;top:6%;z-index:0;overflow:hidden;pointer-events:none;opacity:.16}
-.hero-outline .track{display:flex;width:max-content;animation:slideLeft 30s linear infinite;font-family:'Anton',sans-serif;font-size:clamp(110px,17vw,240px);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--amber);white-space:nowrap}
+.hero-outline .track{display:flex;width:max-content;will-change:transform;animation:slideLeft 30s linear infinite;font-family:'Anton',sans-serif;font-size:clamp(110px,17vw,240px);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--amber);white-space:nowrap}
 .hero-outline .track span{padding-right:.35em}
-@keyframes slideLeft{to{transform:translateX(-50%)}}
+@keyframes slideLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:74px 0 92px;min-height:calc(100svh - 82px)}
 .rise{opacity:0;transform:translateY(44px);animation:riseIn .9s cubic-bezier(.2,.9,.25,1) forwards}
 @keyframes riseIn{to{opacity:1;transform:none}}
@@ -120,8 +120,8 @@ header.shrunk .nav{padding:9px 0}
 .marquee-wrap{overflow:hidden;padding:16px 0 20px;margin:-6px 0}
 .marquee{background:linear-gradient(90deg,var(--orange),var(--amber),var(--orange));overflow:hidden;padding:14px 0;transform:rotate(-1.1deg) scale(1.02);box-shadow:0 18px 44px rgba(255,120,0,.25);position:relative;z-index:5}
 .marquee.rev{background:#1c0e00;border-block:2px solid var(--amber);transform:rotate(1deg) scale(1.02);margin-top:-8px}
-.marquee-track{display:flex;width:max-content;animation:slideLeft 26s linear infinite;font-family:'Anton',sans-serif;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:#1c0e00;white-space:nowrap}
-.marquee.rev .marquee-track{animation:slideRight 32s linear infinite;color:var(--amber2)}
+.marquee-track{display:flex;width:max-content;will-change:transform;animation:slideLeft 22s linear infinite;font-family:'Anton',sans-serif;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:#1c0e00;white-space:nowrap}
+.marquee.rev .marquee-track{animation:slideRight 26s linear infinite;color:var(--amber2)}
 .marquee-track span{padding:0 24px}
 .marquee-track i{font-style:normal;opacity:.55;font-size:14px;vertical-align:3px}
 @keyframes slideRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
@@ -173,7 +173,7 @@ section{padding:92px 0}
 .size-card:nth-child(2){animation-delay:1s}.size-card:nth-child(3){animation-delay:2s}
 .size-card b{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;color:var(--amber);display:block;line-height:1.1}
 .size-card span{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.scroll-line{position:absolute;z-index:2;left:0;bottom:26px;font-family:'Anton',sans-serif;font-size:clamp(44px,7vw,84px);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.6px rgba(255,197,61,.65);will-change:transform;pointer-events:none}
+.scroll-line{position:absolute;z-index:2;left:0;bottom:26px;display:flex;width:max-content;animation:slideLeft 16s linear infinite;font-family:'Anton',sans-serif;font-size:clamp(44px,7vw,84px);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.6px rgba(255,197,61,.65);will-change:transform;pointer-events:none}
 /* MENU */
 .menu-tools{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;position:sticky;top:76px;z-index:60;background:rgba(10,7,5,.92);backdrop-filter:blur(12px);padding:14px;border:1px solid var(--line);border-radius:24px}
 .search{flex:1;min-width:240px;display:flex;align-items:center;gap:11px;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:0 20px;min-height:52px;transition:border-color .3s}
@@ -338,6 +338,10 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
  .reveal,.reveal-l,.reveal-r,.rise{opacity:1;transform:none}
  .hero h1 .line>span{transform:none}
  #embers{display:none}
+ .marquee-track{animation-duration:22s!important;animation-iteration-count:infinite!important}
+ .marquee.rev .marquee-track{animation-duration:26s!important;animation-iteration-count:infinite!important}
+ .hero-outline .track{animation-duration:30s!important;animation-iteration-count:infinite!important}
+ .scroll-line{animation-duration:16s!important;animation-iteration-count:infinite!important}
 }
 
 /* CHECKOUT */
@@ -561,7 +565,7 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
       <div class="size-card"><b>Rumali</b><span>From ₹120</span></div>
     </div>
   </div>
-  <div class="scroll-line" id="scrollLine" aria-hidden="true">Shawarma Way — Shawarma Way — Shawarma Way —</div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"><span>Shawarma Way — Shawarma Way — Shawarma Way —&nbsp;</span><span>Shawarma Way — Shawarma Way — Shawarma Way —&nbsp;</span></div>
 </section>
 <section id="menu">
   <div class="wrap">
@@ -1260,11 +1264,6 @@ function onScroll(){
       var off=(r.top+r.height/2-vh/2)*parseFloat(el.getAttribute('data-plx'));
       el.style.transform='translateY('+(-off)+'px)';
     });
-    if(spit&&scrollLine){
-      var sr=spit.getBoundingClientRect();
-      var p=(vh-sr.top)/(vh+sr.height);
-      if(p>-0.1&&p<1.1)scrollLine.style.transform='translateX('+((0.5-p)*46)+'%)';
-    }
   }
   ticking=false;
 }
