@@ -341,6 +341,57 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 }
 
 /* CHECKOUT */
+/* CUSTOMER FEATURES */
+.happy-banner{background:linear-gradient(90deg,#e63b2e,#ff6a00,#ffa812);color:#fff;text-align:center;font-weight:900;padding:10px 14px;font-size:14px;letter-spacing:.02em}
+.happy-banner b{background:rgba(0,0,0,.28);padding:3px 10px;border-radius:999px;margin-left:6px;font-variant-numeric:tabular-nums}
+.ref-banner{background:#123d22;color:#b9ffd0;text-align:center;font-weight:800;padding:10px 14px;font-size:14px}
+.rewards{padding:70px 0 30px}
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.reward-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1.5px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.reward-card h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:24px;color:var(--amber);margin-bottom:8px}
+.reward-card p{color:var(--muted);font-size:14.5px;font-weight:600}
+.stamps{display:flex;gap:8px;margin:16px 0}
+.stamp{width:42px;height:42px;border-radius:50%;border:2px dashed rgba(255,168,18,.55);display:grid;place-items:center;font-size:19px;color:var(--faint);background:rgba(0,0,0,.25)}
+.stamp.on{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#160c02;border-style:solid;box-shadow:0 8px 20px rgba(255,150,0,.35)}
+.coupon-box{background:#0d2b18;border:2px dashed #35b558;color:#b9ffd0;border-radius:14px;padding:12px 14px;font-weight:900;margin-top:12px;word-break:break-word}
+.reward-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:#1c0e00;font-weight:900;padding:13px 20px;border-radius:999px;margin-top:14px;box-shadow:0 4px 0 #b96f00;border:0;cursor:pointer;font-size:15px}
+.reward-btn.green{background:#25d366;color:#052e16;box-shadow:0 4px 0 #128c4a}
+.reward-btn.ghost{background:transparent;color:var(--amber2);border:2px solid var(--line);box-shadow:none}
+.reward-btn:disabled{opacity:.45;cursor:not-allowed}
+.reward-input{width:100%;background:#0d0803;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit;font-weight:700;margin-top:10px}
+.ref-link{font-size:13px;color:var(--amber2);font-weight:800;word-break:break-all;margin-top:10px}
+.insta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.insta-card{display:block;background:linear-gradient(150deg,#3a1230,#1a1109 60%);border:1.5px solid rgba(255,120,200,.35);border-radius:22px;padding:24px}
+.insta-card b{font-family:'Anton',sans-serif;font-weight:400;font-size:25px;text-transform:uppercase;display:block}
+.insta-card span{color:var(--muted);font-weight:700;font-size:14px}
+.insta-card em{display:inline-block;margin-top:14px;background:#e63b8f;color:#fff;font-style:normal;font-weight:900;padding:10px 18px;border-radius:999px}
+.checkout-box{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.checkout-box h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:var(--amber);font-size:19px;margin-bottom:10px}
+.checkout-box label{display:block;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px}
+.checkout-box select,.checkout-box input{width:100%;background:#0d0803;border:1.5px solid var(--line);border-radius:11px;color:var(--ink);padding:11px 12px;font:inherit;font-weight:700}
+.addr-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.addr-chip{border:1.5px solid var(--line);color:var(--amber2);border-radius:999px;padding:7px 12px;font-weight:800;font-size:12.5px;background:rgba(255,168,18,.08)}
+.bill-lines{font-size:14px;font-weight:700;color:var(--muted);margin-top:12px}
+.bill-lines div{display:flex;justify-content:space-between;padding:3px 0}
+.bill-lines .free{color:#5ee38a}.bill-lines .disc{color:#5ee38a}
+.ci .custom{color:var(--amber2);font-size:12.5px;font-weight:700;display:block;margin-top:2px}
+.modal-wrap{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+.modal-wrap.on{display:flex}
+.modal-card{background:linear-gradient(170deg,var(--panel2),#140c05);border:1.5px solid var(--line);border-radius:26px 26px 0 0;width:min(560px,100%);max-height:92dvh;overflow-y:auto;padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px));animation:popIn .45s cubic-bezier(.2,1.3,.35,1) both}
+@media(min-width:640px){.modal-wrap{align-items:center}.modal-card{border-radius:26px}}
+.modal-card h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:27px;color:var(--amber)}
+.modal-card .sub{color:var(--muted);font-weight:700;font-size:14px;margin:4px 0 14px}
+.addon{display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.28);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;font-weight:800;cursor:pointer}
+.addon input{width:20px;height:20px;accent-color:var(--amber)}
+.addon b{margin-left:auto;color:var(--amber)}
+.spice-row{display:flex;gap:8px;margin:6px 0 14px}
+.spice-btn{flex:1;border:2px solid var(--line);border-radius:999px;padding:11px 6px;font-weight:900;color:var(--muted)}
+.spice-btn.sel{background:var(--red);border-color:var(--red);color:#fff}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
+.modal-actions .reward-btn{flex:1;margin-top:0}
+.wheel{width:230px;height:230px;border-radius:50%;margin:18px auto;border:10px solid var(--amber);background:conic-gradient(#e63b2e 0 60deg,#ffa812 60deg 120deg,#35b558 120deg 180deg,#7b4dff 180deg 240deg,#ff6a00 240deg 300deg,#ffc53d 300deg 360deg);display:grid;place-items:center;transition:transform 4s cubic-bezier(.12,.8,.16,1);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.wheel span{background:#160c02;color:var(--amber2);font-family:'Anton',sans-serif;text-transform:uppercase;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;font-size:16px;padding:8px}
+.spin-result{text-align:center;font-weight:900;font-size:18px;color:#5ee38a;min-height:28px}
 </style>
 </head>
 <body>
@@ -363,6 +414,8 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
     </button>
   </div>
 </header>
+<div class="happy-banner" id="happyBanner">🔥 Happy Hours Flash Sale <span id="happyText">Evening Rush Deal</span><b id="happyTimer">--:--:--</b></div>
+<div class="ref-banner" id="refBanner" hidden></div>
 <main id="top">
 <div class="hero">
   <canvas id="embers" aria-hidden="true"></canvas>
@@ -443,6 +496,65 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
     <div id="menuList"></div>
   </div>
 </section>
+
+<section class="rewards" id="rewards">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-pill">Customer Rewards</span>
+      <h2>Loyalty, Referral<br><span class="amber">&amp; Free Shawarma</span></h2>
+      <p>Har order par stamp, dost ko refer karo, spin wheel ghumao — sab isi phone par save hota hai.</p>
+    </div>
+    <div class="reward-grid">
+      <div class="reward-card">
+        <h3>🎟️ Loyalty Stamp Card</h3>
+        <p><b>Buy 5, Get 1 Free</b> Classic Shawarma. Har WhatsApp order par 1 stamp milega.</p>
+        <div class="stamps" id="stampRow"></div>
+        <p id="loyaltyText"></p>
+        <div class="coupon-box" id="loyaltyCoupon" hidden></div>
+      </div>
+      <div class="reward-card">
+        <h3>👥 Refer &amp; Earn ₹50</h3>
+        <p>Apna referral link dost ko bhejo. Dost ₹399+ ka pehla order kare to <b>dono ko ₹50 off</b> next order par.</p>
+        <input class="reward-input" id="refName" placeholder="Apna naam ya mobile number" aria-label="Name or mobile for referral code">
+        <button type="button" class="reward-btn ghost" id="refGen">Mera Referral Code Banao</button>
+        <div class="ref-link" id="refLinkText"></div>
+        <a class="reward-btn green" id="refShare" href="#" target="_blank" rel="noopener">WhatsApp Par Share Karo</a>
+        <button type="button" class="reward-btn" id="refCopy">Link Copy Karo</button>
+      </div>
+      <div class="reward-card">
+        <h3>🔁 1-Tap Reorder</h3>
+        <p>Last meal ek tap mein wapas tray mein. Menu scroll karne ki tension khatam.</p>
+        <p id="lastOrderText" style="margin-top:10px"></p>
+        <button type="button" class="reward-btn" id="reorderBtn">Reorder Last Meal</button>
+      </div>
+      <div class="reward-card">
+        <h3>🎡 Spin The Wheel</h3>
+        <p>Tray ₹399+ ho to spin karo — Free Fries, ₹30 off aur offers jeeto.</p>
+        <div class="coupon-box" id="spinCoupon" hidden></div>
+        <button type="button" class="reward-btn" id="spinOpen">Spin Karo</button>
+      </div>
+      <div class="reward-card">
+        <h3>⭐ Google Review</h3>
+        <p>Khana kaisa laga? Google par 5-star review do, Mumbra mein hum aur upar aayenge.</p>
+        <a class="reward-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shawarma+Way+Mumbra" target="_blank" rel="noopener">Google Par Review Do ⭐</a>
+      </div>
+      <div class="reward-card">
+        <h3>⏰ Happy Hours</h3>
+        <p>Evening Rush Deal roz shaam ko. Timer khatam hone se pehle order karo.</p>
+        <p style="margin-top:12px;font-size:22px;color:var(--amber)"><b id="happyTimer2">--:--:--</b></p>
+      </div>
+    </div>
+    <div class="sec-head reveal" style="margin-top:56px">
+      <span class="sec-pill">Watch &amp; Order</span>
+      <h2>Instagram <span class="amber">Reels</span></h2>
+      <p>Reels dekho, phir seedha order karo.</p>
+    </div>
+    <div class="insta-grid">
+      <a class="insta-card" href="https://www.instagram.com/shawarmaaway/" target="_blank" rel="noopener"><b>📸 @shawarmaaway</b><span>Trending reels, offers aur fresh shawarma videos.</span><br><em>Watch &amp; Order →</em></a>
+      <a class="insta-card" href="https://www.instagram.com/shawarma_way_2/" target="_blank" rel="noopener"><b>📸 @shawarma_way_2</b><span>Daily reels, combos aur kitchen moments.</span><br><em>Watch &amp; Order →</em></a>
+    </div>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -520,6 +632,36 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 </aside>
 <button class="mobile-tray" id="mobileTray"><span id="mobileTrayTxt">View Tray</span><span id="mobileTrayAmt">₹0 →</span></button>
 <div class="toast" id="toast" role="status"></div>
+
+<div class="modal-wrap" id="customModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-label="Customize your shawarma">
+    <h3 id="customTitle">Customize</h3>
+    <p class="sub" id="customSub"></p>
+    <div id="addonList"></div>
+    <label style="font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--muted)">Spicy Level</label>
+    <div class="spice-row" id="spiceRow">
+      <button type="button" class="spice-btn" data-spice="Mild">🌶️ Mild</button>
+      <button type="button" class="spice-btn sel" data-spice="Medium">🌶️🌶️ Medium</button>
+      <button type="button" class="spice-btn" data-spice="Volcano">🔥 Volcano</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="reward-btn ghost" id="customCancel">Cancel</button>
+      <button type="button" class="reward-btn" id="customAdd">Tray Mein Add Karo</button>
+    </div>
+  </div>
+</div>
+<div class="modal-wrap" id="spinModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-label="Spin the wheel">
+    <h3 style="text-align:center">🎡 Spin The Wheel</h3>
+    <p class="sub" style="text-align:center">₹399+ tray par ek spin. Prize coupon tray mein lag jayega.</p>
+    <div class="wheel" id="wheel"><span>Shawarma Way</span></div>
+    <div class="spin-result" id="spinResult"></div>
+    <div class="modal-actions">
+      <button type="button" class="reward-btn ghost" id="spinClose">Band Karo</button>
+      <button type="button" class="reward-btn" id="spinBtn">Spin!</button>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
 'use strict';
@@ -565,6 +707,26 @@ function key(name,opt){return name+'|'+opt;}
 function findItem(name){for(var i=0;i<MENU.length;i++)for(var j=0;j<MENU[i].items.length;j++)if(MENU[i].items[j].name===name)return MENU[i].items[j];return null;}
 function trayCount(){var n=0;for(var k in tray)n+=tray[k].qty;return n;}
 function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;return t;}
+/* CUSTOMER FEATURES — localStorage */
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var AREAS={'MM Valley':0,'Kausa':20,'Amrut Nagar':30,'Pickup':0};
+var cust=lsGet('sw_customer_v1',{area:'MM Valley',address:'',landmark:'',slot:'Jitna jaldi ho sake',addresses:[]});
+var loyalty=lsGet('sw_loyalty_v1',{stamps:0,coupon:''});
+var spinState=lsGet('sw_spin_v1',{coupon:'',amount:0,day:''});
+var incomingRef=(new URLSearchParams(location.search).get('ref')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
+function deliveryCharge(){var sub=trayTotal();if(!sub||sub>=399)return 0;return AREAS[cust.area]||0;}
+function referralDiscount(){return (incomingRef&&trayTotal()>=399)?50:0;}
+function spinDiscount(){return spinState.amount||0;}
+function grandTotal(){return Math.max(0,trayTotal()+deliveryCharge()-referralDiscount()-spinDiscount());}
+function couponLines(){
+  var out=[];
+  if(loyalty.coupon)out.push('Loyalty Coupon: '+loyalty.coupon+' (Free Classic Shawarma)');
+  if(spinState.coupon)out.push('Spin Coupon: '+spinState.coupon);
+  if(incomingRef)out.push('Referral Code: '+incomingRef+(referralDiscount()?' (Rs.50 off applied)':' (Rs.50 off on Rs.399+)'));
+  return out;
+}
+
 /* WhatsApp order memo — website style */
 var WA_NUMBER='918433601798';
 /* wa-ayaz-v5 */
@@ -573,24 +735,35 @@ var ADMIN_PIN='1234';
 function loadOrders(){try{return JSON.parse(localStorage.getItem('sw_orders_v1')||'[]')||[];}catch(e){return [];}}
 function saveOrders(list){try{localStorage.setItem('sw_orders_v1',JSON.stringify(list));}catch(e){}}
 function saveOrderLocal(){
-  var items=Object.keys(tray).map(function(k){var c=tray[k];return{name:c.name,opt:c.opt,price:c.price,qty:c.qty};});
+  var items=Object.keys(tray).map(function(k){var c=tray[k];return{name:c.name,opt:c.opt,price:c.price,qty:c.qty,custom:c.custom||''};});
   if(!items.length)return;
   var list=loadOrders();
-  list.unshift({id:Date.now(),time:new Date().toISOString(),items:items,total:trayTotal(),done:false});
+  list.unshift({id:Date.now(),time:new Date().toISOString(),items:items,total:grandTotal(),done:false});lsSet('sw_last_order_v1',items);
   saveOrders(list.slice(0,200));
 }
 function buildWhatsAppLink(){
   const phone = "918433601798";
   let itemLines = Object.keys(tray).map(function(k){ var c=tray[k];
-    return `- ${c.qty}x ${c.name} (${c.opt || 'Regular'}) - Rs.${c.price * c.qty}`;
+    return `- ${c.qty}x ${c.name} (${c.opt || 'Regular'})${c.custom?' ['+c.custom+']':''} - Rs.${c.price * c.qty}`;
   }).join("\n");
+  let extra=[];
+  extra.push('Area: '+cust.area);
+  if(cust.address)extra.push('Address: '+cust.address);
+  if(cust.landmark)extra.push('Landmark: '+cust.landmark);
+  extra.push('Time Slot: '+cust.slot);
+  extra.push('Subtotal: Rs.'+trayTotal());
+  extra.push('Delivery: '+(deliveryCharge()?'Rs.'+deliveryCharge():'FREE'));
+  if(referralDiscount())extra.push('Referral Discount: -Rs.50');
+  if(spinDiscount())extra.push('Spin Discount: -Rs.'+spinDiscount());
+  couponLines().forEach(function(l){extra.push(l);});
   const message =
     `*SHAWARMA WAY*\n` +
     `*ORDER MEMO*\n` +
     `--------------------\n` +
     `${itemLines}\n` +
     `--------------------\n` +
-    `*Total: Rs.${trayTotal()}*\n` +
+    extra.join("\n")+"\n" +
+    `*Total: Rs.${grandTotal()}*\n` +
     `\nPlease confirm my order.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
@@ -604,20 +777,20 @@ function memoText(){
   });
   var n=trayCount();
   lines.push(rule);
-  lines.push('*TOTAL: ₹'+trayTotal()+'*  ('+n+' item'+(n>1?'s':'')+')');
+  lines.push('Area: '+cust.area+' · Slot: '+cust.slot);couponLines().forEach(function(l){lines.push(l);});lines.push('*TOTAL: ₹'+grandTotal()+'*  ('+n+' item'+(n>1?'s':'')+')');
   lines.push(rule,'');
   return lines.join('\n');
 }
 function memoHTML(){
   var lines=Object.keys(tray).map(function(k){var c=tray[k];
     return '<div class="memo-line"><div class="ml-info"><span class="ml-name">'+esc(c.name)+'</span>'+
-      '<span class="ml-sub">'+(c.opt!=='Regular'?esc(c.opt)+' · ':'')+'₹'+c.price+' × '+c.qty+'</span></div>'+
+      '<span class="ml-sub">'+(c.opt!=='Regular'?esc(c.opt)+' · ':'')+(c.custom?esc(c.custom)+' · ':'')+'₹'+c.price+' × '+c.qty+'</span></div>'+
       '<span class="ml-dots"></span><span class="ml-amt">₹'+(c.price*c.qty)+'</span></div>';
   }).join('');
   return '<div class="memo" aria-label="Order memo preview">'+
     '<div class="memo-head"><span class="memo-pill">Shawarma Way</span><b>Order Memo</b></div>'+
     '<div class="memo-lines">'+lines+'</div>'+
-    '<div class="memo-total"><span>Total</span><b>₹'+trayTotal()+'</b></div>'+
+    '<div class="memo-total"><span>Total</span><b>₹'+grandTotal()+'</b></div>'+
     '<p class="memo-to">Sends on WhatsApp to <b>+91 84336 01798</b></p></div>';
 }
 function refreshWa(){var b=$('waOrderBtn');if(b)b.href=buildWhatsAppLink();}
@@ -678,14 +851,14 @@ function imgFor(cat,it,pos){
   return pool[pos%pool.length];
 }
 function itemHTML(it,idx,animate,cat,pos){
-  var s=sel[it.name]||0,opt=it.opts[s],k=key(it.name,opt[0]),inTray=tray[k]?tray[k].qty:0;
+  var s=sel[it.name]||0,opt=it.opts[s],k=key(it.name,opt[0]),inTray=0;Object.keys(tray).forEach(function(tk){if(tray[tk].name===it.name&&tray[tk].opt===opt[0]){inTray+=tray[tk].qty;if(!tray[k])k=tk;}});
   var isVeg=(opt[0]==='Veg'||opt[0]==='Non-Veg')?opt[0]==='Veg':it.veg;
   var opts=it.opts.length>1?'<div class="opts" role="group" aria-label="Choose size for '+esc(it.name)+'">'+it.opts.map(function(o,i){
     return '<button class="opt'+(i===s?' sel':'')+'" data-opt="'+esc(it.name)+'" data-i="'+i+'" aria-pressed="'+(i===s)+'">'+o[0]+'<b>₹'+o[1]+'</b></button>';
   }).join('')+'</div>':'<span class="single-note">One size</span>';
   var action=inTray>0
     ?'<span class="stepper"><button data-dec="'+esc(k)+'" aria-label="Remove one">−</button><b>'+inTray+' in tray</b><button data-inc="'+esc(k)+'" aria-label="Add one more">+</button></span>'
-    :'<button class="add-btn" data-add="'+esc(it.name)+'">Add to Tray +</button>';
+    :'<button class="add-btn" data-add="'+esc(it.name)+'">Customize + Add</button>';
   return '<article class="item'+(animate&&!reduced?' pop':'')+'"'+(animate?' style="animation-delay:'+Math.min(idx*40,480)+'ms"':'')+'>'+
     '<div class="item-media"><img src="'+imgFor(cat,it,pos)+'" alt="'+esc(it.name)+'" loading="lazy" style="object-position:'+POS[pos%POS.length]+'">'+
     '<span class="shine" aria-hidden="true"></span>'+
@@ -728,12 +901,12 @@ function flyToTray(fromEl){
   ],{duration:750,easing:'cubic-bezier(.3,.7,.3,1)'});
   anim.onfinish=function(){dot.remove();};
 }
-function addToTray(name,fromEl){
+function addToTray(name,fromEl,custom,extra){
   var it=findItem(name);if(!it)return;
-  var opt=it.opts[sel[name]||0],k=key(name,opt[0]);
-  if(tray[k])tray[k].qty++;else tray[k]={name:name,opt:opt[0],price:opt[1],qty:1};
+  var opt=it.opts[sel[name]||0],k=key(name,opt[0])+'|'+(custom||'');
+  if(tray[k])tray[k].qty++;else tray[k]={name:name,opt:opt[0],price:opt[1]+(extra||0),qty:1,custom:custom||''};
   flyToTray(fromEl);
-  toast('Added — '+name+(it.opts.length>1?' ('+opt[0]+')':'')+' · ₹'+opt[1]);
+  toast('Added — '+name+(it.opts.length>1?' ('+opt[0]+')':'')+' · ₹'+(opt[1]+(extra||0)));
   var c=$('trayCount');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
   renderMenu(false);renderTray();
 }
@@ -749,26 +922,168 @@ function renderTray(){
   $('drawerCount').textContent=n?'· '+n+' item'+(n>1?'s':''):'';
   $('mobileTray').classList.toggle('on',n>0);
   $('mobileTrayTxt').textContent='View Tray · '+n+' Item'+(n>1?'s':'');
-  $('mobileTrayAmt').textContent='₹'+total+' →';
+  $('mobileTrayAmt').textContent='₹'+grandTotal()+' →';
   if(n===0){
     $('drawerBody').innerHTML='<div class="tray-empty"><b>Tray is Empty</b>Add a shawarma, salad, platter<br>or fries from the menu.</div>';
     $('drawerFoot').hidden=true;return;
   }
   $('drawerBody').innerHTML=Object.keys(tray).map(function(k,i){
     var c=tray[k];
-    return '<div class="ci" style="animation-delay:'+(i*60)+'ms"><div class="info"><b>'+esc(c.name)+'</b><span>'+c.opt+' · ₹'+c.price+' each</span></div>'+
+    return '<div class="ci" style="animation-delay:'+(i*60)+'ms"><div class="info"><b>'+esc(c.name)+'</b><span>'+c.opt+' · ₹'+c.price+' each</span>'+(c.custom?'<span class="custom">'+esc(c.custom)+'</span>':'')+'</div>'+
       '<span class="stepper"><button data-dec="'+esc(k)+'" aria-label="Remove one">−</button><b>'+c.qty+'</b><button data-inc="'+esc(k)+'" aria-label="Add one more">+</button></span>'+
       '<div class="amt">₹'+(c.price*c.qty)+'</div></div>';
-  }).join('')+memoHTML();
+  }).join('')+checkoutHTML()+memoHTML();bindCheckout();
   $('drawerFoot').hidden=false;
-  $('trayTotal').textContent='₹'+total;
+  $('trayTotal').textContent='₹'+grandTotal();
   refreshWa();
 }
 function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
+
+function slotOptions(){
+  var slots=['Jitna jaldi ho sake','Aaj 6:00–6:30 PM','Aaj 7:00–7:30 PM','Aaj 8:00–8:30 PM','Aaj 9:00–9:30 PM','Aaj 10:00–10:30 PM','Kal dopahar 12:00–12:30 PM','Kal shaam 8:00–8:30 PM'];
+  return slots.map(function(x){return '<option'+(cust.slot===x?' selected':'')+'>'+x+'</option>';}).join('');
+}
+function checkoutHTML(){
+  var sub=trayTotal(),del=deliveryCharge();
+  var chips=(cust.addresses||[]).map(function(a,i){return '<button type="button" class="addr-chip" data-addr="'+i+'">📍 '+esc(a.area)+' · '+esc(a.address.slice(0,26))+'</button>';}).join('');
+  var coupons=couponLines().map(function(l){return '<div class="coupon-box">'+esc(l)+'</div>';}).join('');
+  return '<div class="checkout-box"><h4>Delivery Details</h4>'+
+    '<label>Area (Delivery Charge)</label><select id="coArea">'+Object.keys(AREAS).map(function(a){return '<option value="'+a+'"'+(cust.area===a?' selected':'')+'>'+a+(AREAS[a]?' — ₹'+AREAS[a]:' — FREE')+'</option>';}).join('')+'</select>'+
+    '<p style="font-size:12.5px;color:var(--muted);font-weight:700;margin-top:6px">₹399+ order par delivery FREE. MM Valley hamesha free.</p>'+
+    '<label>Saved Address</label><div class="addr-chips">'+(chips||'<span style="color:var(--faint);font-size:13px;font-weight:700">Abhi koi saved address nahi</span>')+'</div>'+
+    '<label>Address</label><input id="coAddress" placeholder="Flat / Building / Street" value="'+esc(cust.address||'')+'">'+
+    '<label>Landmark</label><input id="coLandmark" placeholder="Nearby landmark" value="'+esc(cust.landmark||'')+'">'+
+    '<button type="button" class="reward-btn ghost" id="coSaveAddr">Address Save Karo</button>'+
+    '<label>Scheduled Pre-Order Time Slot</label><select id="coSlot">'+slotOptions()+'</select>'+
+    coupons+
+    (sub>=399?'<button type="button" class="reward-btn" id="coSpin">🎡 Spin Wheel — Prize Jeeto</button>':'<p style="font-size:13px;color:var(--muted);font-weight:700;margin-top:10px">₹399+ par Spin Wheel + FREE delivery milega. Abhi ₹'+(399-sub)+' aur add karo.</p>')+
+    '<div class="bill-lines"><div><span>Subtotal</span><span>₹'+sub+'</span></div>'+
+    '<div><span>Delivery ('+esc(cust.area)+')</span><span class="'+(del?'':'free')+'">'+(del?'₹'+del:'FREE')+'</span></div>'+
+    (referralDiscount()?'<div class="disc"><span>Referral ₹50 Off</span><span>-₹50</span></div>':'')+
+    (spinDiscount()?'<div class="disc"><span>Spin Discount</span><span>-₹'+spinDiscount()+'</span></div>':'')+
+    '<div style="font-size:17px;color:var(--ink)"><span>Total</span><span>₹'+grandTotal()+'</span></div></div></div>';
+}
+function saveCust(){lsSet('sw_customer_v1',cust);}
+function bindCheckout(){
+  var a=$('coArea');if(!a)return;
+  a.addEventListener('change',function(){cust.area=a.value;saveCust();renderTray();});
+  $('coSlot').addEventListener('change',function(){cust.slot=this.value;saveCust();refreshWa();});
+  $('coAddress').addEventListener('input',function(){cust.address=this.value;saveCust();refreshWa();});
+  $('coLandmark').addEventListener('input',function(){cust.landmark=this.value;saveCust();refreshWa();});
+  $('coSaveAddr').addEventListener('click',function(){
+    if(!cust.address.trim()){toast('Pehle address likho');return;}
+    cust.addresses=cust.addresses||[];
+    cust.addresses.unshift({area:cust.area,address:cust.address,landmark:cust.landmark});
+    cust.addresses=cust.addresses.slice(0,5);saveCust();renderTray();toast('Address save ho gaya 📍');
+  });
+  document.querySelectorAll('[data-addr]').forEach(function(b){b.addEventListener('click',function(){
+    var s=cust.addresses[+b.getAttribute('data-addr')];if(!s)return;
+    cust.area=s.area;cust.address=s.address;cust.landmark=s.landmark||'';saveCust();renderTray();toast('Saved address lag gaya');
+  });});
+  var sp=$('coSpin');if(sp)sp.addEventListener('click',openSpin);
+}
+/* loyalty + referral + reorder + spin + happy hours */
+function renderLoyalty(){
+  var row=$('stampRow');if(!row)return;
+  row.innerHTML=[0,1,2,3,4].map(function(i){return '<span class="stamp'+(i<loyalty.stamps?' on':'')+'">'+(i<loyalty.stamps?'🌯':(i+1))+'</span>';}).join('');
+  $('loyaltyText').textContent=loyalty.coupon?'Coupon unlock ho gaya! Agle order mein FREE Classic Shawarma milega.':(loyalty.stamps+'/5 stamps — aur '+(5-loyalty.stamps)+' order par FREE Classic Shawarma!');
+  var c=$('loyaltyCoupon');c.hidden=!loyalty.coupon;c.textContent=loyalty.coupon?'🎉 FREE Coupon: '+loyalty.coupon:'';
+}
+function myRefCode(){
+  var code=lsGet('sw_ref_code','');
+  if(!code){code='SW'+Math.random().toString(36).slice(2,7).toUpperCase();lsSet('sw_ref_code',code);}
+  return code;
+}
+function renderReferral(){
+  var code=myRefCode(),link='https://shawarmaway.in/?ref='+code;
+  $('refLinkText').textContent='Tumhara link: '+link;
+  $('refShare').href='https://wa.me/?text='+encodeURIComponent('Shawarma Way Mumbra se order karo! Mere referral link se ₹399+ ke pehle order par ₹50 off milega: '+link);
+  if(incomingRef){
+    var b=$('refBanner');b.hidden=false;
+    b.textContent='🎁 Referral code '+incomingRef+' lag gaya — ₹399+ order par ₹50 OFF milega!';
+  }
+}
+function renderReorder(){
+  var last=lsGet('sw_last_order_v1',[]);
+  var btn=$('reorderBtn'),txt=$('lastOrderText');
+  if(!last.length){btn.disabled=true;txt.textContent='Abhi last order nahi hai. Pehla order karo, phir yahan 1-tap reorder aayega.';return;}
+  btn.disabled=false;
+  txt.textContent='Last: '+last.map(function(i){return i.qty+'x '+i.name;}).join(', ');
+}
+function renderSpinCoupon(){
+  var c=$('spinCoupon');if(!c)return;
+  c.hidden=!spinState.coupon;c.textContent=spinState.coupon?'🎡 Spin Coupon: '+spinState.coupon:'';
+}
+var PRIZES=[['FREEFRIES — Free Fries',0],['₹30 OFF',30],['₹50 OFF',50],['FREEFRIES — Free Fries',0],['₹20 OFF',20],['Try Again — agli baar pakka',0]];
+function openSpin(){
+  if(trayTotal()<399){toast('Spin ke liye tray ₹399+ karo');document.getElementById('menu').scrollIntoView({behavior:'smooth'});return;}
+  $('spinModal').classList.add('on');$('spinModal').setAttribute('aria-hidden','false');
+}
+function closeSpin(){$('spinModal').classList.remove('on');$('spinModal').setAttribute('aria-hidden','true');}
+var wheelDeg=0;
+function doSpin(){
+  var today=new Date().toDateString();
+  if(spinState.day===today&&spinState.coupon){$('spinResult').textContent='Aaj ka spin ho gaya: '+spinState.coupon;return;}
+  var idx=Math.floor(Math.random()*PRIZES.length);
+  wheelDeg+=1440+(360-idx*60);
+  $('wheel').style.transform='rotate('+wheelDeg+'deg)';
+  $('spinBtn').disabled=true;$('spinResult').textContent='Ghoom raha hai…';
+  setTimeout(function(){
+    var prize=PRIZES[idx];
+    spinState={coupon:prize[0],amount:prize[1],day:today};lsSet('sw_spin_v1',spinState);
+    $('spinResult').textContent='🎉 Jeeta: '+prize[0];
+    $('spinBtn').disabled=false;renderSpinCoupon();renderTray();
+  },4100);
+}
+function tickHappy(){
+  var now=new Date(),start=new Date(now),end=new Date(now);
+  start.setHours(17,0,0,0);end.setHours(21,0,0,0);
+  var target,label;
+  if(now<start){target=start;label='Happy Hours 5 PM se shuru — ';}
+  else if(now<end){target=end;label='Evening Rush Deal khatam hone mein ';}
+  else{start.setDate(start.getDate()+1);target=start;label='Kal Happy Hours 5 PM — ';}
+  var diff=Math.max(0,target-now),h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+  var t=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+  if($('happyTimer'))$('happyTimer').textContent=t;
+  if($('happyTimer2'))$('happyTimer2').textContent=t;
+  if($('happyText'))$('happyText').textContent=label;
+}
+/* customize modal */
+var ADDONS=[['Extra Toum (Garlic Sauce)',20],['Extra Jalapenos',20],['Cheese Blast',30],['No Onion',0],['Extra Chicken',40],['Extra Egg',20]];
+var pendingItem=null,pendingEl=null,pendingSpice='Medium';
+function openCustomize(name,fromEl){
+  var it=findItem(name);if(!it)return;
+  pendingItem=name;pendingEl=fromEl;pendingSpice='Medium';
+  var opt=it.opts[sel[name]||0];
+  $('customTitle').textContent='Customize — '+name;
+  $('customSub').textContent=opt[0]+' · ₹'+opt[1]+' · apne hisaab se banao';
+  $('addonList').innerHTML=ADDONS.map(function(a,i){
+    return '<label class="addon"><input type="checkbox" data-addon="'+i+'"> '+a[0]+'<b>'+(a[1]?'+₹'+a[1]:'FREE')+'</b></label>';
+  }).join('');
+  document.querySelectorAll('#spiceRow .spice-btn').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-spice')==='Medium');});
+  $('customModal').classList.add('on');$('customModal').setAttribute('aria-hidden','false');
+}
+function closeCustomize(){$('customModal').classList.remove('on');$('customModal').setAttribute('aria-hidden','true');}
+function confirmCustomize(){
+  if(!pendingItem)return;
+  var parts=[],extra=0;
+  document.querySelectorAll('[data-addon]').forEach(function(cb){
+    if(cb.checked){var a=ADDONS[+cb.getAttribute('data-addon')];parts.push(a[0]);extra+=a[1];}
+  });
+  parts.push('Spicy: '+pendingSpice);
+  addToTray(pendingItem,pendingEl,parts.join(', '),extra);
+  closeCustomize();
+}
 $('waOrderBtn').addEventListener('click',function(e){
   e.preventDefault();if(!tray||Object.keys(tray).length===0)return;
-  saveOrderLocal();window.location.href=buildWhatsAppLink();
+  var link=buildWhatsAppLink();saveOrderLocal();
+  if(loyalty.coupon){loyalty={stamps:0,coupon:''};}
+  else{loyalty.stamps++;if(loyalty.stamps>=5)loyalty.coupon='FREE-CLASSIC-'+Math.random().toString(36).slice(2,7).toUpperCase();}
+  lsSet('sw_loyalty_v1',loyalty);
+  if(spinState.coupon){spinState={coupon:'',amount:0,day:spinState.day};lsSet('sw_spin_v1',spinState);}
+  renderLoyalty();renderReorder();renderSpinCoupon();
+  window.location.href=link;
 });
 /* admin panel */
 function renderAdmin(){
@@ -827,7 +1142,7 @@ function jumpTo(cat){
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-add],[data-opt],[data-inc],[data-dec],[data-cat],[data-tag],[data-jump]');
   if(!t)return;
-  if(t.hasAttribute('data-add'))addToTray(t.getAttribute('data-add'),t);
+  if(t.hasAttribute('data-add'))openCustomize(t.getAttribute('data-add'),t);
   else if(t.hasAttribute('data-opt')){sel[t.getAttribute('data-opt')]=+t.getAttribute('data-i');renderMenu(false);}
   else if(t.hasAttribute('data-inc'))changeQty(t.getAttribute('data-inc'),1);
   else if(t.hasAttribute('data-dec'))changeQty(t.getAttribute('data-dec'),-1);
@@ -841,8 +1156,37 @@ $('mobileTray').addEventListener('click',openDrawer);
 $('closeTray').addEventListener('click',closeDrawer);
 $('scrim').addEventListener('click',closeDrawer);
 $('clearTray').addEventListener('click',function(){tray={};renderMenu(false);renderTray();toast('Tray cleared');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();closeAdmin();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();closeAdmin();closeCustomize();closeSpin();}});
 renderCats();renderTags();renderMenu(true);renderTray();
+renderLoyalty();renderReferral();renderReorder();renderSpinCoupon();tickHappy();setInterval(tickHappy,1000);
+$('customCancel').addEventListener('click',closeCustomize);
+$('customAdd').addEventListener('click',confirmCustomize);
+document.querySelectorAll('#spiceRow .spice-btn').forEach(function(b){b.addEventListener('click',function(){
+  pendingSpice=b.getAttribute('data-spice');
+  document.querySelectorAll('#spiceRow .spice-btn').forEach(function(x){x.classList.toggle('sel',x===b);});
+});});
+$('customModal').addEventListener('click',function(e){if(e.target===this)closeCustomize();});
+$('spinOpen').addEventListener('click',openSpin);
+$('spinClose').addEventListener('click',closeSpin);
+$('spinBtn').addEventListener('click',doSpin);
+$('spinModal').addEventListener('click',function(e){if(e.target===this)closeSpin();});
+$('reorderBtn').addEventListener('click',function(){
+  var last=lsGet('sw_last_order_v1',[]);if(!last.length)return;
+  tray={};
+  last.forEach(function(i){var k=key(i.name,i.opt)+'|'+(i.custom||'');tray[k]={name:i.name,opt:i.opt,price:i.price,qty:i.qty,custom:i.custom||''};});
+  renderMenu(false);renderTray();openDrawer();toast('Last meal tray mein aa gaya 🔁');
+});
+$('refGen').addEventListener('click',function(){
+  var v=($('refName').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(v.length>=3){lsSet('sw_ref_code',v.slice(0,12));}
+  renderReferral();toast('Referral link ready hai 👥');
+});
+$('refCopy').addEventListener('click',function(){
+  var link='https://shawarmaway.in/?ref='+myRefCode();
+  if(navigator.clipboard)navigator.clipboard.writeText(link);
+  toast('Referral link copy ho gaya');
+});
+
 /* count-up */
 document.querySelectorAll('[data-count]').forEach(function(el){
   var target=+el.getAttribute('data-count');
