@@ -299,6 +299,32 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .memo-fields input::placeholder{color:var(--faint)}
 .memo-to{text-align:center;margin-top:16px;color:var(--faint);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .memo-to b{color:#3be07a}
+.foot-links button{border:2px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:800;font-size:14px;color:var(--muted);background:transparent;transition:.22s}
+.foot-links button:hover{background:var(--amber);color:#1c0e00;border-color:var(--amber);transform:translateY(-3px)}
+.admin-panel{position:fixed;inset:0;z-index:200;background:rgba(5,3,1,.92);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}
+.admin-panel.on{display:flex}
+.admin-card{width:min(560px,100%);background:var(--bg2);border:2px solid var(--amber);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.admin-card h3{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:0 0 6px}
+.admin-card h3 span{color:var(--amber)}
+.admin-note{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.5;margin:0 0 16px}
+.admin-pin{display:flex;gap:10px}
+.admin-pin input{flex:1;min-width:0;background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-weight:700;font-size:17px;padding:13px 16px;min-height:52px;letter-spacing:.3em;text-align:center}
+.admin-pin input:focus{border-color:var(--amber);outline:0}
+.admin-btn{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#160c02;font-weight:900;font-size:15px;border:0;border-radius:14px;padding:13px 20px;min-height:52px}
+.admin-btn.ghost{background:transparent;border:2px solid var(--line);color:var(--muted)}
+.admin-total{display:flex;justify-content:space-between;align-items:baseline;border:2px dashed rgba(255,168,18,.5);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.admin-total span{font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-size:12px}
+.admin-total b{font-family:'Anton',sans-serif;font-weight:400;font-size:30px;color:var(--amber)}
+.admin-order{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--panel)}
+.admin-order.done{opacity:.55}
+.admin-order .ao-head{display:flex;justify-content:space-between;gap:10px;font-weight:900;margin-bottom:6px}
+.admin-order .ao-head b{color:var(--amber)}
+.admin-order ul{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.6}
+.admin-order .ao-actions{display:flex;gap:8px}
+.admin-order .ao-actions button{flex:1;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:900;font-size:13.5px;border-radius:12px;padding:10px;min-height:44px}
+.admin-empty{text-align:center;color:var(--muted);font-weight:700;padding:26px 10px}
+.admin-foot{display:flex;gap:10px;margin-top:16px}
+.admin-foot .admin-btn{flex:1}
 .mobile-tray{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100;background:var(--amber);color:#1c0e00;border-radius:999px;padding:16px 26px;display:none;align-items:center;justify-content:space-between;font-weight:900;font-size:16.5px;min-height:58px;width:calc(100% - 32px);box-shadow:0 6px 0 #b96f00,0 20px 44px rgba(0,0,0,.55)}
 .mobile-tray.on{display:flex;animation:trayUp .45s cubic-bezier(.2,1.5,.35,1)}
 @keyframes trayUp{from{transform:translateY(90px)}to{transform:none}}
@@ -315,27 +341,6 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 }
 
 /* CHECKOUT */
-.checkout{margin-top:18px;text-align:left}
-.checkout h4{font-family:'Anton',sans-serif;font-weight:400;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
-.checkout .co-sub{font-size:12.5px;color:var(--muted);font-weight:700;margin:0 0 14px;line-height:1.45}
-.co-grid{display:flex;flex-direction:column;gap:10px}
-.co-grid label{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.co-grid input,.co-grid textarea{width:100%;background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-weight:600;font-size:15.5px;padding:13px 16px;min-height:50px;transition:border-color .25s}
-.co-grid textarea{min-height:74px;resize:vertical}
-.co-grid input:focus,.co-grid textarea:focus{border-color:var(--amber);outline:0}
-.co-grid input::placeholder,.co-grid textarea::placeholder{color:var(--faint)}
-.co-type{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.co-type label{display:block;cursor:pointer}
-.co-type input{position:absolute;opacity:0;pointer-events:none}
-.co-type span{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--muted);font-size:15px;font-weight:900;letter-spacing:0;text-transform:none;transition:.2s}
-.co-type input:checked+span{background:var(--amber);border-color:var(--amber);color:#1c0e00}
-.pin-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:2px dashed rgba(255,168,18,.65);color:var(--amber2);font-weight:900;font-size:15.5px;padding:14px 16px;border-radius:14px;min-height:52px;transition:.2s}
-.pin-btn:hover{background:rgba(255,168,18,.12)}
-.pin-btn:disabled{opacity:.55}
-.map-status{font-size:13px;font-weight:700;color:var(--muted);line-height:1.5;word-break:break-all}
-.map-status a{color:#3be07a;font-weight:900}
-.co-note{font-size:11.5px;color:var(--faint);font-weight:700;line-height:1.5;margin:2px 0 0}
-.co-delivery[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -450,6 +455,7 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
       <a href="#menu" data-jump="Fries">Fries</a>
       <a data-wa-generic href="#">Order on WhatsApp · +91 84336 01798</a>
       <a href="#top">Back to Top ↑</a>
+      <button type="button" id="adminOpen">🔔 Admin Panel</button>
     </div>
   </div>
 <section class="wrap" style="padding:28px 0 8px;text-align:center">
@@ -475,6 +481,26 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 </div>
 </section>
 </footer>
+<div class="admin-panel" id="adminPanel" aria-hidden="true">
+  <div class="admin-card">
+    <h3>🔔 Admin <span>Panel</span></h3>
+    <p class="admin-note">Orders sirf is device ke browser mein save hote hain. Customer ke phone par kiya gaya order yahan nahi dikhega.</p>
+    <div id="adminLogin">
+      <div class="admin-pin">
+        <input type="password" id="adminPin" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="Admin PIN">
+        <button type="button" class="admin-btn" id="adminUnlock">Open</button>
+      </div>
+    </div>
+    <div id="adminBody" hidden>
+      <div class="admin-total"><span>Aaj ka Total</span><b id="adminTodayTotal">₹0</b></div>
+      <div id="adminOrders"></div>
+      <div class="admin-foot">
+        <button type="button" class="admin-btn ghost" id="adminClearDone">Done Clear Karo</button>
+        <button type="button" class="admin-btn ghost" id="adminClose">Band Karo</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your tray" aria-hidden="true">
   <div class="drawer-head">
@@ -533,7 +559,6 @@ var MENU=[
   fr('Shawarma Way Fries',150,190),fr('Tangy Fries',150,190),fr('Overloaded Fries',170,200)]}
 ];
 var tray={},sel={},activeCat='All',activeTag='All',toastTimer=null;
-var checkout={name:'',mobile:'',email:'',type:'Delivery',address:'',landmark:'',note:'',mapLink:''};
 var $=function(id){return document.getElementById(id);};
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function key(name,opt){return name+'|'+opt;}
@@ -543,37 +568,22 @@ function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;retu
 /* WhatsApp order memo — website style */
 var WA_NUMBER='918433601798';
 /* wa-ayaz-v5 */
-function cleanMobile(v){var d=String(v||'').replace(/\D/g,'');if(d.length>10)d=d.slice(-10);return d;}
-function loadCustomers(){try{return JSON.parse(localStorage.getItem('sw_customers_v1')||'{}')||{};}catch(e){return {};}}
-function saveCustomer(){
-  var m=cleanMobile(checkout.mobile);if(m.length!==10)return;
-  try{var all=loadCustomers();all[m]={name:checkout.name,email:checkout.email,type:checkout.type,address:checkout.address,landmark:checkout.landmark,note:checkout.note,mapLink:checkout.mapLink};localStorage.setItem('sw_customers_v1',JSON.stringify(all));localStorage.setItem('sw_last_mobile',m);}catch(e){}
-}
-function applyCustomer(mobile){
-  var m=cleanMobile(mobile);if(m.length!==10)return false;
-  var c=loadCustomers()[m];if(!c)return false;
-  checkout.name=c.name||'';checkout.email=c.email||'';checkout.type=c.type==='Pickup'?'Pickup':'Delivery';checkout.address=c.address||'';checkout.landmark=c.landmark||'';checkout.note=c.note||'';checkout.mapLink=c.mapLink||'';
-  return true;
-}
-try{var lastMobile=localStorage.getItem('sw_last_mobile')||'';if(lastMobile){checkout.mobile=lastMobile;applyCustomer(lastMobile);}}catch(e){}
-function checkoutLines(){
-  var lines=[];
-  if(checkout.name.trim())lines.push('Name: '+checkout.name.trim());
-  if(checkout.mobile.trim())lines.push('Mobile: '+checkout.mobile.trim());
-  if(checkout.email.trim())lines.push('Email: '+checkout.email.trim());
-  lines.push('Order Type: '+checkout.type);
-  if(checkout.type==='Delivery'&&checkout.address.trim())lines.push('Address: '+checkout.address.trim());
-  if(checkout.type==='Delivery'&&checkout.landmark.trim())lines.push('Landmark: '+checkout.landmark.trim());
-  if(checkout.type==='Delivery'&&checkout.mapLink.trim())lines.push('Map Pin: '+checkout.mapLink.trim());
-  if(checkout.note.trim())lines.push('Note: '+checkout.note.trim());
-  return lines;
+/* Admin panel — PIN yahan change karo (default 1234) */
+var ADMIN_PIN='1234';
+function loadOrders(){try{return JSON.parse(localStorage.getItem('sw_orders_v1')||'[]')||[];}catch(e){return [];}}
+function saveOrders(list){try{localStorage.setItem('sw_orders_v1',JSON.stringify(list));}catch(e){}}
+function saveOrderLocal(){
+  var items=Object.keys(tray).map(function(k){var c=tray[k];return{name:c.name,opt:c.opt,price:c.price,qty:c.qty};});
+  if(!items.length)return;
+  var list=loadOrders();
+  list.unshift({id:Date.now(),time:new Date().toISOString(),items:items,total:trayTotal(),done:false});
+  saveOrders(list.slice(0,200));
 }
 function buildWhatsAppLink(){
   const phone = "918433601798";
   let itemLines = Object.keys(tray).map(function(k){ var c=tray[k];
     return `- ${c.qty}x ${c.name} (${c.opt || 'Regular'}) - Rs.${c.price * c.qty}`;
   }).join("\n");
-  const details=checkoutLines().join("\n");
   const message =
     `*SHAWARMA WAY*\n` +
     `*ORDER MEMO*\n` +
@@ -581,7 +591,6 @@ function buildWhatsAppLink(){
     `${itemLines}\n` +
     `--------------------\n` +
     `*Total: Rs.${trayTotal()}*\n` +
-    (details?`--------------------\n${details}\n`:'') +
     `\nPlease confirm my order.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
@@ -597,7 +606,6 @@ function memoText(){
   lines.push(rule);
   lines.push('*TOTAL: ₹'+trayTotal()+'*  ('+n+' item'+(n>1?'s':'')+')');
   lines.push(rule,'');
-  checkoutLines().forEach(function(l){lines.push('*'+l.replace(': ',':* '));});
   return lines.join('\n');
 }
 function memoHTML(){
@@ -610,28 +618,6 @@ function memoHTML(){
     '<div class="memo-head"><span class="memo-pill">Shawarma Way</span><b>Order Memo</b></div>'+
     '<div class="memo-lines">'+lines+'</div>'+
     '<div class="memo-total"><span>Total</span><b>₹'+trayTotal()+'</b></div>'+
-    '<div class="checkout" id="checkoutForm">'+
-      '<h4>Checkout Details</h4>'+
-      '<p class="co-sub">Mobile number likho — purani details is phone par khud bhar jayengi.</p>'+
-      '<div class="co-grid">'+
-        '<label>Mobile Number<input type="tel" id="coMobile" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="13" value="'+esc(checkout.mobile)+'"></label>'+
-        '<label>Name<input type="text" id="coName" placeholder="Your name" autocomplete="name" value="'+esc(checkout.name)+'"></label>'+
-        '<label>Email (Optional)<input type="email" id="coEmail" placeholder="Email address" autocomplete="email" value="'+esc(checkout.email)+'"></label>'+
-        '<div class="co-type" role="radiogroup" aria-label="Delivery or pickup">'+
-          '<label><input type="radio" name="coType" value="Delivery"'+(checkout.type==='Delivery'?' checked':'')+'><span>Delivery</span></label>'+
-          '<label><input type="radio" name="coType" value="Pickup"'+(checkout.type==='Pickup'?' checked':'')+'><span>Pickup</span></label>'+
-        '</div>'+
-        '<div class="co-grid co-delivery" id="coDeliveryFields"'+(checkout.type==='Pickup'?' hidden':'')+'>'+
-          '<label>Address<textarea id="coAddress" placeholder="House / shop, street, area" autocomplete="street-address">'+esc(checkout.address)+'</textarea></label>'+
-          '<label>Landmark<input type="text" id="coLandmark" placeholder="Nearby landmark" value="'+esc(checkout.landmark)+'"></label>'+
-          '<button type="button" class="pin-btn" id="pinLocation">📍 Meri Location Pin Karo</button>'+
-          '<label>Google Maps Link<input type="url" id="coMapLink" placeholder="Ya Google Maps link paste karo" value="'+esc(checkout.mapLink)+'"></label>'+
-          '<div class="map-status" id="mapStatus">'+(checkout.mapLink?'Map pin set hai: <a href="'+esc(checkout.mapLink)+'" target="_blank" rel="noopener">Google Maps par dekho</a>':'Location pin karne se delivery asaan hogi.')+'</div>'+
-        '</div>'+
-        '<label>Note<textarea id="coNote" placeholder="Kam spicy, extra cheese, etc. (optional)">'+esc(checkout.note)+'</textarea></label>'+
-        '<p class="co-note">Aapki details sirf is phone par save hoti hain, taaki agli baar order jaldi ho.</p>'+
-      '</div>'+
-    '</div>'+
     '<p class="memo-to">Sends on WhatsApp to <b>+91 84336 01798</b></p></div>';
 }
 function refreshWa(){var b=$('waOrderBtn');if(b)b.href=buildWhatsAppLink();}
@@ -782,49 +768,41 @@ function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
 $('waOrderBtn').addEventListener('click',function(e){
   e.preventDefault();if(!tray||Object.keys(tray).length===0)return;
-  if(cleanMobile(checkout.mobile).length!==10){toast('Sahi 10-digit mobile number likho');var m=$('coMobile');if(m)m.focus();return;}
-  if(!checkout.name.trim()){toast('Apna naam likho');var n=$('coName');if(n)n.focus();return;}
-  if(checkout.type==='Delivery'&&!checkout.address.trim()&&!checkout.mapLink.trim()){toast('Delivery address ya map pin do');var a=$('coAddress');if(a)a.focus();return;}
-  saveCustomer();window.location.href=buildWhatsAppLink();
+  saveOrderLocal();window.location.href=buildWhatsAppLink();
 });
-function syncCheckoutFields(){
-  var map={coName:'name',coMobile:'mobile',coEmail:'email',coAddress:'address',coLandmark:'landmark',coNote:'note',coMapLink:'mapLink'};
-  Object.keys(map).forEach(function(id){var el=$(id);if(el)el.value=checkout[map[id]]||'';});
-  document.querySelectorAll('input[name="coType"]').forEach(function(r){r.checked=(r.value===checkout.type);});
-  var d=$('coDeliveryFields');if(d)d.hidden=(checkout.type==='Pickup');
-  var st=$('mapStatus');if(st)st.innerHTML=checkout.mapLink?'Map pin set hai: <a href="'+esc(checkout.mapLink)+'" target="_blank" rel="noopener">Google Maps par dekho</a>':'Location pin karne se delivery asaan hogi.';
+/* admin panel */
+function renderAdmin(){
+  var list=loadOrders(),today=new Date().toDateString(),total=0;
+  list.forEach(function(o){if(new Date(o.time).toDateString()===today)total+=o.total;});
+  $('adminTodayTotal').textContent='₹'+total;
+  if(!list.length){$('adminOrders').innerHTML='<div class="admin-empty">Abhi koi order save nahi hai is device par.</div>';return;}
+  $('adminOrders').innerHTML=list.map(function(o){
+    var d=new Date(o.time);
+    var when=d.toLocaleDateString('en-IN')+' · '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    var items=o.items.map(function(it){return '<li>'+it.qty+'x '+esc(it.name)+' ('+esc(it.opt||'Regular')+') — ₹'+(it.price*it.qty)+'</li>';}).join('');
+    return '<div class="admin-order'+(o.done?' done':'')+'"><div class="ao-head"><span>'+when+'</span><b>₹'+o.total+'</b></div><ul>'+items+'</ul>'+
+      '<div class="ao-actions"><button type="button" data-admin-done="'+o.id+'">'+(o.done?'Undo':'✓ Done')+'</button>'+
+      '<button type="button" data-admin-del="'+o.id+'">Clear</button></div></div>';
+  }).join('');
 }
-document.addEventListener('input',function(e){
-  var id=e.target.id;
-  if(id==='coMobile'){
-    checkout.mobile=e.target.value;
-    if(cleanMobile(checkout.mobile).length===10&&applyCustomer(checkout.mobile)){syncCheckoutFields();toast('Purani details mil gayi');}
-    saveCustomer();refreshWa();
-  }
-  else if(id==='coName'){checkout.name=e.target.value;saveCustomer();refreshWa();}
-  else if(id==='coEmail'){checkout.email=e.target.value;saveCustomer();refreshWa();}
-  else if(id==='coAddress'){checkout.address=e.target.value;saveCustomer();refreshWa();}
-  else if(id==='coLandmark'){checkout.landmark=e.target.value;saveCustomer();refreshWa();}
-  else if(id==='coNote'){checkout.note=e.target.value;saveCustomer();refreshWa();}
-  else if(id==='coMapLink'){checkout.mapLink=e.target.value.trim();saveCustomer();syncCheckoutFields();refreshWa();}
-});
-document.addEventListener('change',function(e){
-  if(e.target.name==='coType'){checkout.type=e.target.value;saveCustomer();syncCheckoutFields();refreshWa();}
-});
+function openAdmin(){$('adminPanel').classList.add('on');$('adminPanel').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var p=$('adminPin');if(p&&!$('adminBody').hidden===false)p.focus();}
+function closeAdmin(){$('adminPanel').classList.remove('on');$('adminPanel').setAttribute('aria-hidden','true');document.body.style.overflow='';}
+$('adminOpen').addEventListener('click',openAdmin);
+$('adminClose').addEventListener('click',closeAdmin);
+$('adminPanel').addEventListener('click',function(e){if(e.target.id==='adminPanel')closeAdmin();});
+function tryUnlock(){
+  if($('adminPin').value===ADMIN_PIN){$('adminLogin').hidden=true;$('adminBody').hidden=false;renderAdmin();}
+  else{toast('Galat PIN');$('adminPin').value='';$('adminPin').focus();}
+}
+$('adminUnlock').addEventListener('click',tryUnlock);
+$('adminPin').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock();});
+$('adminClearDone').addEventListener('click',function(){saveOrders(loadOrders().filter(function(o){return !o.done;}));renderAdmin();toast('Done orders clear ho gaye');});
 document.addEventListener('click',function(e){
-  if(e.target.id!=='pinLocation')return;
-  var btn=e.target,st=$('mapStatus');
-  if(!navigator.geolocation){toast('Location is browser mein available nahi hai');return;}
-  btn.disabled=true;btn.textContent='📍 Location dhoondh rahe hain...';
-  navigator.geolocation.getCurrentPosition(function(pos){
-    checkout.mapLink='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;
-    saveCustomer();syncCheckoutFields();refreshWa();
-    btn.disabled=false;btn.textContent='📍 Meri Location Pin Karo';toast('Location pin ho gayi');
-  },function(){
-    btn.disabled=false;btn.textContent='📍 Meri Location Pin Karo';
-    if(st)st.textContent='Location nahi mili. Google Maps link paste kar do.';
-    toast('Location permission nahi mili');
-  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  var d=e.target.closest('[data-admin-done],[data-admin-del]');if(!d)return;
+  var list=loadOrders();
+  if(d.hasAttribute('data-admin-done')){var id=+d.getAttribute('data-admin-done');list.forEach(function(o){if(o.id===id)o.done=!o.done;});}
+  else{var delId=+d.getAttribute('data-admin-del');list=list.filter(function(o){return o.id!==delId;});}
+  saveOrders(list);renderAdmin();
 });
 document.querySelectorAll('[data-wa-generic]').forEach(function(a){
   a.addEventListener('click',function(e){e.preventDefault();const phone="918433601798";const message='*SHAWARMA WAY*\n*ORDER MEMO*\n--------------------\nHi! I want to place an order.\n\nPlease confirm my order.';window.location.href=`https://wa.me/${phone}?text=${encodeURIComponent(message)}`;});
@@ -863,7 +841,7 @@ $('mobileTray').addEventListener('click',openDrawer);
 $('closeTray').addEventListener('click',closeDrawer);
 $('scrim').addEventListener('click',closeDrawer);
 $('clearTray').addEventListener('click',function(){tray={};renderMenu(false);renderTray();toast('Tray cleared');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();closeAdmin();}});
 renderCats();renderTags();renderMenu(true);renderTray();
 /* count-up */
 document.querySelectorAll('[data-count]').forEach(function(el){
