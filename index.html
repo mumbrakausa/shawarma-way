@@ -586,6 +586,59 @@ header{background:rgba(5,5,5,.92);border-bottom:1px solid rgba(245,168,0,.55)}
 footer{background:#050505;border-top:1px solid rgba(245,168,0,.55)}
 .logo small{color:var(--chef-blue)}
 .drawer{background:#0a0a0a;border-left:1px solid #f5a800}
+
+/* MENU + LOGO THEME v2 (Ayaz 20 Dec: blue must be clearly visible) black menu, amber pills, chef-blue, red bow-tie accent */
+:root{--chef-blue:#1b9bd8;--chef-deep:#0b5e8a;--chef-dark:#073b5c;--chef-light:#7ec8e3;--bow-red:#e53935}
+::selection{background:var(--chef-blue);color:#fff}
+#progress{background:linear-gradient(90deg,var(--chef-blue),#f5a800)!important}
+body{background:#050505!important;color:#fff!important}
+header{background:linear-gradient(90deg,#073b5c,#0b6fa8 52%,#073b5c)!important;border-bottom:3px solid #f5a800!important;box-shadow:0 10px 34px rgba(27,155,216,.35)}
+.logo b{color:#fff!important}.logo b em{color:#f5a800!important}
+.logo small{color:var(--chef-light)!important}
+.logo-img,.foot-logo{border:3px solid #f5a800!important;box-shadow:0 0 0 3px var(--chef-blue),0 0 22px rgba(27,155,216,.65)}
+.navlinks a{color:#eaf6fd!important}
+.navlinks a:hover{background:#f5a800!important;color:#111!important}
+.nav-offers{background:#f5a800!important;color:#111!important;box-shadow:0 4px 0 #a96f00}
+.signin-btn{background:#fff!important;color:var(--chef-deep)!important;border:2px solid #fff!important}
+.signin-btn:hover{background:#f5a800!important;color:#111!important;border-color:#f5a800!important}
+.tray-btn{background:#f5a800!important;color:#111!important;box-shadow:0 4px 0 #a96f00}
+.tray-btn .count{background:var(--bow-red)!important;color:#fff!important}
+.hero{background:radial-gradient(820px 540px at 8% 18%,rgba(27,155,216,.38),transparent 62%),radial-gradient(900px 560px at 88% 26%,rgba(245,168,0,.22),transparent 62%),linear-gradient(180deg,#07131c,#050505 80%)!important}
+.pill-title,.sec-pill{background:#f5a800!important;color:#111!important;box-shadow:5px 5px 0 var(--chef-blue),0 10px 26px rgba(245,168,0,.3)!important}
+.hero h1{color:#fff}.hero h1 .amber{color:#f5a800!important}
+.open-badge{border-color:var(--chef-blue)!important;background:rgba(27,155,216,.16)!important;color:#bfe9fb!important}
+.btn-amber{background:#f5a800!important;color:#111!important;box-shadow:0 6px 0 #a96f00!important}
+.btn-ghost,.btn-offers{background:linear-gradient(135deg,var(--chef-blue),var(--chef-deep))!important;color:#fff!important;border:2px solid var(--chef-light)!important;box-shadow:0 6px 0 #063a57,0 14px 30px rgba(27,155,216,.35)!important}
+.hero-stats div{background:rgba(7,59,92,.55)!important;border:1.5px solid var(--chef-blue)!important}
+.hero-stats b{color:#35b6f2!important}
+.chip{background:var(--chef-deep)!important;border:2px solid var(--chef-light)!important;color:#fff!important}
+.chip b{color:#f5a800!important}
+.chip-b{background:#f5a800!important;border-color:#f5a800!important;color:#111!important}.chip-b b{color:#111!important}
+.hero-ring{border-color:rgba(27,155,216,.65)!important}
+.marquee{background:#f5a800!important;color:#111!important}
+.marquee.rev{background:linear-gradient(90deg,var(--chef-deep),var(--chef-blue),var(--chef-deep))!important;border-block:2px solid #f5a800!important}
+.marquee.rev .marquee-track{color:#fff!important}
+.cat-pill{background:rgba(7,59,92,.6)!important;border:2px solid var(--chef-blue)!important;color:#eaf6fd!important}
+.cat-pill:hover{border-color:#f5a800!important;color:#f5a800!important}
+.cat-pill.active{background:linear-gradient(135deg,var(--chef-blue),var(--chef-deep))!important;border-color:var(--chef-light)!important;color:#fff!important;box-shadow:0 5px 0 #063a57,0 0 0 2px #f5a800}
+.tag-btn{border-color:rgba(27,155,216,.65)!important;color:#cfeefb!important}
+.tag-btn.active{background:var(--chef-blue)!important;border-color:var(--chef-light)!important;color:#fff!important}
+.search,.menu-tools{background:#0a1620!important;border:1.5px solid var(--chef-blue)!important}
+.item,.cat-card,.combo-card,.co-card,.reward-card{background:linear-gradient(160deg,#0c1c28,#070707 68%)!important;border:1.5px solid rgba(27,155,216,.6)!important}
+.item:hover{border-color:#f5a800!important;box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 34px rgba(27,155,216,.4)!important}
+.price-badge{background:#f5a800!important;color:#111!important;box-shadow:0 4px 0 #a96f00}
+.best-badge{background:var(--chef-blue)!important;color:#fff!important}
+.add-btn,.apply-btn,.combo-card button{background:linear-gradient(135deg,var(--chef-blue),var(--chef-deep))!important;color:#fff!important;box-shadow:0 4px 0 #063a57!important;border:0}
+.add-btn:hover,.apply-btn:hover{background:var(--chef-blue)!important}
+.opt.sel,.spice-btn.sel,.size-card.sel{background:var(--chef-blue)!important;color:#fff!important;border-color:var(--chef-light)!important}
+.reward-btn{background:linear-gradient(135deg,var(--chef-blue),var(--chef-deep))!important;color:#fff!important;box-shadow:0 3px 0 #063a57!important}
+.reward-btn.green{background:#25d366!important;color:#052e16!important}
+.reward-btn.ghost{background:transparent!important;color:var(--chef-light)!important;border:2px solid var(--chef-blue)!important;box-shadow:none!important}
+.hot{color:var(--bow-red)!important}
+.drawer{background:#07131c!important;border-left:3px solid var(--chef-blue)!important}
+.drawer-head{background:linear-gradient(90deg,#073b5c,#0b6fa8)!important;border-bottom:3px solid #f5a800!important}
+footer{background:linear-gradient(180deg,#073b5c,#04121d)!important;border-top:3px solid #f5a800!important}
+footer p{color:#cfeefb!important}
 </style>
 </head>
 <body>
