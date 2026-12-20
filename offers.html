@@ -447,6 +447,18 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .co-signin-line{font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}
 .co-signin-line button{color:var(--amber2);font-weight:900;text-decoration:underline}
 .checkout-box .bill-lines{border-top:1.5px dashed var(--line);padding-top:10px}
+
+/* current offers + bring bag */
+.current-offers{padding:34px 0 6px}
+.co-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:760px){.co-grid{grid-template-columns:repeat(3,1fr)}}
+.co-card{background:linear-gradient(160deg,#2a1603,#170d04);border:1.5px solid rgba(255,168,18,.4);border-radius:18px;padding:16px}
+.co-card b{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;line-height:1.15;color:var(--amber2);display:block}
+.co-card span{font-size:13.5px;color:var(--muted);font-weight:700}
+.co-card.hot{background:linear-gradient(135deg,#e63b2e,#ff6a00);border-color:#ffb03a}.co-card.hot b,.co-card.hot span{color:#fff}
+.co-card.bag{background:linear-gradient(135deg,#123d1e,#0d2413);border-color:#35b558}.co-card.bag b{color:#7ee89a}
+.bag-check{display:flex;gap:10px;align-items:flex-start;background:rgba(53,181,88,.12);border:1.5px solid rgba(53,181,88,.5);border-radius:14px;padding:12px;margin-top:12px;font-weight:800;font-size:14px;cursor:pointer}
+.bag-check input{width:20px;height:20px;flex:none;accent-color:#35b558}
 </style>
 </head>
 <body>
@@ -464,6 +476,18 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
     <a class="signin-btn" href="index.html#menu">Order Karo →</a>
   </div>
 </header>
+<section class="current-offers" id="current-offers"><div class="wrap">
+<span class="sec-pill">🔥 Current Offers</span>
+<h2 class="display" style="font-size:clamp(30px,6vw,52px);margin-top:10px">Aaj Ke <span style="color:var(--amber)">Offers</span></h2>
+<div class="co-grid">
+<div class="co-card hot"><b>2 Chicken Burgers ₹99</b><span>Sirf ₹99 mein 2 chicken burgers — counter / WhatsApp order par.</span></div>
+<div class="co-card hot"><b>Buy 2 Shawarmas, Get 1 Free</b><span>2 shawarma lo, teesra FREE.</span></div>
+<div class="co-card"><b>Delicious Platter</b><span>Shawarma platters from ₹240 — full loaded board.</span></div>
+<div class="co-card"><b>Fries Bowl</b><span>Crispy fries bowl, shawarma ke saath perfect.</span></div>
+<div class="co-card"><b>Free Home Delivery</b><span>Call / WhatsApp: <a href="tel:+918433601798" style="color:var(--amber2);text-decoration:underline">8433601798</a></span></div>
+<div class="co-card bag"><b>🛍️ Bring Your Own Bag</b><span>Apna bag lao, counter par extra discount / free fries pao. Plastic kam, fayda zyada!</span></div>
+</div></div></section>
+
 <div class="happy-banner" id="happyBanner">🔥 Happy Hours Flash Sale <span id="happyText">Evening Rush Deal</span><b id="happyTimer">--:--:--</b></div>
 <main>
 <section class="rewards" id="rewards">
