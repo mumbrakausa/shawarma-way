@@ -904,7 +904,10 @@ var AREAS={'MM Valley':0,'Kausa':20,'Amrut Nagar':30,'Pickup':0};
 var cust=Object.assign({area:'MM Valley',address:'',landmark:'',slot:'Jitna jaldi ho sake',addresses:[],name:'',mobile:'',email:'',mode:'delivery',payment:'Cash'},lsGet('sw_customer_v1',{}));
 var account=lsGet('sw_account_v1',null);
 if(account){cust.name=cust.name||account.name||'';cust.mobile=cust.mobile||account.mobile||'';cust.email=cust.email||account.email||'';}
-var loyalty=lsGet('sw_loyalty_v1',{stamps:0,coupon:''});
+var loyalty=lsGet('sw_loyalty_v2',{stamps:0,coupon:'',redeemed:false});
+/* Loyalty counter-code gate: stamp/redeem sirf counter code se. Static site hai, ye hash check hai — asli suraksha counter par code na batane mein hai. */
+function counterOk(v){var s='SWC'+String(v||'').trim(),h=7;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000000007;}return h===805318062;}
+
 var spinState=lsGet('sw_spin_v1',{coupon:'',amount:0,day:''});
 var offerTag=lsGet('sw_offer_tag','');
 var incomingRef=(new URLSearchParams(location.search).get('ref')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
@@ -914,7 +917,7 @@ function spinDiscount(){return spinState.amount||0;}
 function grandTotal(){return Math.max(0,trayTotal()+deliveryCharge()-referralDiscount()-spinDiscount());}
 function couponLines(){
   var out=[];
-  if(loyalty.coupon)out.push('Loyalty Coupon: '+loyalty.coupon+' (Free Classic Shawarma)');
+  if(loyalty.coupon&&loyalty.redeemed)out.push('Loyalty Coupon: '+loyalty.coupon+' (Free Classic Shawarma — counter verified)');
   if(spinState.coupon)out.push('Spin Coupon: '+spinState.coupon);
   if(offerTag)out.push('Offer: '+offerTag);
   if(incomingRef)out.push('Referral Code: '+incomingRef+(referralDiscount()?' (Rs.50 off applied)':' (Rs.50 off on Rs.399+)'));
@@ -1258,7 +1261,7 @@ $('accountForm').addEventListener('submit',function(e){
 function renderLoyalty(){
   var row=$('stampRow');if(!row)return;
   row.innerHTML=[0,1,2,3,4].map(function(i){return '<span class="stamp'+(i<loyalty.stamps?' on':'')+'">'+(i<loyalty.stamps?'🌯':(i+1))+'</span>';}).join('');
-  $('loyaltyText').textContent=loyalty.coupon?'Coupon unlock ho gaya! Agle order mein FREE Classic Shawarma milega.':(loyalty.stamps+'/5 stamps — aur '+(5-loyalty.stamps)+' order par FREE Classic Shawarma!');
+  $('loyaltyText').textContent=loyalty.coupon?(loyalty.redeemed?'Coupon counter se verify ho gaya! Agle order mein FREE Classic Shawarma milega.':'Coupon unlock ho gaya! Counter par code dalwa kar FREE Classic Shawarma lo.'):(loyalty.stamps+'/5 stamps — aur '+(5-loyalty.stamps)+' order par FREE Classic Shawarma!');
   var c=$('loyaltyCoupon');c.hidden=!loyalty.coupon;c.textContent=loyalty.coupon?'🎉 FREE Coupon: '+loyalty.coupon:'';
 }
 function myRefCode(){
@@ -1351,9 +1354,8 @@ $('waOrderBtn').addEventListener('click',function(e){
   if(!validateCheckout())return;
   if(!account&&cust.name&&validMobile(cust.mobile)){account={name:cust.name,mobile:cust.mobile,email:cust.email||'',created:new Date().toISOString()};lsSet('sw_account_v1',account);updateSignInBtn();}
   var link=buildWhatsAppLink();saveOrderLocal();
-  if(loyalty.coupon){loyalty={stamps:0,coupon:''};}
-  else{loyalty.stamps++;if(loyalty.stamps>=5)loyalty.coupon='FREE-CLASSIC-'+Math.random().toString(36).slice(2,7).toUpperCase();}
-  lsSet('sw_loyalty_v1',loyalty);
+  /* Stamp yahan NAHI badhta — stamp sirf counter code se offers page par milta hai. Redeemed coupon order ke baad khatam. */
+  if(loyalty.coupon&&loyalty.redeemed){loyalty={stamps:0,coupon:'',redeemed:false};lsSet('sw_loyalty_v2',loyalty);}
   if(spinState.coupon){spinState={coupon:'',amount:0,day:spinState.day};lsSet('sw_spin_v1',spinState);}
   renderLoyalty();renderReorder();renderSpinCoupon();
   window.location.href=link;

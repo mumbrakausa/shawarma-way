@@ -565,10 +565,13 @@ section{padding:64px 0}
     <div class="reward-grid">
       <div class="reward-card">
         <h3>🎟️ Loyalty Stamp Card</h3>
-        <p><b>Buy 5, Get 1 Free</b> Classic Shawarma. Har WhatsApp order par 1 stamp milega.</p>
+        <p><b>Buy 5, Get 1 Free</b> Classic Shawarma. Payment ke baad counter se code dalwao, tabhi stamp milega.</p>
         <div class="stamps" id="stampRow"></div>
         <p id="loyaltyText"></p>
         <div class="coupon-box" id="loyaltyCoupon" hidden></div>
+        <input class="reward-input" id="counterCode" inputmode="numeric" autocomplete="off" placeholder="Counter code (staff dalega)" aria-label="Counter code">
+        <button type="button" class="reward-btn" id="counterBtn">Counter Code Se Stamp Lo</button>
+        <p style="font-size:12px;opacity:.75;margin-top:6px">Stamp aur free coupon sirf counter code se chalega. Bina code ke fake order par benefit nahi milega.</p>
       </div>
       <div class="reward-card">
         <h3>👥 Refer &amp; Earn ₹50</h3>
@@ -644,12 +647,15 @@ function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var toastTimer=null;
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('on');},2600);}
-var loyalty=lsGet('sw_loyalty_v1',{stamps:0,coupon:''});
+var loyalty=lsGet('sw_loyalty_v2',{stamps:0,coupon:'',redeemed:false});
+/* Loyalty counter-code gate: stamp/redeem sirf counter code se. Static site hai, ye hash check hai — asli suraksha counter par code na batane mein hai. */
+function counterOk(v){var s='SWC'+String(v||'').trim(),h=7;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000000007;}return h===805318062;}
+
 var spinState=lsGet('sw_spin_v1',{coupon:'',amount:0,day:''});
 function trayTotal(){var tray=lsGet('sw_tray_v1',{})||{},t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;return t;}
 function renderLoyalty(){
   $('stampRow').innerHTML=[0,1,2,3,4].map(function(i){return '<span class="stamp'+(i<loyalty.stamps?' on':'')+'">'+(i<loyalty.stamps?'🌯':(i+1))+'</span>';}).join('');
-  $('loyaltyText').textContent=loyalty.coupon?'Coupon unlock ho gaya! Agle order mein FREE Classic Shawarma milega.':(loyalty.stamps+'/5 stamps — aur '+(5-loyalty.stamps)+' order par FREE Classic Shawarma!');
+  $('loyaltyText').textContent=loyalty.coupon?(loyalty.redeemed?'Coupon counter se verify ho gaya! Agle order mein FREE Classic Shawarma milega.':'Coupon unlock ho gaya! Counter par code dalwa kar FREE Classic Shawarma lo.'):(loyalty.stamps+'/5 stamps — aur '+(5-loyalty.stamps)+' order par FREE Classic Shawarma!');
   var c=$('loyaltyCoupon');c.hidden=!loyalty.coupon;c.textContent=loyalty.coupon?'🎉 FREE Coupon: '+loyalty.coupon:'';
 }
 function myRefCode(){var code=lsGet('sw_ref_code','');if(!code){code='SW'+Math.random().toString(36).slice(2,7).toUpperCase();lsSet('sw_ref_code',code);}return code;}
@@ -698,6 +704,22 @@ function tickHappy(){
   if($('happyTimer2'))$('happyTimer2').textContent=t;
   if($('happyText'))$('happyText').textContent=label;
 }
+
+$('counterBtn').addEventListener('click',function(){
+  var v=$('counterCode').value;
+  if(!counterOk(v)){toast('Galat counter code hai');return;}
+  $('counterCode').value='';
+  if(loyalty.coupon&&!loyalty.redeemed){
+    loyalty.redeemed=true;lsSet('sw_loyalty_v2',loyalty);renderLoyalty();
+    toast('🎉 Coupon verify ho gaya! Agle order mein FREE Classic Shawarma');
+    return;
+  }
+  if(loyalty.coupon&&loyalty.redeemed){toast('Coupon pehle se verify hai, order mein use karo');return;}
+  loyalty.stamps=(loyalty.stamps||0)+1;
+  if(loyalty.stamps>=5){loyalty.stamps=5;loyalty.coupon='FREE-CLASSIC-'+Math.random().toString(36).slice(2,7).toUpperCase();loyalty.redeemed=false;}
+  lsSet('sw_loyalty_v2',loyalty);renderLoyalty();
+  toast(loyalty.coupon?'🎉 5 stamps pure! Counter code se coupon verify karo':'🌯 Stamp mil gaya: '+loyalty.stamps+'/5');
+});
 renderLoyalty();renderReferral();renderReorder();renderSpinCoupon();tickHappy();setInterval(tickHappy,1000);
 $('spinOpen').addEventListener('click',openSpin);
 $('spinClose').addEventListener('click',closeSpin);
