@@ -469,6 +469,13 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .bag-check{display:flex;gap:10px;align-items:flex-start;background:rgba(53,181,88,.12);border:1.5px solid rgba(53,181,88,.5);border-radius:14px;padding:12px;margin-top:12px;font-weight:800;font-size:14px;cursor:pointer}
 .bag-check input{width:20px;height:20px;flex:none;accent-color:#35b558}
 .logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);flex:none}.foot-logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);margin:0 auto 12px;display:block}
+
+.reels-sec{padding:30px 0 6px}.reels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:640px){.reels-grid{grid-template-columns:1fr 1fr 1fr;gap:7px}}
+.reel-card{aspect-ratio:9/14;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(170deg,#3a1c05,#120a04 70%);border:1.5px solid rgba(255,168,18,.45);position:relative;overflow:hidden}
+.reel-card:before{content:'▶';position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;background:var(--amber);color:#160c02;display:grid;place-items:center;font-size:15px}
+.reel-card b{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:18px;line-height:1.15;color:#fff}
+.reel-card span{font-size:12.5px;color:var(--amber2);font-weight:800}
 </style>
 </head>
 <body>
@@ -544,8 +551,19 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 <div class="co-card"><b>Delicious Platter</b><span>Shawarma platters from ₹240 — full loaded board.</span></div>
 <div class="co-card"><b>Fries Bowl</b><span>Crispy fries bowl, shawarma ke saath perfect.</span></div>
 <div class="co-card"><b>Free Home Delivery</b><span>Call / WhatsApp: <a href="tel:+918433601798" style="color:var(--amber2);text-decoration:underline">8433601798</a></span></div>
-<div class="co-card bag"><b>🛍️ Bring Your Own Bag</b><span>Apna bag lao, counter par extra discount / free fries pao. Plastic kam, fayda zyada!</span></div>
+<div class="co-card bag"><b>🛍️ Bring Your Own Bag</b><span>Apna chips bag lao, usi mein loaded shawarma experience lo — counter par extra discount / free fries offer bhi!</span></div>
 </div></div></section>
+
+<section class="reels-sec" id="instagram-reels"><div class="wrap">
+<span class="sec-pill">📸 Instagram @shawarmaaway</span>
+<h2 class="display" style="font-size:clamp(30px,6vw,52px);margin-top:10px">Watch Our <span style="color:var(--amber)">Reels</span></h2>
+<div class="reels-grid">
+<a class="reel-card" href="https://www.instagram.com/reel/DhF5LGkhrwU/" target="_blank" rel="noopener"><b>Buy 2 Get 1 Free</b><span>@munaszza.shaikh · Watch Reel →</span></a>
+<a class="reel-card" href="https://www.instagram.com/reel/Dg0ThjCzFYp/" target="_blank" rel="noopener"><b>2 Burgers ₹99</b><span>@iamzkv · Watch Reel →</span></a>
+<a class="reel-card" href="https://www.instagram.com/reel/DgaSo5sATzW/" target="_blank" rel="noopener"><b>Mumbra Foodies Offer</b><span>@unscripted_by_me · Watch Reel →</span></a>
+</div>
+<p style="margin-top:12px;font-weight:800"><a href="https://www.instagram.com/shawarmaaway" target="_blank" rel="noopener" style="color:var(--amber2);text-decoration:underline">Follow @shawarmaaway on Instagram →</a></p>
+</div></section>
 <section id="categories">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -815,7 +833,7 @@ function buildWhatsAppLink(){
   if(cust.mobile)extra.push('Mobile: '+cust.mobile);
   if(cust.email)extra.push('Email: '+cust.email);
   extra.push(cust.mode==='pickup'?'Pickup from shop':'Delivery - '+cust.area);
-  if(cust.bringBag)extra.push('Bring Your Own Bag: YES - apna bag launga/laungi, counter par extra discount/free fries offer');
+  if(cust.bringBag)extra.push('Bring Your Own Bag: YES - apna chips bag launga/laungi, Bring Your Bag experience + counter par extra discount/free fries offer');
   if(cust.mode!=='pickup'&&cust.address)extra.push('Address: '+cust.address);
   if(cust.mode!=='pickup'&&cust.landmark)extra.push('Landmark: '+cust.landmark);
   extra.push('Time Slot: '+cust.slot);
@@ -1041,7 +1059,7 @@ function checkoutHTML(){
     '<label>Payment Method</label><div class="co-toggle">'+
     '<button type="button" data-pay="Cash" class="'+(cust.payment!=='UPI'?'sel':'')+'">💵 Cash<small>Delivery / pickup par</small></button>'+
     '<button type="button" data-pay="UPI" class="'+(cust.payment==='UPI'?'sel':'')+'">📱 UPI<small>Order confirm par details</small></button></div>'+
-    '<label class="bag-check"><input type="checkbox" id="coBag"'+(cust.bringBag?' checked':'')+'><span>🛍️ Bring Your Own Bag — apna bag launga/laungi, counter par extra discount / free fries offer chahiye</span></label>'+
+    '<label class="bag-check"><input type="checkbox" id="coBag"'+(cust.bringBag?' checked':'')+'><span>🛍️ Bring Your Own Bag — apna chips bag launga/laungi — Bring Your Bag experience + counter par extra discount / free fries offer chahiye</span></label>'+
     coupons+
     (sub>=399?'<button type="button" class="reward-btn" id="coSpin">🎡 Spin Wheel — Prize Jeeto</button>':'<p style="font-size:13px;color:var(--muted);font-weight:700;margin-top:10px">₹399+ par Spin Wheel + FREE delivery milega. Abhi ₹'+(399-sub)+' aur add karo. <a href="offers.html" style="color:var(--amber2);text-decoration:underline">Offers dekho</a></p>')+
     '<div class="co-step"><i>4</i><b>Order Summary</b></div>'+
