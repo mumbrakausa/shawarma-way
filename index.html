@@ -527,6 +527,12 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 @media(max-width:620px){.cat-grid{grid-template-columns:1fr 1fr!important}.cat-grid .cat-card:last-child{grid-column:span 2;aspect-ratio:3/1.7}}
 .co-card.hot b,.co-card.hot .desc{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .co-card b .pop,.co-card .desc .pop{color:#fff!important;background:#1c0e00;padding:1px 10px;border-radius:999px}
+.co-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.co-card b{line-height:1.45}
+.co-card .desc{line-height:1.6;margin:0}
+.co-card b .pop,.co-card .desc .pop{animation:none;transform:none;display:inline-block;vertical-align:baseline;margin:2px 0;padding:2px 12px;line-height:1.35}
+.co-card br{display:none}
+.co-card .apply-btn{margin-top:auto}
 .apply-btn{margin-top:14px;background:#fff;color:#b32d00;border:0;border-radius:999px;padding:11px 20px;font-weight:900;cursor:pointer;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .apply-btn:active{transform:scale(.96)}
 .open-badge{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;padding:7px 14px;border-radius:999px;font-weight:900;font-size:13px;border:1.5px solid}
@@ -612,9 +618,9 @@ section{padding:64px 0}
         <a class="btn btn-ghost" href="#categories">5 Categories</a>
       </div>
       <div class="hero-stats rise" style="animation-delay:.7s">
-        <div><b data-count="67">0</b><span>Menu Items</span></div>
-        <div><b data-count="22">0</b><span>Shawarmas</span></div>
-        <div><b>₹<span data-count="70">0</span></b><span>Starting At</span></div>
+        <div><b data-count="67">67</b><span>Menu Items</span></div>
+        <div><b data-count="22">22</b><span>Shawarmas</span></div>
+        <div><b>₹<span data-count="70">70</span></b><span>Starting At</span></div>
       </div>
     </div>
     <div class="hero-media rise" style="animation-delay:.3s" id="heroMedia">
@@ -1550,8 +1556,6 @@ if(!reduced){
     });
   })(0);
 }
-})();
-
 /* === Ayaz update: offers, combos, upsell, open badge, order again, drinks placeholder === */
 /* EDITABLE combo prices/items — Ayaz yahan margin ke hisaab se badlo */
 var COMBOS=[
@@ -1627,6 +1631,7 @@ if($('orderAgainBtn'))$('orderAgainBtn').addEventListener('click',function(){
   renderMenu(false);renderTray();openDrawer();toast('Last order tray mein aa gaya 🔁');
 });
 renderCombos();tickOpenBadge();setInterval(tickOpenBadge,60000);renderOrderAgain();
+})();
 </script>
 </body>
 </html>
