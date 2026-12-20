@@ -581,6 +581,29 @@ section{padding:64px 0}
  .combo-grid{gap:10px;margin-top:12px}
 }
 
+
+/* === Combo motion + images (Ayaz 21 Dec) === */
+.combo-card{position:relative;overflow:hidden;padding:0;opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1.2),border-color .3s,box-shadow .3s}
+.combo-card.in{opacity:1;transform:none}
+.combo-card:hover,.combo-card:active{transform:translateY(-5px) scale(1.015);border-color:var(--amber);box-shadow:0 16px 38px rgba(255,140,0,.28)}
+.combo-media{position:relative;height:150px;overflow:hidden}
+.combo-media img{width:100%;height:100%;object-fit:cover;display:block;animation:comboZoom 7s ease-in-out infinite alternate}
+@keyframes comboZoom{from{transform:scale(1)}to{transform:scale(1.12) rotate(.6deg)}}
+.combo-media:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,5,0,.88));pointer-events:none}
+.combo-media:before{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:comboShine 3.8s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes comboShine{0%,55%{left:-60%}85%,100%{left:130%}}
+.combo-badge{position:absolute;top:12px;left:12px;z-index:3;background:linear-gradient(135deg,var(--amber),var(--orange));color:#1c0e00;font-weight:900;font-size:12px;padding:6px 11px;border-radius:999px;animation:comboFloat 2.2s ease-in-out infinite;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+@keyframes comboFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.combo-nv{position:absolute;top:12px;right:12px;z-index:3;width:20px;height:20px;background:#fff;border:2px solid #a33;border-radius:4px;display:grid;place-items:center}
+.combo-nv i{width:9px;height:9px;background:#a33;border-radius:50%}
+.combo-body{padding:16px 18px 18px}
+.combo-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.combo-chips span{background:rgba(255,168,18,.14);border:1px solid rgba(255,168,18,.4);color:#ffd98a;font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px}
+.combo-price{display:inline-block;animation:comboPop 2.6s ease-in-out infinite}
+@keyframes comboPop{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.combo-card button{transition:transform .2s}
+.combo-card button:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.combo-card,.combo-media img,.combo-badge,.combo-price{animation:none!important;transition:none;opacity:1;transform:none}}
 </style>
 <style>
 .burger-offer-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:28px 18px;border:2px dashed var(--amber,#ffa812);border-radius:22px;background:linear-gradient(160deg,rgba(255,168,18,.18),rgba(255,120,0,.06));min-height:100%}
@@ -1607,9 +1630,14 @@ function addCustomTray(name,opt,price,custom){
 }
 function renderCombos(){
   var g=$('comboGrid');if(!g)return;
+  var badges=['🔥 Bestseller','👥 Duo Deal','👑 Triple Treat','🌶️ Spicy Pick','🧀 Cheese Lovers','⭐ Squad Favourite','👨‍👩‍👧 Family Pack'];
+  var imgs=['Classic Shawarma','Peri Peri Shawarma','Cheese Shawarma','Peri Peri Shawarma','Cheese Shawarma','Cheese Chipotle Platter','Classic Shawarma'];
   g.innerHTML=COMBOS.map(function(c,i){
-    return '<div class="combo-card"><b>'+esc(c.name)+'</b><p>'+esc(c.desc)+'</p><span class="combo-price">₹'+c.price+'</span><br><button type="button" data-combo="'+i+'">Tray Mein Add Karo +</button></div>';
+    var chips=c.desc.split(' + ').map(function(x){var ic=x.indexOf('Cold Drink')>=0?'🥤':(x.indexOf('Fries')>=0?'🍟':(x.indexOf('Platter')>=0?'🍽️':'🌯'));return '<span>'+ic+' '+esc(x)+'</span>';}).join('');
+    var src='';try{src=imgFor('Shawarma',{name:imgs[i]||'Classic Shawarma'});}catch(e){}
+    return '<div class="combo-card" style="transition-delay:'+(i*90)+'ms"><div class="combo-media">'+(src?'<img loading="lazy" alt="'+esc(c.name)+' combo at Shawarma Way Mumbra Kausa" src="'+src+'">':'')+'<span class="combo-badge">'+badges[i]+'</span><span class="combo-nv" title="Non-veg"><i></i></span></div><div class="combo-body"><b>'+esc(c.name)+'</b><div class="combo-chips">'+chips+'</div><span class="combo-price">₹'+c.price+'</span><br><button type="button" data-combo="'+i+'">Tray Mein Add Karo +</button></div></div>';
   }).join('');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});g.querySelectorAll('.combo-card').forEach(function(el){io.observe(el);});}else{g.querySelectorAll('.combo-card').forEach(function(el){el.classList.add('in');});}
   g.querySelectorAll('[data-combo]').forEach(function(b){b.addEventListener('click',function(){
     var c=COMBOS[+b.getAttribute('data-combo')];
     addCustomTray(c.name,'Combo',c.price,c.desc);toast('Added — '+c.name+' · ₹'+c.price);openDrawer();
