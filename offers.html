@@ -359,11 +359,6 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .reward-btn:disabled{opacity:.45;cursor:not-allowed}
 .reward-input{width:100%;background:#0d0803;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 11px;font:inherit;font-size:13px;font-weight:700;margin-top:8px}
 .ref-link{font-size:13px;color:var(--amber2);font-weight:800;word-break:break-all;margin-top:10px}
-.insta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
-.insta-card{display:block;background:linear-gradient(150deg,#3a1230,#1a1109 60%);border:1.5px solid rgba(255,120,200,.35);border-radius:16px;padding:14px}
-.insta-card b{font-family:'Anton',sans-serif;font-weight:400;font-size:19px;text-transform:uppercase;display:block}
-.insta-card span{color:var(--muted);font-weight:700;font-size:12.5px}
-.insta-card em{display:inline-block;margin-top:8px;background:#e63b8f;color:#fff;font-style:normal;font-weight:900;padding:7px 13px;font-size:13px;border-radius:999px}
 .checkout-box{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
 .checkout-box h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:var(--amber);font-size:19px;margin-bottom:10px}
 .checkout-box label{display:block;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px}
@@ -408,11 +403,6 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .reward-btn{padding:7px 10px;font-size:11px;margin-top:7px;max-width:100%;text-align:center}
 .reward-input{padding:7px 9px;font-size:11.5px;margin-top:6px}
 .ref-link{font-size:10.5px;margin-top:6px}
-.insta-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.insta-card{padding:10px;border-radius:13px;min-width:0}
-.insta-card b{font-size:13.5px;word-break:break-word}
-.insta-card span{font-size:10.5px;line-height:1.3}
-.insta-card em{padding:6px 9px;font-size:11px;margin-top:6px}
 }
 
 /* OFFERS NAV + ACCOUNT + SHOOPY-STYLE CHECKOUT */
@@ -448,7 +438,7 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .co-signin-line button{color:var(--amber2);font-weight:900;text-decoration:underline}
 .checkout-box .bill-lines{border-top:1.5px dashed var(--line);padding-top:10px}
 
-/* current offers + bring bag */
+/* current offers */
 .current-offers{padding:34px 0 6px}
 .co-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
 @media(min-width:760px){.co-grid{grid-template-columns:repeat(3,1fr)}}
@@ -456,17 +446,26 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .co-card b{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;line-height:1.15;color:var(--amber2);display:block}
 .co-card span{font-size:13.5px;color:var(--muted);font-weight:700}
 .co-card.hot{background:linear-gradient(135deg,#e63b2e,#ff6a00);border-color:#ffb03a}.co-card.hot b,.co-card.hot span{color:#fff}
-.co-card.bag{background:linear-gradient(135deg,#123d1e,#0d2413);border-color:#35b558}.co-card.bag b{color:#7ee89a}
-.bag-check{display:flex;gap:10px;align-items:flex-start;background:rgba(53,181,88,.12);border:1.5px solid rgba(53,181,88,.5);border-radius:14px;padding:12px;margin-top:12px;font-weight:800;font-size:14px;cursor:pointer}
-.bag-check input{width:20px;height:20px;flex:none;accent-color:#35b558}
 .logo-img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);flex:none}.foot-logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--amber);margin:0 auto 12px;display:block}
 
-.reels-sec{padding:30px 0 6px}.reels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-@media(max-width:640px){.reels-grid{grid-template-columns:1fr 1fr 1fr;gap:7px}}
-.reel-card{aspect-ratio:9/14;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(170deg,#3a1c05,#120a04 70%);border:1.5px solid rgba(255,168,18,.45);position:relative;overflow:hidden}
-.reel-card:before{content:'▶';position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:50%;background:var(--amber);color:#160c02;display:grid;place-items:center;font-size:15px}
-.reel-card b{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:18px;line-height:1.15;color:#fff}
-.reel-card span{font-size:12.5px;color:var(--amber2);font-weight:800}
+
+/* offers motion */
+@keyframes coIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes coShine{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes coPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,.45)}50%{box-shadow:0 0 0 9px rgba(255,106,0,0)}}
+@keyframes coFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.co-card{position:relative;overflow:hidden;animation:coIn .65s cubic-bezier(.2,.9,.25,1.2) both;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;will-change:transform}
+.co-card:nth-child(2){animation-delay:.12s}.co-card:nth-child(3){animation-delay:.24s}
+.co-card:after{content:'';position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:coShine 3.2s ease-in-out infinite;pointer-events:none}
+.co-card:nth-child(2):after{animation-delay:.7s}.co-card:nth-child(3):after{animation-delay:1.4s}
+.co-card.hot{animation:coIn .65s cubic-bezier(.2,.9,.25,1.2) both,coPulse 2.2s ease-in-out .8s infinite}
+.co-card:hover{transform:translateY(-5px) scale(1.02);border-color:var(--amber);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.co-card:active{transform:scale(.97)}
+.co-card b{animation:coFloat 3s ease-in-out infinite}
+.reward-card{animation:coIn .6s ease both;transition:transform .25s ease,border-color .25s ease}
+.reward-card:nth-child(2){animation-delay:.08s}.reward-card:nth-child(3){animation-delay:.16s}.reward-card:nth-child(4){animation-delay:.24s}.reward-card:nth-child(5){animation-delay:.32s}.reward-card:nth-child(6){animation-delay:.4s}
+.reward-card:hover{transform:translateY(-4px);border-color:var(--amber)}
+.reward-card:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -490,24 +489,11 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 <div class="co-grid">
 <div class="co-card hot"><b>2 Chicken Burgers ₹99</b><span>Sirf ₹99 mein 2 chicken burgers — counter / WhatsApp order par.</span></div>
 <div class="co-card hot"><b>Buy 2 Shawarmas, Get 1 Free</b><span>2 shawarma lo, teesra FREE.</span></div>
-<div class="co-card"><b>Delicious Platter</b><span>Shawarma platters from ₹240 — full loaded board.</span></div>
 <div class="co-card"><b>Fries Bowl</b><span>Crispy fries bowl, shawarma ke saath perfect.</span></div>
-<div class="co-card"><b>Free Home Delivery</b><span>Call / WhatsApp: <a href="tel:+918433601798" style="color:var(--amber2);text-decoration:underline">8433601798</a></span></div>
-<div class="co-card bag"><b>🛍️ Bring Your Own Bag</b><span>Apna chips bag lao, usi mein loaded shawarma experience lo — counter par extra discount / free fries offer bhi!</span></div>
 </div></div></section>
 
 <div class="happy-banner" id="happyBanner">🔥 Happy Hours Flash Sale <span id="happyText">Evening Rush Deal</span><b id="happyTimer">--:--:--</b></div>
 
-<section class="reels-sec" id="instagram-reels"><div class="wrap">
-<span class="sec-pill">📸 Instagram @shawarmaaway</span>
-<h2 class="display" style="font-size:clamp(30px,6vw,52px);margin-top:10px">Watch Our <span style="color:var(--amber)">Reels</span></h2>
-<div class="reels-grid">
-<a class="reel-card" href="https://www.instagram.com/reel/DhF5LGkhrwU/" target="_blank" rel="noopener"><b>Buy 2 Get 1 Free</b><span>@munaszza.shaikh · Watch Reel →</span></a>
-<a class="reel-card" href="https://www.instagram.com/reel/Dg0ThjCzFYp/" target="_blank" rel="noopener"><b>2 Burgers ₹99</b><span>@iamzkv · Watch Reel →</span></a>
-<a class="reel-card" href="https://www.instagram.com/reel/DgaSo5sATzW/" target="_blank" rel="noopener"><b>Mumbra Foodies Offer</b><span>@unscripted_by_me · Watch Reel →</span></a>
-</div>
-<p style="margin-top:12px;font-weight:800"><a href="https://www.instagram.com/shawarmaaway" target="_blank" rel="noopener" style="color:var(--amber2);text-decoration:underline">Follow @shawarmaaway on Instagram →</a></p>
-</div></section>
 <main>
 <section class="rewards" id="rewards">
   <div class="wrap">
@@ -555,15 +541,6 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
         <p>Evening Rush Deal roz shaam ko. Timer khatam hone se pehle order karo.</p>
         <p style="margin-top:7px;font-size:19px;color:var(--amber)"><b id="happyTimer2">--:--:--</b></p>
       </div>
-    </div>
-    <div class="sec-head reveal" style="margin-top:20px;margin-bottom:6px">
-      <span class="sec-pill">Watch &amp; Order</span>
-      <h2>Instagram <span class="amber">Reels</span></h2>
-      <p>Reels dekho, phir seedha order karo.</p>
-    </div>
-    <div class="insta-grid">
-      <a class="insta-card" href="https://www.instagram.com/shawarmaaway/" target="_blank" rel="noopener"><b>📸 @shawarmaaway</b><span>Trending reels, offers aur fresh shawarma videos.</span><br><em>Watch &amp; Order →</em></a>
-      <a class="insta-card" href="https://www.instagram.com/shawarma_way_2/" target="_blank" rel="noopener"><b>📸 @shawarma_way_2</b><span>Daily reels, combos aur kitchen moments.</span><br><em>Watch &amp; Order →</em></a>
     </div>
   </div>
 </section>
