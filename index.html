@@ -475,6 +475,21 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .reward-card:nth-child(2){animation-delay:.08s}.reward-card:nth-child(3){animation-delay:.16s}.reward-card:nth-child(4){animation-delay:.24s}.reward-card:nth-child(5){animation-delay:.32s}.reward-card:nth-child(6){animation-delay:.4s}
 .reward-card:hover{transform:translateY(-4px);border-color:var(--amber)}
 .reward-card:active{transform:scale(.98)}
+
+/* offer text motion */
+@keyframes coWord{0%{opacity:0;transform:translateY(18px) rotate(-3deg) scale(.8)}60%{opacity:1;transform:translateY(-3px) rotate(1deg) scale(1.06)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes coPop{0%,100%{transform:scale(1) rotate(-2deg);text-shadow:0 0 0 rgba(255,220,0,0)}50%{transform:scale(1.22) rotate(2deg);text-shadow:0 0 18px rgba(255,220,0,.95)}}
+@keyframes coDesc{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes coHeadShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.current-offers h2 .co-head{background:linear-gradient(90deg,var(--amber),#fff3b0,var(--orange),var(--amber));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:coHeadShine 2.4s linear infinite;display:inline-block}
+.co-card b{animation:none}
+.co-card b .w{display:inline-block;opacity:0;animation:coWord .55s cubic-bezier(.2,.9,.25,1.3) both}
+.co-card b .w:nth-child(2){animation-delay:.1s}.co-card b .w:nth-child(3){animation-delay:.2s}.co-card b .w:nth-child(4){animation-delay:.3s}.co-card b .w:nth-child(5){animation-delay:.4s}.co-card b .w:nth-child(6){animation-delay:.5s}
+.co-card:nth-child(2) b .w{animation-delay:.25s}.co-card:nth-child(2) b .w:nth-child(2){animation-delay:.35s}.co-card:nth-child(2) b .w:nth-child(3){animation-delay:.45s}.co-card:nth-child(2) b .w:nth-child(4){animation-delay:.55s}.co-card:nth-child(2) b .w:nth-child(5){animation-delay:.65s}.co-card:nth-child(2) b .w:nth-child(6){animation-delay:.75s}
+.co-card b .pop,.co-card .desc .pop{color:#ffe600;font-style:normal;font-weight:900;display:inline-block;animation:coWord .55s cubic-bezier(.2,.9,.25,1.3) both,coPop 1.4s ease-in-out 1s infinite}
+.co-card .desc{display:block;opacity:0;animation:coDesc .6s ease .55s both}
+.co-card:nth-child(2) .desc{animation-delay:.8s}
+@media(min-width:760px){.co-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -543,11 +558,10 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 
 <section class="current-offers" id="current-offers"><div class="wrap">
 <span class="sec-pill">🔥 Current Offers</span>
-<h2 class="display" style="font-size:clamp(30px,6vw,52px);margin-top:10px">Aaj Ke <span style="color:var(--amber)">Offers</span></h2>
+<h2 class="display" style="font-size:clamp(30px,6vw,52px);margin-top:10px">Aaj Ke <span class="co-head">Offers</span></h2>
 <div class="co-grid">
-<div class="co-card hot"><b>2 Chicken Burgers ₹99</b><span>Sirf ₹99 mein 2 chicken burgers — counter / WhatsApp order par.</span></div>
-<div class="co-card hot"><b>Buy 2 Shawarmas, Get 1 Free</b><span>2 shawarma lo, teesra FREE.</span></div>
-<div class="co-card"><b>Fries Bowl</b><span>Crispy fries bowl, shawarma ke saath perfect.</span></div>
+<div class="co-card hot"><b><span class="w">2</span> <span class="w">Chicken</span> <span class="w">Burgers</span> <span class="w pop">₹99</span></b><span class="desc">Sirf <em class="pop">₹99</em> mein 2 chicken burgers — counter / WhatsApp order par.</span></div>
+<div class="co-card hot"><b><span class="w">Buy</span> <span class="w">2</span> <span class="w">Shawarmas,</span> <span class="w">Get</span> <span class="w">1</span> <span class="w pop">Free</span></b><span class="desc">2 shawarma lo, teesra <em class="pop">FREE</em>.</span></div>
 </div></div></section>
 
 <section id="categories">
