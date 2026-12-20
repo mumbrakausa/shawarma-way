@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shawarma Way — Menu</title>
 <meta name="description" content="Shawarma Way menu: shawarma in 6 inch, 8 inch and Rumali, chicken health salads, shawarma platters and fries.">
@@ -445,7 +445,7 @@ footer p{color:#cdb59b;font-weight:700;margin-top:20px;font-size:14px;letter-spa
   <div class="drawer-body" id="drawerBody"></div>
   <div class="drawer-foot" id="drawerFoot" hidden>
     <div class="total-row"><span>Total</span><b id="trayTotal">₹0</b></div>
-    <a class="wa-btn" id="waOrder" href="https://wa.me/918433601798" rel="noopener">
+    <a id="waOrderBtn" href="#" class="wa-btn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
       Order on WhatsApp
     </a>
@@ -501,7 +501,24 @@ function trayCount(){var n=0;for(var k in tray)n+=tray[k].qty;return n;}
 function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;return t;}
 /* WhatsApp order memo — website style */
 var WA_NUMBER='918433601798';
-/* wa-ayaz-v4 */ function waLink(text){const phone="918433601798";const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;return waUrl;} function waOpen(text){const phone="918433601798";const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;window.location.href=waUrl;}
+/* wa-ayaz-v5 */
+function buildWhatsAppLink(){
+  const phone="918433601798";
+  let itemLines=Object.keys(tray).map(function(k){var item=tray[k];
+    return "- "+item.qty+"x "+item.name+" ("+(item.opt||'Regular')+") - Rs."+(item.price*item.qty);
+  }).join("\n");
+  const message=
+    "*SHAWARMA WAY*\n"+
+    "*ORDER MEMO*\n"+
+    "--------------------\n"+
+    itemLines+"\n"+
+    "--------------------\n"+
+    "*Total: Rs."+trayTotal()+"*\n\n"+
+    "Please confirm my order.";
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+function waLink(text){const phone="918433601798";const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;return waUrl;}
+function waOpen(text){const phone="918433601798";const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;window.location.href=waUrl;}
 function memoText(){
   var rule='━━━━━━━━━━━━━━━',lines=['🟠 *SHAWARMA WAY*',rule,'      *ORDER MEMO*',rule,''],i=0;
   Object.keys(tray).forEach(function(k){var c=tray[k];i++;
@@ -533,7 +550,7 @@ function memoHTML(){
     '</div>'+
     '<p class="memo-to">Sends on WhatsApp to <b>+91 84336 01798</b></p></div>';
 }
-function refreshWa(){$('waOrder').href=waLink(memoText());}
+function refreshWa(){$('waOrderBtn').href=buildWhatsAppLink();}
 /* marquees + outline */
 function fillTrack(id,words){
   var half=words.map(function(w){return '<span>'+w+' &nbsp;<i>★</i></span>';}).join('');
@@ -679,13 +696,19 @@ function renderTray(){
 }
 function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
-$('waOrder').addEventListener('click',function(e){e.preventDefault();const phone="918433601798";const text=memoText();const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;window.location.href=waUrl;});
+const waBtn=document.getElementById("waOrderBtn");
+waBtn.addEventListener("click",function(e){
+  e.preventDefault();
+  if(!tray||Object.keys(tray).length===0)return;
+  const url=buildWhatsAppLink();
+  window.location.href=url;
+});
 document.addEventListener('input',function(e){
   if(e.target.id==='memoName'){memoName=e.target.value;refreshWa();}
   else if(e.target.id==='memoAddr'){memoAddr=e.target.value;refreshWa();}
 });
 document.querySelectorAll('[data-wa-generic]').forEach(function(a){a.removeAttribute('target');
-  const genericText='🟠 *SHAWARMA WAY*\n━━━━━━━━━━━━━━━\n      *ORDER MEMO*\n━━━━━━━━━━━━━━━\n\nHi! I want to place an order.\n\n*Name:* \n*Address:* ';
+  const genericText='*SHAWARMA WAY*\n*ORDER MEMO*\n--------------------\n\nHi! I want to place an order.';
   a.href=waLink(genericText);
   a.addEventListener('click',function(e){e.preventDefault();const phone="918433601798";const text=genericText;const waUrl=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;window.location.href=waUrl;});
 });
