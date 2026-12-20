@@ -508,6 +508,24 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
  .hero-stats b{font-size:24px}
  .hero-stats>div>span{font-size:8.5px;letter-spacing:.12em}
 }
+
+/* blank-gap fix 20 Dec: content visible immediately, tighter mobile spacing */
+.reveal,.reveal-l,.reveal-r{opacity:1!important;transform:none!important}
+section{padding:64px 0}
+#combos{padding-top:12px}
+.combo-card{opacity:1}
+@media(max-width:760px){
+ section{padding:38px 0}
+ #current-offers{padding-bottom:20px}
+ #combos{padding-top:8px;padding-bottom:28px}
+ .sec-head{margin-bottom:22px}
+ .sec-head h2{margin-top:14px}
+ .spit{min-height:0}
+ .spit-inner{padding:54px 0 76px}
+ .menu-group{margin-top:34px}
+ .group-head{margin-bottom:16px}
+ .combo-grid{gap:10px;margin-top:12px}
+}
 </style>
 </head>
 <body>

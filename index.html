@@ -548,6 +548,24 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
 .review-card{max-width:640px;margin:14px auto 0;border:1.5px solid rgba(255,168,18,.45);border-radius:20px;padding:22px;background:linear-gradient(160deg,#2a1603,#170d04)}
 .review-card a{display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--amber),var(--orange));color:#1c0e00;font-weight:900;padding:12px 22px;border-radius:999px;text-decoration:none}
 .order-again{margin-top:16px}
+
+/* blank-gap fix 20 Dec: content visible immediately, tighter mobile spacing */
+.reveal,.reveal-l,.reveal-r{opacity:1!important;transform:none!important}
+section{padding:64px 0}
+#combos{padding-top:12px}
+.combo-card{opacity:1}
+@media(max-width:760px){
+ section{padding:38px 0}
+ #current-offers{padding-bottom:20px}
+ #combos{padding-top:8px;padding-bottom:28px}
+ .sec-head{margin-bottom:22px}
+ .sec-head h2{margin-top:14px}
+ .spit{min-height:0}
+ .spit-inner{padding:54px 0 76px}
+ .menu-group{margin-top:34px}
+ .group-head{margin-bottom:16px}
+ .combo-grid{gap:10px;margin-top:12px}
+}
 </style>
 </head>
 <body>
