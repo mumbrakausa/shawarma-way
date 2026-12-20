@@ -313,6 +313,29 @@ footer p{color:var(--faint);font-weight:700;margin-top:18px;font-size:14px;lette
  .hero h1 .line>span{transform:none}
  #embers{display:none}
 }
+
+/* CHECKOUT */
+.checkout{margin-top:18px;text-align:left}
+.checkout h4{font-family:'Anton',sans-serif;font-weight:400;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:0 0 4px}
+.checkout .co-sub{font-size:12.5px;color:var(--muted);font-weight:700;margin:0 0 14px;line-height:1.45}
+.co-grid{display:flex;flex-direction:column;gap:10px}
+.co-grid label{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.co-grid input,.co-grid textarea{width:100%;background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-weight:600;font-size:15.5px;padding:13px 16px;min-height:50px;transition:border-color .25s}
+.co-grid textarea{min-height:74px;resize:vertical}
+.co-grid input:focus,.co-grid textarea:focus{border-color:var(--amber);outline:0}
+.co-grid input::placeholder,.co-grid textarea::placeholder{color:var(--faint)}
+.co-type{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-type label{display:block;cursor:pointer}
+.co-type input{position:absolute;opacity:0;pointer-events:none}
+.co-type span{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--muted);font-size:15px;font-weight:900;letter-spacing:0;text-transform:none;transition:.2s}
+.co-type input:checked+span{background:var(--amber);border-color:var(--amber);color:#1c0e00}
+.pin-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:2px dashed rgba(255,168,18,.65);color:var(--amber2);font-weight:900;font-size:15.5px;padding:14px 16px;border-radius:14px;min-height:52px;transition:.2s}
+.pin-btn:hover{background:rgba(255,168,18,.12)}
+.pin-btn:disabled{opacity:.55}
+.map-status{font-size:13px;font-weight:700;color:var(--muted);line-height:1.5;word-break:break-all}
+.map-status a{color:#3be07a;font-weight:900}
+.co-note{font-size:11.5px;color:var(--faint);font-weight:700;line-height:1.5;margin:2px 0 0}
+.co-delivery[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -509,7 +532,8 @@ var MENU=[
   fr('Mexican Fries',140,150),fr('BBQ Fries',140,180),fr('Cheese Chipotle Fries',150,190),
   fr('Shawarma Way Fries',150,190),fr('Tangy Fries',150,190),fr('Overloaded Fries',170,200)]}
 ];
-var tray={},sel={},activeCat='All',activeTag='All',toastTimer=null,memoName='',memoAddr='';
+var tray={},sel={},activeCat='All',activeTag='All',toastTimer=null;
+var checkout={name:'',mobile:'',email:'',type:'Delivery',address:'',landmark:'',note:'',mapLink:''};
 var $=function(id){return document.getElementById(id);};
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function key(name,opt){return name+'|'+opt;}
@@ -519,19 +543,46 @@ function trayTotal(){var t=0;for(var k in tray)t+=tray[k].qty*tray[k].price;retu
 /* WhatsApp order memo — website style */
 var WA_NUMBER='918433601798';
 /* wa-ayaz-v5 */
+function cleanMobile(v){var d=String(v||'').replace(/\D/g,'');if(d.length>10)d=d.slice(-10);return d;}
+function loadCustomers(){try{return JSON.parse(localStorage.getItem('sw_customers_v1')||'{}')||{};}catch(e){return {};}}
+function saveCustomer(){
+  var m=cleanMobile(checkout.mobile);if(m.length!==10)return;
+  try{var all=loadCustomers();all[m]={name:checkout.name,email:checkout.email,type:checkout.type,address:checkout.address,landmark:checkout.landmark,note:checkout.note,mapLink:checkout.mapLink};localStorage.setItem('sw_customers_v1',JSON.stringify(all));localStorage.setItem('sw_last_mobile',m);}catch(e){}
+}
+function applyCustomer(mobile){
+  var m=cleanMobile(mobile);if(m.length!==10)return false;
+  var c=loadCustomers()[m];if(!c)return false;
+  checkout.name=c.name||'';checkout.email=c.email||'';checkout.type=c.type==='Pickup'?'Pickup':'Delivery';checkout.address=c.address||'';checkout.landmark=c.landmark||'';checkout.note=c.note||'';checkout.mapLink=c.mapLink||'';
+  return true;
+}
+try{var lastMobile=localStorage.getItem('sw_last_mobile')||'';if(lastMobile){checkout.mobile=lastMobile;applyCustomer(lastMobile);}}catch(e){}
+function checkoutLines(){
+  var lines=[];
+  if(checkout.name.trim())lines.push('Name: '+checkout.name.trim());
+  if(checkout.mobile.trim())lines.push('Mobile: '+checkout.mobile.trim());
+  if(checkout.email.trim())lines.push('Email: '+checkout.email.trim());
+  lines.push('Order Type: '+checkout.type);
+  if(checkout.type==='Delivery'&&checkout.address.trim())lines.push('Address: '+checkout.address.trim());
+  if(checkout.type==='Delivery'&&checkout.landmark.trim())lines.push('Landmark: '+checkout.landmark.trim());
+  if(checkout.type==='Delivery'&&checkout.mapLink.trim())lines.push('Map Pin: '+checkout.mapLink.trim());
+  if(checkout.note.trim())lines.push('Note: '+checkout.note.trim());
+  return lines;
+}
 function buildWhatsAppLink(){
   const phone = "918433601798";
   let itemLines = Object.keys(tray).map(function(k){ var c=tray[k];
     return `- ${c.qty}x ${c.name} (${c.opt || 'Regular'}) - Rs.${c.price * c.qty}`;
   }).join("\n");
+  const details=checkoutLines().join("\n");
   const message =
     `*SHAWARMA WAY*\n` +
     `*ORDER MEMO*\n` +
     `--------------------\n` +
     `${itemLines}\n` +
     `--------------------\n` +
-    `*Total: Rs.${trayTotal()}*\n\n` +
-    `Please confirm my order.`;
+    `*Total: Rs.${trayTotal()}*\n` +
+    (details?`--------------------\n${details}\n`:'') +
+    `\nPlease confirm my order.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 function waLink(text){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);}
@@ -546,8 +597,7 @@ function memoText(){
   lines.push(rule);
   lines.push('*TOTAL: ₹'+trayTotal()+'*  ('+n+' item'+(n>1?'s':'')+')');
   lines.push(rule,'');
-  lines.push('*Name:* '+memoName);
-  lines.push('*Address:* '+memoAddr);
+  checkoutLines().forEach(function(l){lines.push('*'+l.replace(': ',':* '));});
   return lines.join('\n');
 }
 function memoHTML(){
@@ -560,9 +610,27 @@ function memoHTML(){
     '<div class="memo-head"><span class="memo-pill">Shawarma Way</span><b>Order Memo</b></div>'+
     '<div class="memo-lines">'+lines+'</div>'+
     '<div class="memo-total"><span>Total</span><b>₹'+trayTotal()+'</b></div>'+
-    '<div class="memo-fields">'+
-      '<input type="text" id="memoName" placeholder="Your name (optional)" autocomplete="name" value="'+esc(memoName)+'">'+
-      '<input type="text" id="memoAddr" placeholder="Delivery address / note (optional)" autocomplete="street-address" value="'+esc(memoAddr)+'">'+
+    '<div class="checkout" id="checkoutForm">'+
+      '<h4>Checkout Details</h4>'+
+      '<p class="co-sub">Mobile number likho — purani details is phone par khud bhar jayengi.</p>'+
+      '<div class="co-grid">'+
+        '<label>Mobile Number<input type="tel" id="coMobile" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" maxlength="13" value="'+esc(checkout.mobile)+'"></label>'+
+        '<label>Name<input type="text" id="coName" placeholder="Your name" autocomplete="name" value="'+esc(checkout.name)+'"></label>'+
+        '<label>Email (Optional)<input type="email" id="coEmail" placeholder="Email address" autocomplete="email" value="'+esc(checkout.email)+'"></label>'+
+        '<div class="co-type" role="radiogroup" aria-label="Delivery or pickup">'+
+          '<label><input type="radio" name="coType" value="Delivery"'+(checkout.type==='Delivery'?' checked':'')+'><span>Delivery</span></label>'+
+          '<label><input type="radio" name="coType" value="Pickup"'+(checkout.type==='Pickup'?' checked':'')+'><span>Pickup</span></label>'+
+        '</div>'+
+        '<div class="co-grid co-delivery" id="coDeliveryFields"'+(checkout.type==='Pickup'?' hidden':'')+'>'+
+          '<label>Address<textarea id="coAddress" placeholder="House / shop, street, area" autocomplete="street-address">'+esc(checkout.address)+'</textarea></label>'+
+          '<label>Landmark<input type="text" id="coLandmark" placeholder="Nearby landmark" value="'+esc(checkout.landmark)+'"></label>'+
+          '<button type="button" class="pin-btn" id="pinLocation">📍 Meri Location Pin Karo</button>'+
+          '<label>Google Maps Link<input type="url" id="coMapLink" placeholder="Ya Google Maps link paste karo" value="'+esc(checkout.mapLink)+'"></label>'+
+          '<div class="map-status" id="mapStatus">'+(checkout.mapLink?'Map pin set hai: <a href="'+esc(checkout.mapLink)+'" target="_blank" rel="noopener">Google Maps par dekho</a>':'Location pin karne se delivery asaan hogi.')+'</div>'+
+        '</div>'+
+        '<label>Note<textarea id="coNote" placeholder="Kam spicy, extra cheese, etc. (optional)">'+esc(checkout.note)+'</textarea></label>'+
+        '<p class="co-note">Aapki details sirf is phone par save hoti hain, taaki agli baar order jaldi ho.</p>'+
+      '</div>'+
     '</div>'+
     '<p class="memo-to">Sends on WhatsApp to <b>+91 84336 01798</b></p></div>';
 }
@@ -712,10 +780,51 @@ function renderTray(){
 }
 function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
 function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');document.body.style.overflow='';}
-$('waOrderBtn').addEventListener('click',function(e){e.preventDefault();if(!tray||Object.keys(tray).length===0)return;window.location.href=buildWhatsAppLink();});
+$('waOrderBtn').addEventListener('click',function(e){
+  e.preventDefault();if(!tray||Object.keys(tray).length===0)return;
+  if(cleanMobile(checkout.mobile).length!==10){toast('Sahi 10-digit mobile number likho');var m=$('coMobile');if(m)m.focus();return;}
+  if(!checkout.name.trim()){toast('Apna naam likho');var n=$('coName');if(n)n.focus();return;}
+  if(checkout.type==='Delivery'&&!checkout.address.trim()&&!checkout.mapLink.trim()){toast('Delivery address ya map pin do');var a=$('coAddress');if(a)a.focus();return;}
+  saveCustomer();window.location.href=buildWhatsAppLink();
+});
+function syncCheckoutFields(){
+  var map={coName:'name',coMobile:'mobile',coEmail:'email',coAddress:'address',coLandmark:'landmark',coNote:'note',coMapLink:'mapLink'};
+  Object.keys(map).forEach(function(id){var el=$(id);if(el)el.value=checkout[map[id]]||'';});
+  document.querySelectorAll('input[name="coType"]').forEach(function(r){r.checked=(r.value===checkout.type);});
+  var d=$('coDeliveryFields');if(d)d.hidden=(checkout.type==='Pickup');
+  var st=$('mapStatus');if(st)st.innerHTML=checkout.mapLink?'Map pin set hai: <a href="'+esc(checkout.mapLink)+'" target="_blank" rel="noopener">Google Maps par dekho</a>':'Location pin karne se delivery asaan hogi.';
+}
 document.addEventListener('input',function(e){
-  if(e.target.id==='memoName'){memoName=e.target.value;refreshWa();}
-  else if(e.target.id==='memoAddr'){memoAddr=e.target.value;refreshWa();}
+  var id=e.target.id;
+  if(id==='coMobile'){
+    checkout.mobile=e.target.value;
+    if(cleanMobile(checkout.mobile).length===10&&applyCustomer(checkout.mobile)){syncCheckoutFields();toast('Purani details mil gayi');}
+    saveCustomer();refreshWa();
+  }
+  else if(id==='coName'){checkout.name=e.target.value;saveCustomer();refreshWa();}
+  else if(id==='coEmail'){checkout.email=e.target.value;saveCustomer();refreshWa();}
+  else if(id==='coAddress'){checkout.address=e.target.value;saveCustomer();refreshWa();}
+  else if(id==='coLandmark'){checkout.landmark=e.target.value;saveCustomer();refreshWa();}
+  else if(id==='coNote'){checkout.note=e.target.value;saveCustomer();refreshWa();}
+  else if(id==='coMapLink'){checkout.mapLink=e.target.value.trim();saveCustomer();syncCheckoutFields();refreshWa();}
+});
+document.addEventListener('change',function(e){
+  if(e.target.name==='coType'){checkout.type=e.target.value;saveCustomer();syncCheckoutFields();refreshWa();}
+});
+document.addEventListener('click',function(e){
+  if(e.target.id!=='pinLocation')return;
+  var btn=e.target,st=$('mapStatus');
+  if(!navigator.geolocation){toast('Location is browser mein available nahi hai');return;}
+  btn.disabled=true;btn.textContent='📍 Location dhoondh rahe hain...';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    checkout.mapLink='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;
+    saveCustomer();syncCheckoutFields();refreshWa();
+    btn.disabled=false;btn.textContent='📍 Meri Location Pin Karo';toast('Location pin ho gayi');
+  },function(){
+    btn.disabled=false;btn.textContent='📍 Meri Location Pin Karo';
+    if(st)st.textContent='Location nahi mili. Google Maps link paste kar do.';
+    toast('Location permission nahi mili');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 });
 document.querySelectorAll('[data-wa-generic]').forEach(function(a){
   a.addEventListener('click',function(e){e.preventDefault();const phone="918433601798";const message='*SHAWARMA WAY*\n*ORDER MEMO*\n--------------------\nHi! I want to place an order.\n\nPlease confirm my order.';window.location.href=`https://wa.me/${phone}?text=${encodeURIComponent(message)}`;});
