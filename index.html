@@ -350,6 +350,23 @@ footer .big em{color:var(--orange);font-style:normal}
   .marquee .track{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- STORY / RECIPE STRIPS (middle) ---------- */
+.story-strip{padding:clamp(44px,6vw,72px) clamp(16px,4vw,56px);position:relative;overflow:hidden}
+.story-strip.ss-orange{background:var(--orange)}
+.story-strip.ss-dark{background:#211407}
+.story-strip.ss-cream{background:var(--cream)}
+.ss-inner{max-width:1180px;margin:0 auto}
+.ss-kick{font-size:12px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.ss-dark .ss-kick{color:var(--orange)}
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.ss-card{display:block;background:#fff8ec;color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:7px 7px 0 var(--ink);transition:transform .25s ease,box-shadow .25s ease}
+.ss-card:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:12px 12px 0 var(--ink)}
+.ss-card .ss-tag{display:inline-block;background:var(--ink);color:var(--cream);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.ss-card h3{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.02;text-transform:uppercase;margin-bottom:12px}
+.ss-card p{font-size:15.5px;line-height:1.6;opacity:.85;margin-bottom:18px}
+.ss-cta{display:inline-flex;align-items:center;gap:8px;background:var(--orange);border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px}
+.ss-card:hover .ss-cta{background:var(--green)}
 </style>
 <script type="application/ld+json" data-topical-authority="1">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://shawarmaway.in/#website", "url": "https://shawarmaway.in/", "name": "Shawarma Way", "inLanguage": ["en-IN", "hi", "ur", "ar"], "publisher": {"@id": "https://shawarmaway.in/#restaurant"}}, {"@type": "Restaurant", "@id": "https://shawarmaway.in/#restaurant", "name": "Shawarma Way", "servesCuisine": ["Shawarma", "Burger", "Street Food", "Fast Food"], "priceRange": "₹70-₹450", "telephone": "+918433601798", "address": {"@type": "PostalAddress", "streetAddress": "MM Valley Road, opposite Ballimaran, Kausa", "addressLocality": "Mumbra", "addressRegion": "Maharashtra", "postalCode": "400612", "addressCountry": "IN"}, "areaServed": ["Mumbra", "Kausa", "MM Valley", "Amrut Nagar", "Thane"], "knowsAbout": ["chicken shawarma recipe", "shawarma origin", "garlic sauce", "classic burger", "Mumbra street food"]}, {"@type": "ItemList", "name": "Shawarma Way guides", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://shawarmaway.in/shawarma-recipe.html", "name": "Chicken Shawarma Recipe"}, {"@type": "ListItem", "position": 2, "url": "https://shawarmaway.in/burger-recipe.html", "name": "Burger Recipe"}, {"@type": "ListItem", "position": 3, "url": "https://shawarmaway.in/street-food-mumbra.html", "name": "Street Food Mumbra"}]}]}</script></head>
 <body>
@@ -438,6 +455,27 @@ footer .big em{color:var(--orange);font-style:normal}
 </section>
 
 
+
+<section class="story-strip ss-orange" aria-label="Shawarma recipe and story">
+ <div class="ss-inner">
+  <p class="ss-kick" data-reveal>Menu ke beech ek kahani</p>
+  <div class="ss-grid">
+   <a class="ss-card" href="/shawarma-recipe.html" data-reveal>
+    <span class="ss-tag">Recipe · Ghar par banao</span>
+    <h3>Shawarma ghar par kaise banta hai?</h3>
+    <p>Naam aaya Turkish <b>çevirme</b> se — “ghumana”. Seekh par ghumta chicken, garam rumali, lahsun wali sauce. Poori chicken shawarma recipe, step by step.</p>
+    <span class="ss-cta">Recipe padho →</span>
+   </a>
+   <a class="ss-card" href="/shawarma-sauces.html" data-reveal>
+    <span class="ss-tag">Sauce Guide</span>
+    <h3>Asli maza sauce mein hai</h3>
+    <p>Garlic toum, chipotle mayo, peri peri — kaunsi sauce kis roll ke saath jachti hai, aur ghar par kaise banegi. Shawarma sauces ki poori guide.</p>
+    <span class="ss-cta">Sauces dekho →</span>
+   </a>
+  </div>
+ </div>
+</section>
+
 <section class="fullmenu" id="fullmenu">
   <div class="fm-head">
     <div>
@@ -458,6 +496,27 @@ footer .big em{color:var(--orange);font-style:normal}
   <div class="fm-empty" id="fmEmpty"><b>Kuch nahi mila</b>Doosra naam try karo — cheese, peri peri, salad…</div>
 </section>
 
+
+<section class="story-strip ss-dark" aria-label="Burger recipe and street food guide">
+ <div class="ss-inner">
+  <p class="ss-kick" data-reveal>Thoda aur jaano</p>
+  <div class="ss-grid">
+   <a class="ss-card" href="/burger-recipe.html" data-reveal>
+    <span class="ss-tag">Burger Recipe</span>
+    <h3>Classic Burger ka raaz</h3>
+    <p>Crispy chicken, naram bun, creamy sauce — Mumbra style chicken burger ghar par banane ki aasan recipe. Hamara Classic Burger ₹80, Buy 2 @ ₹99.</p>
+    <span class="ss-cta">Burger recipe →</span>
+   </a>
+   <a class="ss-card" href="/street-food-mumbra.html" data-reveal>
+    <span class="ss-tag">Mumbra Guide</span>
+    <h3>Mumbra street food guide</h3>
+    <p>Kausa, MM Valley aur Amrut Nagar mein shaam ko kya khayein? Shawarma, burger, fries aur platter — best street food in Mumbra ki guide.</p>
+    <span class="ss-cta">Guide padho →</span>
+   </a>
+  </div>
+ </div>
+</section>
+
 <section class="sides">
   <img loading="lazy" decoding="async" class="side-float sf1" data-depth="40" src="@@a3e089427eb50619@@" alt="Shawarma Way Mumbra chicken shawarma burger street food">
   <img loading="lazy" decoding="async" class="side-float sf2" data-depth="30" src="@@49f23a9133841c53@@" alt="Shawarma Way Mumbra chicken shawarma burger street food">
@@ -466,6 +525,33 @@ footer .big em{color:var(--orange);font-style:normal}
   <span class="line-mask"><span class="line-inner">steal the tray.</span></span></h2>
   <div class="giant2" id="giantSides" aria-hidden="true">Sides</div>
   <div class="tray" id="tray"><div class="traygrid" id="trayGrid"></div></div>
+</section>
+
+
+<section class="story-strip ss-cream" aria-label="Shawarma history in Hindi Urdu Arabic">
+ <div class="ss-inner">
+  <p class="ss-kick" data-reveal>Apni bhasha mein</p>
+  <div class="ss-grid">
+   <a class="ss-card" href="/hi.html" data-reveal>
+    <span class="ss-tag">हिंदी</span>
+    <h3>शावरमा की कहानी</h3>
+    <p>शावरमा कहाँ से आया, कैसे बनता है और मुम्ब्रा में कहाँ मिलेगा — पूरी जानकारी हिंदी में।</p>
+    <span class="ss-cta">हिंदी में पढ़ें →</span>
+   </a>
+   <a class="ss-card" href="/ur.html" data-reveal>
+    <span class="ss-tag">اردو</span>
+    <h3>شاورما کی کہانی</h3>
+    <p>شاورما کہاں سے آیا، کیسے بنتا ہے اور ممبرا میں کہاں ملے گا — پوری معلومات اردو میں۔</p>
+    <span class="ss-cta">اردو میں پڑھیں →</span>
+   </a>
+   <a class="ss-card" href="/ar.html" data-reveal>
+    <span class="ss-tag">العربية</span>
+    <h3>قصة الشاورما</h3>
+    <p>من أين جاءت الشاورما وكيف تُصنع وأين تجدها في ممبرا — الدليل الكامل بالعربية.</p>
+    <span class="ss-cta">اقرأ بالعربية →</span>
+   </a>
+  </div>
+ </div>
 </section>
 
 <section class="spit">
