@@ -456,25 +456,66 @@ footer .big em{color:var(--orange);font-style:normal}
 
 
 
-<section class="story-strip ss-orange" aria-label="Shawarma recipe and story">
- <div class="ss-inner">
-  <p class="ss-kick" data-reveal>Menu ke beech ek kahani</p>
-  <div class="ss-grid">
-   <a class="ss-card" href="/shawarma-recipe.html" data-reveal>
-    <span class="ss-tag">Recipe · Ghar par banao</span>
-    <h3>Shawarma ghar par kaise banta hai?</h3>
-    <p>Naam aaya Turkish <b>çevirme</b> se — “ghumana”. Seekh par ghumta chicken, garam rumali, lahsun wali sauce. Poori chicken shawarma recipe, step by step.</p>
-    <span class="ss-cta">Recipe padho →</span>
-   </a>
-   <a class="ss-card" href="/shawarma-sauces.html" data-reveal>
-    <span class="ss-tag">Sauce Guide</span>
-    <h3>Asli maza sauce mein hai</h3>
-    <p>Garlic toum, chipotle mayo, peri peri — kaunsi sauce kis roll ke saath jachti hai, aur ghar par kaise banegi. Shawarma sauces ki poori guide.</p>
-    <span class="ss-cta">Sauces dekho →</span>
-   </a>
-  </div>
+
+<section class="phone-carousel" id="phoneCarousel" aria-label="Poora menu phone carousel">
+ <style>
+ .phone-carousel{background:radial-gradient(120% 90% at 50% 0%,#4a1e08 0%,#2a1206 55%,#1a0b03 100%);color:#fdf3df;padding:clamp(48px,7vw,84px) 0 clamp(40px,6vw,64px);overflow:hidden;font-family:Archivo,system-ui,sans-serif}
+ .pc-head{text-align:center;padding:0 16px}
+ .pc-kick{font-size:12px;font-weight:900;letter-spacing:.32em;text-transform:uppercase;color:#ffc46b}
+ .pc-head h2{font-family:Anton,'Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,7vw,72px);line-height:.95;margin:10px 0 8px;color:#fff}
+ .pc-head h2 em{font-style:normal;color:#f59a23}
+ .pc-head p{color:#f3e3c2;font-size:15px;max-width:560px;margin:0 auto}
+ .pc-cats{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;padding:20px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .pc-cats::-webkit-scrollbar{display:none}
+ @media(min-width:760px){.pc-cats{justify-content:center}}
+ .pc-cat{flex:none;background:rgba(253,243,223,.1);color:#fdf3df;border:1px solid rgba(253,243,223,.35);border-radius:999px;padding:9px 16px;font:800 13px Archivo,sans-serif;cursor:pointer;transition:.25s}
+ .pc-cat.on{background:#f59a23;color:#211407;border-color:#f59a23;transform:translateY(-2px)}
+ .pc-stage{position:relative;height:min(560px,128vw);margin-top:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+ .pc-stage:active{cursor:grabbing}
+ .pc-phone{position:absolute;left:50%;top:8px;width:min(300px,72vw);aspect-ratio:9/17.5;border-radius:42px;background:#000;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 2px #3a3a3a;transform-origin:50% 60%;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .45s;will-change:transform}
+ .pc-screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#241608}
+ .pc-screen img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+ .pc-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:38%;height:22px;background:#000;border-radius:999px;z-index:3}
+ .pc-badge{position:absolute;top:44px;left:14px;z-index:3;background:#f7b731;color:#211407;font:900 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;transform:rotate(-3deg)}
+ .pc-info{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(10,5,0,.88) 55%)}
+ .pc-info .cat{font-size:11px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#ffc46b}
+ .pc-info h3{font-size:26px;line-height:1.05;margin:5px 0 6px;color:#fff;font-weight:900}
+ .pc-info p{font-size:13.5px;line-height:1.45;color:#ffe9c4;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .pc-price{font-size:24px;font-weight:900;color:#ffc46b}
+ .pc-price small{display:block;font-size:11px;color:#f3e3c2;font-weight:700}
+ .pc-add{background:linear-gradient(135deg,#ff5a1f,#ee3e1d);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:900 15px Archivo,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(238,62,29,.45);transition:.2s}
+ .pc-add:active{transform:scale(.94)}
+ .pc-story{margin-top:10px;width:100%;background:rgba(253,243,223,.14);color:#fdf3df;border:1px solid rgba(253,243,223,.4);border-radius:999px;padding:9px;font:800 12px Archivo,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+ .pc-nav{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px;padding:0 16px}
+ .pc-arrow{width:54px;height:54px;border-radius:50%;background:transparent;border:1.5px solid rgba(255,196,107,.7);color:#ffc46b;font-size:22px;cursor:pointer;transition:.2s}
+ .pc-arrow:active{transform:scale(.92);background:rgba(245,154,35,.2)}
+ .pc-now{font-size:11px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:#d8b98a}
+ .pc-name{font-size:clamp(22px,5vw,34px);font-weight:900;color:#fff;text-align:center;line-height:1.1}
+ .pc-dots{display:flex;gap:6px;align-items:center;max-width:92vw;overflow:hidden}
+ .pc-dots i{width:7px;height:7px;border-radius:99px;background:rgba(253,243,223,.35);flex:none;transition:.3s}
+ .pc-dots i.on{width:26px;background:#f59a23}
+ .pc-drag{font-size:11px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:#d8b98a}
+ .pc-count{font-size:12px;color:#f3e3c2;font-weight:700}
+ </style>
+ <div class="pc-head">
+  <p class="pc-kick">Drag to spin · Poora Menu</p>
+  <h2>Sab item,<br><em>phone ghumao.</em></h2>
+  <p>57 items + 7 combos — phone ko drag karke ghumao, pasand aaye to Add karo, kahani padhni ho to story tap karo.</p>
+ </div>
+ <div class="pc-cats" id="pcCats" role="tablist" aria-label="Carousel categories"></div>
+ <div class="pc-stage" id="pcStage" aria-live="polite"></div>
+ <div class="pc-nav">
+  <button class="pc-arrow" id="pcPrev" aria-label="Pichla item">←</button>
+  <div class="pc-now">Now Showing</div>
+  <div class="pc-name" id="pcName"></div>
+  <div class="pc-count" id="pcCount"></div>
+  <button class="pc-arrow" id="pcNext" aria-label="Agla item">→</button>
+  <div class="pc-dots" id="pcDots"></div>
+  <div class="pc-drag">↔ Drag to spin ↔</div>
  </div>
 </section>
+
 
 <section class="fullmenu" id="fullmenu">
   <div class="fm-head">
@@ -1341,8 +1382,110 @@ fmCards.forEach(function(card,i){
  if(ph)ph.addEventListener('click',open);
  if(h)h.addEventListener('click',open);
 });
-window.__pdCount=flat.length;
+window.__pdCount=flat.length;window.__openDetail=openDetail;
 })();
 </script>
 <nav style="padding:16px;text-align:center;background:#fff8ec"><a href="/shawarma-recipe.html">Chicken Shawarma Recipe</a> · <a href="/burger-recipe.html">Burger Recipe</a> · <a href="/shawarma-sauces.html">Shawarma Sauces</a> · <a href="/street-food-mumbra.html">Street Food Mumbra Guide</a> · <a href="/hi.html">हिंदी</a> · <a href="/ur.html">اردو</a> · <a href="/ar.html">العربية</a></nav></body>
+
+<script>
+/* Phone carousel — all menu items, drag to spin */
+(function(){
+ var stage=document.getElementById('pcStage'); if(!stage||typeof FULL==='undefined')return;
+ var flatAll=[];
+ FULL.forEach(function(g){g.items.forEach(function(it){flatAll.push({cat:g.cat,it:it,img:g.img});});});
+ var cats=['All'].concat(FULL.map(function(g){return g.cat;}));
+ var curCat='All', list=flatAll.slice(), idx=0;
+ // start on Cheese Burst like reference
+ list.forEach(function(d,i){if(d.it.n==='Cheese Burst Shawarma')idx=i;});
+ var catsEl=document.getElementById('pcCats');
+ cats.forEach(function(c){
+   var b=document.createElement('button');b.className='pc-cat'+(c==='All'?' on':'');b.textContent=c;
+   b.addEventListener('click',function(){
+     curCat=c; list=(c==='All'?flatAll:flatAll.filter(function(d){return d.cat===c;})); idx=0;
+     catsEl.querySelectorAll('.pc-cat').forEach(function(x){x.classList.toggle('on',x===b);});
+     render(0);
+   });
+   catsEl.appendChild(b);
+ });
+ function badge(d){
+   if(d.it.n==='Classic Burger')return 'Buy 2 @ ₹99';
+   if(d.it.n==='Cheese Burst Shawarma'||d.it.n==='Cheese Shawarma')return 'Bestseller';
+   if(d.it.n.indexOf('Special')>-1)return 'Signature';
+   if(d.cat==='Combos')return 'Combo';
+   if(d.it.n.indexOf('Classic')===0)return 'Classic';
+   return d.cat;
+ }
+ function desc(d){
+   if(d.it.d)return d.it.d;
+   var m={Shawarma:'Garam roll, juicy chicken, house sauce — har bite mein maza.',
+     Burgers:'Crispy chicken, naram bun, creamy sauce. Ek ₹80, do sirf ₹99.',
+     Salads:'Taazi sabzi, garam chicken, halki dressing — sehat bhi, swaad bhi.',
+     Platters:'Badi plate, sab kuch ek saath — baant kar khane wala scene.',
+     Fries:'Crispy garam fries, upar masala aur sauce ka dhamaka.'};
+   return m[d.cat]||'Shawarma Way ka khaas swaad, Kausa Mumbra se.';
+ }
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function render(dir){
+   stage.innerHTML='';
+   var N=list.length;
+   for(var off=-2;off<=2;off++){
+     var i=((idx+off)%N+N)%N, d=list[i];
+     var el=document.createElement('div');el.className='pc-phone';
+     var x=off*62, rot=off*7, sc=off===0?1:0.86-Math.abs(off)*0.07, op=Math.abs(off)===2?0.45:(off===0?1:0.75);
+     el.style.transform='translateX(calc(-50% + '+x+'%)) rotate('+rot+'deg) scale('+sc+')';
+     el.style.opacity=op; el.style.zIndex=10-Math.abs(off);
+     el.innerHTML='<div class="pc-screen"><img class="ph" src="'+pickImg(d.it.n,d.cat,d.img)+'" alt="'+esc(d.it.n)+'" loading="lazy">'
+       +'<div class="pc-notch"></div><span class="pc-badge">'+esc(badge(d))+'</span>'
+       +'<div class="pc-info"><div class="cat">'+esc(d.cat)+'</div><h3>'+esc(d.it.n)+'</h3><p>'+esc(desc(d))+'</p>'
+       +'<div class="pc-row"><span class="pc-price">₹'+d.it.opts[0][1]+(d.it.opts.length>1?'<small>'+esc(d.it.opts[0][0])+' se shuru</small>':'')+'</span>'
+       +'<button class="pc-add" type="button">Add +</button></div>'
+       +'<button class="pc-story" type="button">ⓘ Tap for story &amp; details</button></div></div>';
+     (function(d,off,el){
+       el.querySelector('.pc-add').addEventListener('click',function(e){
+         e.stopPropagation();
+         if(off!==0){idx=((idx+off)%list.length+list.length)%list.length;render(off);return;}
+         addToCart(d.it.n,d.it.opts[0][1],1,el.querySelector('img.ph'),d.it.opts[0][0]);
+       });
+       el.querySelector('.pc-story').addEventListener('click',function(e){
+         e.stopPropagation();
+         if(window.__openDetail)window.__openDetail(d.cat,d.it,pickImg(d.it.n,d.cat,d.img));
+       });
+       el.addEventListener('click',function(){
+         if(moved)return;
+         if(off!==0){idx=((idx+off)%list.length+list.length)%list.length;render(off);}
+       });
+     })(d,off,el);
+     stage.appendChild(el);
+   }
+   var cur=list[idx];
+   document.getElementById('pcName').textContent=cur.it.n;
+   document.getElementById('pcCount').textContent=(idx+1)+' / '+N+' · '+cur.cat+' · ₹'+cur.it.opts[0][1]+' se';
+   var dots=document.getElementById('pcDots'), dh='';
+   var start=Math.max(0,Math.min(idx-6,N-13));
+   for(var k=start;k<Math.min(N,start+13);k++)dh+='<i class="'+(k===idx?'on':'')+'"></i>';
+   dots.innerHTML=dh;
+ }
+ function step(d){idx=((idx+d)%list.length+list.length)%list.length;render(d);}
+ document.getElementById('pcPrev').addEventListener('click',function(){step(-1);});
+ document.getElementById('pcNext').addEventListener('click',function(){step(1);});
+ var startX=null,moved=false;
+ stage.addEventListener('pointerdown',function(e){startX=e.clientX;moved=false;});
+ stage.addEventListener('pointermove',function(e){
+   if(startX===null)return;
+   var dx=e.clientX-startX;
+   if(Math.abs(dx)>46){moved=true;step(dx<0?1:-1);startX=e.clientX;}
+ });
+ ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+   stage.addEventListener(ev,function(){startX=null;setTimeout(function(){moved=false;},60);});
+ });
+ document.addEventListener('keydown',function(e){
+   var r=stage.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight)return;
+   if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1);
+ });
+ render(0);
+ window.__pcCount=flatAll.length;
+})();
+</script>
+
 </html>
