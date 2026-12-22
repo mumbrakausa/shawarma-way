@@ -144,6 +144,30 @@ body{position:relative}
 .card h3 a{color:#1c1206!important;text-decoration:none}
 .grid{min-width:0}.card{min-width:0}
 img{max-width:100%}
+</style><style id="mobile-fix">
+html,body{overflow-x:clip!important;width:100%;max-width:100%}
+*{box-sizing:border-box}
+.wrap{width:100%;max-width:1180px;padding-left:16px;padding-right:16px;margin:0 auto;overflow-x:clip}
+.top{width:calc(100% - 20px)!important;max-width:980px}
+.top nav{min-width:0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))!important}
+.card{width:100%;max-width:100%}
+.hero{max-width:100%}
+.hero h1{color:#1c1206!important}
+h2.sec{color:#1c1206!important}
+.card h3,.card h3 a{color:#1c1206!important}
+.rhero h1{color:#1c1206!important}
+.tabbar{max-width:calc(100vw - 16px)!important;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+ .top{padding:5px 6px!important;gap:4px}
+ .logo{font-size:.95rem!important}
+ .top nav a{padding:7px 8px!important;font-size:.8rem!important}
+ .top nav a.on{padding:7px 8px!important}
+ .tabbar a{padding:9px 10px!important;font-size:.85rem!important}
+ .tabbar a.on{padding:9px 10px!important}
+ .hero h1{font-size:clamp(38px,13vw,64px)!important}
+}
 </style></head><body><div class="top"><a class="logo" href="/">Shawarma <span>Way</span> Recipes</a><nav aria-label="Main"><a href="/">🏠 Home</a><a href="/#fullmenu">🌯 Menu</a><a class="on" href="/recipe.html" aria-current="page">🍛 Recipes</a><a href="/offers.html">🎁 Offers</a><a href="/recipe.html#all">📖 Categories</a></nav></div><div class="wrap">
 <div class="crumb"><a href="/">Home</a> › <a href="/recipe.html">Recipes</a> › Chicken › Chicken Curry</div>
 <section class="rhero"><div><img class="main" src="/images/chicken-curry.svg" alt="Chicken Curry recipe — homemade Indian style, served hot in a bowl" loading="lazy"></div><div>
