@@ -47,11 +47,8 @@ function render(){
   return;
  }
  b.innerHTML='<h3>Login Karo</h3><p>Login karne se naam/address save rahega aur order jaldi hoga. Offers bhi milenge 🎁</p><div id="gBtn"></div>'
- +'<div style="display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:#7a5c33;font-weight:900;font-size:12px;letter-spacing:.15em"><span style="flex:1;border-top:2px solid #e5d3ae"></span>OR<span style="flex:1;border-top:2px solid #e5d3ae"></span></div><label for="swWaPhoneIn" style="font-weight:800;font-size:13px">Mobile number</label><div style="display:flex;gap:8px;align-items:stretch"><span style="display:flex;align-items:center;border:2px solid #e5d3ae;border-radius:12px;padding:0 12px;font-weight:900;background:#fff8ec">+91</span><input id="swWaPhoneIn" type="tel" aria-label="Mobile number" placeholder="10 digit number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" style="flex:1;margin:0"></div>'
- +'<button class="sw-wa" id="swWa" style="margin-top:8px">💬 WhatsApp se Login</button><div class="sw-msg" id="swMsg"></div>';
+ +'<div class="sw-msg" id="swMsg"></div>';
  initGoogle();
- document.getElementById('swWa').onclick=waLogin;
- var ph=document.getElementById('swWaPhoneIn');ph.addEventListener('input',function(){ph.value=ph.value.replace(/\D/g,'').slice(0,10);});
 }
 function initGoogle(){
  var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
