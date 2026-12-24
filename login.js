@@ -5,8 +5,8 @@ var CLIENT='49650646479-7ef0auk75klnftgvgi8cr96i0scm7rqr.apps.googleusercontent.
 var token=localStorage.getItem('sw_token')||'';
 var cust=null; try{cust=JSON.parse(localStorage.getItem('sw_cust')||'null');}catch(e){}
 var css=document.createElement('style');
-css.textContent='#swLoginBtn{position:fixed;top:76px;right:14px;z-index:90;background:#fff;color:#2b1608;border:3px solid #2b1608;border-radius:999px;padding:9px 16px;font-weight:900;box-shadow:0 4px 0 #2b1608;cursor:pointer;font-family:inherit}'
-+'@media(max-width:900px){#swLoginBtn{top:14px;right:12px;padding:8px 13px;font-size:13px}}'
+css.textContent='#swLoginBtn{position:fixed;top:76px;right:14px;min-height:46px;z-index:90;background:#fff;color:#2b1608;border:3px solid #2b1608;border-radius:999px;padding:9px 16px;font-weight:900;box-shadow:0 4px 0 #2b1608;cursor:pointer;font-family:inherit}'
++'@media(max-width:900px){#swLoginBtn{top:14px;right:12px;padding:8px 13px;font-size:13px;min-height:40px}}'
 +'#swLoginModal{position:fixed;inset:0;z-index:500;background:rgba(43,22,8,.55);display:none;align-items:center;justify-content:center;padding:16px}'
 +'#swLoginModal.on{display:flex}.sw-card{background:#fffdf6;border:3px solid #2b1608;border-radius:24px;box-shadow:0 8px 0 #2b1608;padding:24px;width:min(400px,100%);color:#2b1608;font-family:Archivo,system-ui,sans-serif;max-height:92vh;overflow:auto}'
 +'.sw-card h3{margin:0 0 4px;font-size:26px}.sw-card p{color:#7a5c33;font-weight:600;margin:0 0 16px;font-size:14px}'
@@ -17,8 +17,9 @@ css.textContent='#swLoginBtn{position:fixed;top:76px;right:14px;z-index:90;backg
 +'.sw-msg{font-weight:800;color:#b35c00;margin-top:12px;font-size:14px;line-height:1.5}'
 +'#gBtn{display:flex;justify-content:center}';
 document.head.appendChild(css);
-var btn=document.createElement('button');btn.id='swLoginBtn';document.body.appendChild(btn);
+var btn=document.createElement('button');btn.id='swLoginBtn';btn.setAttribute('aria-haspopup','dialog');document.body.appendChild(btn);
 var modal=document.createElement('div');modal.id='swLoginModal';
+modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Login');
 modal.innerHTML='<div class="sw-card"><button class="sw-x" id="swX">✕</button><div id="swBody"></div></div>';
 document.body.appendChild(modal);
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -46,9 +47,11 @@ function render(){
   return;
  }
  b.innerHTML='<h3>Login Karo</h3><p>Login karne se naam/address save rahega aur order jaldi hoga. Offers bhi milenge 🎁</p><div id="gBtn"></div>'
- +'<input id="swWaPhoneIn" placeholder="Mobile number (10 digit)" inputmode="numeric" style="margin-top:14px"><button class="sw-wa" id="swWa" style="margin-top:8px">💬 WhatsApp se Login</button><div class="sw-msg" id="swMsg"></div>';
+ +'<div style="display:flex;align-items:center;gap:10px;margin:16px 0 4px;color:#7a5c33;font-weight:900;font-size:12px;letter-spacing:.15em"><span style="flex:1;border-top:2px solid #e5d3ae"></span>OR<span style="flex:1;border-top:2px solid #e5d3ae"></span></div><label for="swWaPhoneIn" style="font-weight:800;font-size:13px">Mobile number</label><div style="display:flex;gap:8px;align-items:stretch"><span style="display:flex;align-items:center;border:2px solid #e5d3ae;border-radius:12px;padding:0 12px;font-weight:900;background:#fff8ec">+91</span><input id="swWaPhoneIn" type="tel" aria-label="Mobile number" placeholder="10 digit number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" style="flex:1;margin:0"></div>'
+ +'<button class="sw-wa" id="swWa" style="margin-top:8px">💬 WhatsApp se Login</button><div class="sw-msg" id="swMsg"></div>';
  initGoogle();
  document.getElementById('swWa').onclick=waLogin;
+ var ph=document.getElementById('swWaPhoneIn');ph.addEventListener('input',function(){ph.value=ph.value.replace(/\D/g,'').slice(0,10);});
 }
 function initGoogle(){
  var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
@@ -65,7 +68,7 @@ function initGoogle(){
 function waLogin(){
  var msg=document.getElementById('swMsg');
  var phone=document.getElementById('swWaPhoneIn').value.replace(/\D/g,'').slice(-10);
- if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent='Pehle sahi 10-digit mobile number likho.';document.getElementById('swWaPhoneIn').focus();return;}
+ if(!phone){msg.textContent='Mobile number likho pehle.';document.getElementById('swWaPhoneIn').focus();return;} if(phone.length<10){msg.textContent='Number adhura hai — pure 10 digit likho.';document.getElementById('swWaPhoneIn').focus();return;} if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent='Sahi mobile number likho (6-9 se shuru, 10 digit).';document.getElementById('swWaPhoneIn').focus();return;}
  msg.textContent='Login ho raha hai…';
  api('/auth/whatsapp/instant',{method:'POST',body:JSON.stringify({phone:phone})}).then(function(d){
    if(!d.ok){msg.textContent=d.error||'Kuch gadbad hui, dobara try karo.';return;}
@@ -109,6 +112,7 @@ if(adm){
    .then(function(d){document.getElementById('swWaMsg').textContent=d.ok?'✅ Confirm ho gaya, customer login ho jayega.':'❌ '+(d.error||'fail');if(d.ok)loadCust();});
  };
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('on')){close();btn.focus();} if(e.key==='Tab'&&modal.classList.contains('on')){var f=modal.querySelectorAll('button,input,textarea,select,a[href]');if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 label();
 if(token){api('/me').then(function(d){if(d.ok){cust=d.customer;label();}}).catch(function(){});}
 })();

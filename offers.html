@@ -544,7 +544,7 @@ section{padding:64px 0}
 .co-card.hot b,.co-card.hot span,.co-card.hot .desc{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);overflow-wrap:break-word}
 .co-card{overflow:hidden;min-width:0}
 .happy-banner{background:linear-gradient(90deg,#c81e12,#e63b2e,#d9480f);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-</style></head>
+</style><style id="audit-offers">.co-card .w{opacity:1!important;transform:none!important;clip-path:none!important}.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}</style></head>
 <body>
 <header id="siteHeader">
   <div class="wrap nav">
@@ -555,7 +555,7 @@ section{padding:64px 0}
     <nav class="navlinks" aria-label="Site">
       <a href="index.html">Home</a>
       <a href="index.html#menu">Menu</a>
-      <a href="offers.html" class="nav-offers" aria-current="page"><span class="gift-ico">🎁</span><span class="spark s1">✨</span><span class="spark s2">⭐</span><span class="spark s3">✨</span> Offers</a>
+      <a href="offers.html" class="nav-offers" aria-current="page"><span class="gift-ico">🎁</span>Offers</a>
      <a href="recipe.html">🍛 Recipes</a> </nav>
     <a class="signin-btn" href="index.html#menu">Order Karo →</a>
   </div>
@@ -636,7 +636,7 @@ section{padding:64px 0}
     <div class="foot-links">
       <a href="index.html">Home</a>
       <a href="index.html#menu">Menu</a>
-      <a href="offers.html"><span class="gift-ico">🎁</span><span class="spark s1">✨</span><span class="spark s2">⭐</span><span class="spark s3">✨</span> Offers</a>
+      <a href="offers.html"><span class="gift-ico">🎁</span>Offers</a>
       <a href="https://wa.me/918433601798">Order on WhatsApp · +91 84336 01798</a>
     </div>
   </div>
@@ -689,7 +689,7 @@ function renderSpinCoupon(){var c=$('spinCoupon');c.hidden=!spinState.coupon;c.t
 var PRIZES=[['FREEFRIES — Free Fries',0],['₹30 OFF',30],['₹50 OFF',50],['FREEFRIES — Free Fries',0],['₹20 OFF',20],['Try Again — agli baar pakka',0]];
 var wheelDeg=0;
 function openSpin(){
-  if(trayTotal()<399){toast('Spin ke liye pehle menu se ₹399+ ki tray banao');return;}
+  if(trayTotal()<399){toast('Spin ke liye tray ₹399+ chahiye — abhi ₹'+trayTotal()+' hai, menu se aur add karo');return;}
   $('spinModal').classList.add('on');$('spinModal').setAttribute('aria-hidden','false');
 }
 function closeSpin(){$('spinModal').classList.remove('on');$('spinModal').setAttribute('aria-hidden','true');}
@@ -712,7 +712,7 @@ function tickHappy(){
   start.setHours(18,0,0,0);end.setHours(21,0,0,0);
   var target,label;
   if(now<start){target=start;label='Happy Hours 6 PM se shuru — ';}
-  else if(now<end){target=end;label='Evening Rush Deal khatam hone mein ';}
+  else if(now<end){target=end;label='khatam hone mein ';}
   else{start.setDate(start.getDate()+1);target=start;label='Kal Happy Hours 6 PM — ';}
   var diff=Math.max(0,target-now),h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
   var t=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
@@ -723,7 +723,8 @@ function tickHappy(){
 
 $('counterBtn').addEventListener('click',function(){
   var v=$('counterCode').value;
-  if(!counterOk(v)){toast('Galat counter code hai');return;}
+  if(!String(v||'').trim()){toast('Counter code likho pehle — counter se milega');$('counterCode').focus();return;}
+  if(!counterOk(v)){toast('Galat counter code hai, counter se confirm karo');return;}
   $('counterCode').value='';
   if(loyalty.coupon&&!loyalty.redeemed){
     loyalty.redeemed=true;lsSet('sw_loyalty_v2',loyalty);renderLoyalty();
@@ -749,7 +750,10 @@ $('reorderBtn').addEventListener('click',function(){
 });
 $('refGen').addEventListener('click',function(){
   var v=($('refName').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(v.length>=3)lsSet('sw_ref_code',v.slice(0,12));
+  var mobEl=$('refMobile');var mob=mobEl?(mobEl.value||'').replace(/\D/g,'').slice(-10):'';
+  if(v.length<3){toast('Pehle apna naam likho (kam se kam 3 akshar)');$('refName').focus();return;}
+  if(mobEl&&!/^[6-9]\d{9}$/.test(mob)){toast('Sahi 10-digit mobile number likho');mobEl.focus();return;}
+  lsSet('sw_ref_code',v.slice(0,12));
   renderReferral();toast('Referral link ready hai 👥');
 });
 $('refCopy').addEventListener('click',function(){
@@ -759,5 +763,5 @@ $('refCopy').addEventListener('click',function(){
 });
 })();
 </script>
-</body>
+<nav id="sw-subnav" style="position:fixed;top:12px;right:12px;z-index:999;display:flex;gap:8px;font-family:system-ui,sans-serif"><a href="/" style="background:#fff;color:#2b1608;border:3px solid #2b1608;border-radius:999px;padding:8px 14px;font-weight:900;text-decoration:none;box-shadow:0 4px 0 #2b1608">🍽️ Menu / Order</a><a href="/?login=1" style="background:#ffc61a;color:#2b1608;border:3px solid #2b1608;border-radius:999px;padding:8px 14px;font-weight:900;text-decoration:none;box-shadow:0 4px 0 #2b1608">Login</a></nav></body>
 </html>

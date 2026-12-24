@@ -448,6 +448,29 @@ section[id],footer[id]{scroll-margin-top:92px}
 .drawer footer{max-height:62dvh;overflow-y:auto}
 .toast{pointer-events:none}.toast .vieworder{pointer-events:auto;background:#f59a23;color:#211407;border:none;border-radius:999px;font-weight:900;padding:6px 14px;margin-left:10px;cursor:pointer;font-size:13.5px}
 </style>
+
+<style id="audit-fix-2026-12-25">
+/* P1 layout */
+html,body{overflow-x:hidden}
+.pillnav{max-width:min(96vw,860px)}
+@media(min-width:901px){.pillnav button,.pillnav a{padding:7px 8px;font-size:12px;gap:3px}.pillnav button img{width:20px;height:20px}}
+@media(max-width:900px){.pillnav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:calc(100vw - 16px)!important;justify-content:flex-start}}
+.orderchip{position:fixed!important;top:76px;right:118px;z-index:91}
+@media(max-width:900px){.orderchip{top:14px;right:104px;min-height:40px}.orderchip span{padding:0 10px;font-size:13px}.orderchip .count{min-width:38px}}
+.hero .ordernow{max-width:calc(100vw - 32px)}
+@media(max-width:560px){.hero .ordernow{margin-left:16px;margin-right:16px;box-sizing:border-box}}
+@media(min-height:600px) and (max-height:760px) and (min-width:901px){.hero{min-height:auto!important;padding-bottom:18px}.stage{min-height:0!important}}
+.toast{border-radius:22px!important;padding:14px 20px!important;max-width:min(92vw,520px)!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;line-height:1.4}
+section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
+.pd-bar,.detail-bar{width:100%;box-sizing:border-box}
+.pd-label,.detail-label{text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8)}
+/* P2 drawer single scroll */
+.drawer footer{max-height:none!important;overflow:visible!important;flex:none}
+.cartlist{flex:1 1 auto;min-height:0}
+.drawer .checkout{position:sticky;bottom:0}
+.coform input,.coform textarea,.coform select{box-sizing:border-box;max-width:100%}
+.upi-note{font-size:12.5px;font-weight:800;color:#0d7a3e;margin-top:6px}
+</style>
 </head>
 <body>
 
@@ -639,7 +662,7 @@ section[id],footer[id]{scroll-margin-top:92px}
   @media(max-width:820px){.bs-card{flex-basis:158px}.bs-card h4{font-size:14px}}
   </style>
   <div class="bs-wrap" aria-label="Bestsellers">
-    <div class="bs-head"><h3>🔥 <em>Bestsellers</em></h3><span class="bs-sub">Confuse mat ho — sabse zyada pasand kiye jaane wale yahin hain</span></div>
+    <div class="bs-head"><h3>🔥 <em>Bestsellers</em></h3><span class="bs-sub">Ye 3 bestsellers alag se dikhaye hain — category count se alag</span></div>
     <div class="bs-row" id="bsRow"></div>
     <div class="fm-pills" id="fmPills" role="group" aria-label="Menu filter">
       <button type="button" class="fm-pill active" data-tag="All">Sab</button>
@@ -880,16 +903,16 @@ function renderCoForm(){
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
       + '<textarea id="coAddress" rows="2" placeholder="Area / Address & Landmark *">' + escHtml(saved.address||'') + '</textarea>'
-      + '<div class="frow"><select id="coPayment"><option>Cash on Delivery</option><option>UPI</option></select><input id="coNotes" placeholder="Spice / cooking notes (optional)"></div>';
-  } else if (type === 'Pickup'){
-    h = '<div class="frow"><input id="coName" placeholder="Naam" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
-      + '<input id="coNotes" placeholder="Spice / cooking notes (optional)">';
+      + '<div class="frow"><select id="coPayment"><option>Cash on Delivery</option><option>UPI</option></select><input id="coNotes" placeholder="Cooking notes (optional)"></div>';
   } else {
-    h = '<input id="coName" placeholder="Table / Naam (optional)">'
-      + '<input id="coNotes" placeholder="Spice / cooking notes (optional)">';
+    h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
+      + '<div class="frow"><select id="coPayment"><option>Cash on Delivery</option><option>UPI</option></select><input id="coNotes" placeholder="' + (type==='Pickup'?'Pickup time / notes (optional)':'Table / notes (optional)') + '"></div>';
   }
+  h += '<div class="upi-note" id="upiNote" hidden>UPI payment link/QR WhatsApp par bheja jayega</div>';
   h += '<div class="ferr" id="coError" role="alert"></div>';
   box.innerHTML = h;
+  var pay=document.getElementById('coPayment');
+  if(pay){var upd=function(){var n=document.getElementById('upiNote');if(n)n.hidden=pay.value!=='UPI';};pay.addEventListener('change',upd);upd();}
 }
 function renderCart(){
   saveCart();
@@ -1036,7 +1059,7 @@ var HEROES = {
     name:"Mexican Fries", price:180,
     desc:"Loaded, cheesy, thoda spicy. Tray ke beech mein rakho — sabke haath wahi jayenge."}
 };
-var heroKey = "shawarma", switching = false;
+var heroKey = "shawarma", switching = false, pendingHero = null;
 var giant = document.getElementById('giantWord');
 function setWord(word){
   giant.innerHTML = word.split('').map(function(c){ return '<span class="ch">' + c + '</span>'; }).join('');
@@ -1045,7 +1068,8 @@ function setWord(word){
 setWord(HEROES.shawarma.word);
 
 function setHero(key){
-  if (key === heroKey || switching) return;
+  if (key === heroKey) return;
+  if (switching){ pendingHero = key; return; }
   heroKey = key;
   var h = HEROES[key];
   document.querySelectorAll('[data-hero]').forEach(function(b){
@@ -1061,7 +1085,8 @@ function setHero(key){
   }
   if (!hasGsap || reduced){ swapContent(); setWord(h.word); document.getElementById('hero').style.background = h.bg; return; }
   switching = true;
-  var tl = gsap.timeline({onComplete:function(){ switching = false; }});
+  var tl = gsap.timeline({onComplete:function(){ switching = false; if(pendingHero && pendingHero!==heroKey){var p=pendingHero;pendingHero=null;setHero(p);} }});
+  setTimeout(function(){ if(switching){switching=false; if(pendingHero && pendingHero!==heroKey){var p2=pendingHero;pendingHero=null;setHero(p2);}} },2200);
   tl.to('#heroImg', {y:90, rotation:-9, scale:.82, opacity:0, duration:.38, ease:'back.in(1.6)'}, 0)
     .to('#giantWord .ch', {yPercent:60, rotation:8, opacity:0, duration:.34, stagger:.028, ease:'power2.in'}, 0)
     .to('#ticket', {rotation:2.5, y:14, duration:.3, ease:'power2.in'}, 0)
@@ -1920,5 +1945,5 @@ addEventListener('hashchange',function(){if(location.hash==='#admin')openAdmin()
 })();
 </script>
 
-<script src="/login.js?v=2" defer></script>
+<script src="/login.js?v=3" defer></script>
 </html>
