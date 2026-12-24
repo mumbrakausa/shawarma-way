@@ -46,7 +46,7 @@ function render(){
   return;
  }
  b.innerHTML='<h3>Login Karo</h3><p>Login karne se naam/address save rahega aur order jaldi hoga. Offers bhi milenge 🎁</p><div id="gBtn"></div>'
- +'<button class="sw-wa" id="swWa">💬 WhatsApp se Login</button><div class="sw-msg" id="swMsg"></div>';
+ +'<input id="swWaPhoneIn" placeholder="Mobile number (10 digit)" inputmode="numeric" style="margin-top:14px"><button class="sw-wa" id="swWa" style="margin-top:8px">💬 WhatsApp se Login</button><div class="sw-msg" id="swMsg"></div>';
  initGoogle();
  document.getElementById('swWa').onclick=waLogin;
 }
@@ -63,18 +63,15 @@ function initGoogle(){
  document.head.appendChild(s);
 }
 function waLogin(){
- var msg=document.getElementById('swMsg');msg.textContent='Code bana raha hoon…';
- api('/auth/whatsapp/start',{method:'POST',body:'{}'}).then(function(d){
-   if(!d.ok){msg.textContent='Kuch gadbad hui, dobara try karo.';return;}
-   msg.innerHTML='WhatsApp khul raha hai — bas <b>Send</b> daba do.<br>Code: <b style="font-size:20px">'+esc(d.code)+'</b><br>Hum confirm karte hi login ho jayega. Ye page band mat karo.';
+ var msg=document.getElementById('swMsg');
+ var phone=document.getElementById('swWaPhoneIn').value.replace(/\D/g,'').slice(-10);
+ if(!/^[6-9]\d{9}$/.test(phone)){msg.textContent='Pehle sahi 10-digit mobile number likho.';document.getElementById('swWaPhoneIn').focus();return;}
+ msg.textContent='Login ho raha hai…';
+ api('/auth/whatsapp/instant',{method:'POST',body:JSON.stringify({phone:phone})}).then(function(d){
+   if(!d.ok){msg.textContent=d.error||'Kuch gadbad hui, dobara try karo.';return;}
+   setCust(d.token,d.customer);
    window.open(d.waLink,'_blank');
-   var tries=0;
-   var iv=setInterval(function(){tries++;
-     api('/auth/whatsapp/poll',{method:'POST',body:JSON.stringify({code:d.code})}).then(function(p){
-       if(p.status==='confirmed'&&p.token){clearInterval(iv);setCust(p.token,p.customer);render();}
-       else if(tries>60){clearInterval(iv);msg.textContent='Code expire ho gaya. Dobara WhatsApp login try karo.';}
-     }).catch(function(){});
-   },5000);
+   render();
  }).catch(function(){msg.textContent='Network problem, dobara try karo.';});
 }
 /* order save hook */
