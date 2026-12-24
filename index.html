@@ -1054,8 +1054,26 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     waLines.push('Delivery fee: '+(d.delivery_fee?'₹'+d.delivery_fee:'FREE'));
     waLines.push('Total: ₹'+d.total);waLines.push('Payment: '+d.payment_method);
     waLines.push('Track: https://shawarmaway.in/order.html?code='+d.order_code+'&t='+d.track_token);
+
+    var HADITH=[
+     {ar:'بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ',tr:'Bismillahi wa ala barakatillah',en:'In the name of Allah, and with the blessings of Allah, eat.',src:'Dua before eating'},
+     {ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا',tr:'Alhamdu lillahil-ladhi at-amana wa saqana',en:'All praise is for Allah, Who fed us and gave us drink.',src:'Dua after eating · Abu Dawud'},
+     {ar:'اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ',tr:'Ittaqun-nara wa law bishiqqi tamrah',en:'Save yourselves from the Hell-fire, even by giving half a date in charity.',src:'Sahih al-Bukhari 1417'},
+     {ar:'طَعَامُ الِاثْنَيْنِ كَافِي الثَّلَاثَةِ',tr:'Ta-amul-ithnaini kafith-thalathah',en:'The food of two is enough for three, and the food of three is enough for four.',src:'Sahih al-Bukhari 5392'},
+     {ar:'سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ',tr:'Sammillaha wa kul biyaminik',en:'Mention Allah name, eat with your right hand, and eat from what is in front of you.',src:'Sahih al-Bukhari 5376'},
+     {ar:'أَفْشُوا السَّلَامَ وَأَطْعِمُوا الطَّعَامَ',tr:'Afshus-salama wa at-imut-ta-am',en:'Spread salaam and feed people — among the best deeds.',src:'Sahih al-Bukhari 12'},
+     {ar:'بَارَكَ اللَّهُ لَكُمْ فِي طَعَامِكُمْ',tr:'Barakallahu lakum fi ta-amikum',en:'May Allah bless you in your food.',src:'Guest dua · Abu Dawud'},
+     {ar:'ثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ',tr:'Thuluthun lita-amihi wa thuluthun lisharabih',en:'One third for food, one third for drink, and one third for breath.',src:'Tirmidhi 2380'}
+    ];
+    var hd=HADITH[Math.floor(Math.random()*HADITH.length)];
+    var hadithCard='<div style="background:linear-gradient(180deg,#f5e6c4,#ecd9a8);border-left:14px solid #d9c48f;border-right:14px solid #d9c48f;border-radius:8px;padding:24px 16px;text-align:center;box-shadow:inset 0 0 40px rgba(160,120,40,.25);position:relative;margin-bottom:14px;font-family:Georgia,serif">'
+      +'<div style="position:absolute;top:8px;right:12px;font-size:26px">🏮</div>'
+      +'<div dir="rtl" style="color:#8b1a1a;font-size:26px;font-weight:bold;line-height:1.9">'+hd.ar+'</div>'
+      +'<div style="color:#6b4e1e;font-style:italic;font-weight:700;margin-top:8px">'+hd.tr+'</div>'
+      +'<div style="color:#3a2a12;font-size:16px;line-height:1.6;margin-top:8px">"'+hd.en+'"</div>'
+      +'<div style="color:#6b4e1e;font-size:13px;margin-top:10px">— '+hd.src+'</div></div>';
     var conf=document.getElementById('orderConfirm');
-    conf.innerHTML='<div style="background:#eafff1;border:3px solid #0d7a3e;border-radius:18px;padding:16px;margin-top:12px">'
+    conf.innerHTML=hadithCard+'<div style="background:#eafff1;border:3px solid #0d7a3e;border-radius:18px;padding:16px;margin-top:12px">'
       +'<h4 style="margin:0 0 6px">✅ Order mil gaya! '+d.order_code+'</h4>'
       +'<div style="font-weight:700;font-size:14px">Subtotal ₹'+d.subtotal+(d.discount?' · Discount −₹'+d.discount:'')+' · Delivery '+(d.delivery_fee?'₹'+d.delivery_fee:'FREE')+'<br><b>Total ₹'+d.total+'</b> · '+d.payment_method+'</div>'
       +'<a target="_blank" rel="noopener" href="'+waLink(waLines)+'" style="display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:12px;text-decoration:none">💬 WhatsApp par Order Confirm Karo</a>'
