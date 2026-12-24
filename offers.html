@@ -612,7 +612,7 @@ section{padding:64px 0}
       </div>
       <div class="reward-card">
         <h3>⏰ Happy Hours</h3>
-        <p>Evening Rush Deal roz shaam ko. Timer khatam hone se pehle order karo.</p>
+        <p>Evening Rush Deal roz shaam <b>6–9 PM</b>. Timer khatam hone se pehle order karo.</p>
         <p style="margin-top:7px;font-size:19px;color:var(--amber)"><b id="happyTimer2">--:--:--</b></p>
       </div>
     </div>
@@ -704,11 +704,11 @@ function doSpin(){
 }
 function tickHappy(){
   var now=new Date(),start=new Date(now),end=new Date(now);
-  start.setHours(17,0,0,0);end.setHours(21,0,0,0);
+  start.setHours(18,0,0,0);end.setHours(21,0,0,0);
   var target,label;
-  if(now<start){target=start;label='Happy Hours 5 PM se shuru — ';}
+  if(now<start){target=start;label='Happy Hours 6 PM se shuru — ';}
   else if(now<end){target=end;label='Evening Rush Deal khatam hone mein ';}
-  else{start.setDate(start.getDate()+1);target=start;label='Kal Happy Hours 5 PM — ';}
+  else{start.setDate(start.getDate()+1);target=start;label='Kal Happy Hours 6 PM — ';}
   var diff=Math.max(0,target-now),h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
   var t=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
   if($('happyTimer'))$('happyTimer').textContent=t;
