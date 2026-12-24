@@ -612,9 +612,9 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
  @keyframes pcSwipe{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
  </style>
  <div class="pc-head">
-  <p class="pc-kick">Drag to spin · Poora Menu</p>
-  <h2>Sab item,<br><em>phone ghumao.</em></h2>
-  <p>57 items + 7 combos — phone ko drag karke ghumao, pasand aaye to Add karo, kahani padhni ho to story tap karo.</p>
+  <p class="pc-kick">Drag to spin · Bestsellers</p>
+  <h2>Bestsellers,<br><em>phone ghumao.</em></h2>
+  <p>8 bestsellers — phone ko drag karke ghumao, pasand aaye to Add karo. Poora menu (55 items + 7 combos) neeche hai.</p>
  </div>
  <div class="pc-cats" id="pcCats" role="tablist" aria-label="Carousel categories"></div>
  <div class="pc-stage" id="pcStage" aria-live="polite"></div>
@@ -633,7 +633,7 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
 <section class="fullmenu" id="fullmenu">
   <div class="fm-head">
     <div>
-      <div class="kicker">Poora Menu · 57 Items + 7 Combos</div>
+      <div class="kicker">Poora Menu · 55 Items + 7 Combos + 2 Add-ons</div>
       <h2>Sab kuch,<br><em>ek hi jagah.</em></h2>
     </div>
     <p>Shawarma, salads, platters, fries, burger aur combos — <b>poora menu yahin hai.</b> Category chuno ya search karo, size pick karke order mein add kar lo. Pasand aaye to WhatsApp par order bhej do.</p>
@@ -677,11 +677,16 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
     <label class="fm-search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97a06" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="fmSearch" type="search" placeholder="Search — cheese, peri peri, platter…" aria-label="Menu search karo">
-      <span class="fm-count" id="fmCount">64 items</span>
+      <span class="fm-count" id="fmCount">62 items</span>
     </label>
     <div class="fm-tabs" id="fmTabs" role="tablist" aria-label="Menu categories"></div>
   </div>
-  <div class="fm-grid" id="fmGrid"></div><p style="text-align:center;font-size:12px;opacity:.65;margin-top:18px">Images are for reference only and may not be actual.</p>
+  <div class="fm-grid" id="fmGrid"></div>
+  <div aria-label="Optional add-ons" style="margin-top:22px;background:rgba(255,248,236,.08);border:1.6px dashed rgba(247,234,210,.45);border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <b style="color:#f7ead2">🧀 Add-ons <small style="opacity:.75;font-weight:700">(optional — kisi bhi order ke saath)</small></b>
+    <button type="button" class="fm-pill" onclick="addToCart('Add on Cheese in Shawarma',30,1,null,'Regular')">+ Extra Cheese in Shawarma · ₹30</button>
+    <button type="button" class="fm-pill" onclick="addToCart('Add on Extra Chicken',40,1,null,'Regular')">+ Extra Chicken · ₹40</button>
+  </div><p style="text-align:center;font-size:12px;opacity:.65;margin-top:18px">Images are for reference only and may not be actual.</p>
   <div class="fm-empty" id="fmEmpty"><b>Kuch nahi mila</b>Doosra naam try karo — cheese, peri peri, salad…</div>
 </section>
 
@@ -759,7 +764,7 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px">
    <article style="background:#fff;border:2px solid #1c1206;border-radius:18px;padding:20px"><h3 style="margin-bottom:8px">Shawarma near me in Mumbra</h3><p style="line-height:1.6">Classic, Peri Peri, Cheese, Arabic, Chipotle, Tikka, Tandoori, Mexican and Loaded Only Chicken shawarma — 21 shawarma varieties plus add-on cheese. <a href="#menu" style="text-decoration:underline;font-weight:800">See shawarma menu &amp; prices</a></p></article>
    <article style="background:#fff;border:2px solid #1c1206;border-radius:18px;padding:20px"><h3 style="margin-bottom:8px">Burger in Mumbra — Buy 2 @ ₹99</h3><p style="line-height:1.6">One Classic Burger ₹80, two for ₹99. A budget burger option in Kausa, Mumbra for evening and late-night cravings. <a href="/offers.html" style="text-decoration:underline;font-weight:800">See offers &amp; loyalty rewards</a></p></article>
-   <article style="background:#fff;border:2px solid #1c1206;border-radius:18px;padding:20px"><h3 style="margin-bottom:8px">Street food in Kausa, Mumbra</h3><p style="line-height:1.6">Shawarma platters from ₹240, chicken protein salads, Mexican Fries and overloaded fries, plus family combos up to ₹450 — street food for Mumbra, Kausa, MM Valley and Amrut Nagar. <a href="#menu" style="text-decoration:underline;font-weight:800">Browse the full 57-item menu</a></p></article>
+   <article style="background:#fff;border:2px solid #1c1206;border-radius:18px;padding:20px"><h3 style="margin-bottom:8px">Street food in Kausa, Mumbra</h3><p style="line-height:1.6">Shawarma platters from ₹240, chicken protein salads, Mexican Fries and overloaded fries, plus family combos up to ₹450 — street food for Mumbra, Kausa, MM Valley and Amrut Nagar. <a href="#menu" style="text-decoration:underline;font-weight:800">Browse the full menu — 55 items + 7 combos</a></p></article>
   </div>
   <h3 style="font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(24px,4vw,38px);text-transform:uppercase;margin:36px 0 14px">Quick answers</h3>
   <dl style="line-height:1.65;font-size:16px">
@@ -768,6 +773,12 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
    <dt style="font-weight:900;margin-top:14px">What are the prices?</dt><dd>Shawarma from ₹70, Classic Burger ₹80 (Buy 2 @ ₹99), platters from ₹240, combos ₹140–₹450.</dd>
   </dl>
  </div>
+</section>
+
+<section aria-label="Google reviews" style="background:#fff8ec;padding:clamp(36px,6vw,60px) clamp(16px,4vw,56px);text-align:center">
+  <h2 style="font-family:'Anton','Arial Narrow',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,5vw,52px);color:#2b1608;margin:0 0 10px">Customer kya <em style="color:#d97a06;font-style:normal">kehte hain?</em></h2>
+  <p style="font-weight:700;color:#6a573d;max-width:560px;margin:0 auto 18px;line-height:1.6">Hamare asli reviews Google par padho — aur order ke baad apna review bhi likho, humein bahut khushi hogi. ⭐</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Shawarma+Way+MM+Valley+Road+Kausa+Mumbra" target="_blank" rel="noopener" style="display:inline-block;background:#2b1608;color:#fff8ec;border-radius:999px;padding:15px 28px;font-weight:900;text-decoration:none">⭐ Google par Reviews dekho / likho</a>
 </section>
 
 <footer id="findus">
@@ -1088,7 +1099,8 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   })
   .catch(function(){
     btn.disabled=false;btn.textContent='Order Confirm Karo ✓';
-    window.open(waLink(lines),'_blank');
+    toast('Server se order nahi gaya — WhatsApp par bhej rahe hain…');
+    setTimeout(function(){ location.href=waLink(lines); },600);
   });
 });
 document.querySelectorAll('.ordertype button').forEach(function(b){
@@ -1113,7 +1125,7 @@ window.__swStore=null;
 fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(function(r){return r.json();}).then(function(d){
   if(!d.ok)return;window.__swStore=d;
   var banner=document.getElementById('swStoreBanner');
-  if(!d.shop_open){banner.textContent='⏸️ Orders abhi paused hain — thodi der mein try karo';banner.style.display='block';}
+  if(!d.shop_open){banner.textContent='🌙 Abhi orders band hain — shaam 6 baje khulte hain, raat 12 baje tak. Menu dekho, order 6 baje se confirm hoga.';banner.style.display='block';}
   else if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
   (d.sold_out_items||[]).forEach(function(name){
     document.querySelectorAll('.fm-card').forEach(function(card){
@@ -1144,7 +1156,7 @@ renderCart();
 
 /* marquee content */
 (function(){
-  var items = ["Rolled fresh","Kausa · Mumbra","Orders start 6 PM · till 12 AM","Buy 2 Shawarmas Get 1 FREE","Buy 2 Burger @ ₹99","Mexican Fries ₹180","Family Box ₹450"];
+  var items = ["Rolled fresh","Kausa · Mumbra","Orders start 6 PM · till 12 AM","Buy 2 Shawarmas Get 1 FREE","Buy 2 Burger @ ₹99","Mexican Fries from ₹140","Family Box ₹450"];
   var html = "";
   for (var r = 0; r < 2; r++) items.concat(items).forEach(function(t){ html += "<span>" + t + " <b>✦</b></span>"; });
   document.getElementById('mq1').innerHTML = html;
@@ -1271,7 +1283,7 @@ renderCombo(false);
 
 /* ---------- SIDES ---------- */
 var SIDES = [
-  {name:"Mexican Fries", sub:"Loaded · Cheesy", price:180, img:"images/home/67ec2c7eeb832b9f.svg", alt:"Mexican loaded fries cone"},
+  {name:"Mexican Fries", sub:"Loaded · Cheesy · Veg ₹140 / Non-Veg ₹180", price:140, img:"images/home/67ec2c7eeb832b9f.svg", alt:"Mexican loaded fries cone"},
   {name:"Classic Burger", sub:"Buy 2 @ ₹99", price:80, img:"images/home/2a2ec23a77928841.svg", alt:"Classic chicken burger"},
   {name:"Chipotle Platter Combo", sub:"Platter scene", price:400, img:"images/home/e848ba33d73e076b.svg", alt:"Chipotle platter combo", round:true}
 ];
@@ -1284,14 +1296,36 @@ SIDES.forEach(function(s){
     '<div class="sub">' + s.sub + '</div><div class="pr">₹' + s.price + '</div></div>' +
     '<button class="plus" aria-label="' + s.name + ' add karo">+</button></div>';
   d.querySelector('.plus').addEventListener('click', function(){
-    addToCart(s.name, s.price, 1, d.querySelector('.ph img:not(.extra)'), s.name==='Mexican Fries' ? 'Non-Veg' : 'Regular');
+    addToCart(s.name, s.price, 1, d.querySelector('.ph img:not(.extra)'), s.name==='Mexican Fries' ? 'Veg' : 'Regular');
   });
   trayGrid.appendChild(d);
 });
 
 
-/* ---------- FULL MENU : 57 items + 7 combos (shawarmaway.in) ---------- */
-function sh(n,a,b,c){ return {n:n, opts:[['6\u2033',a],['8\u2033',b],['Rumali',c]]}; }
+/* ---------- FULL MENU : 55 items + 7 combos + 2 add-ons (shawarmaway.in) ---------- */
+var SHAW_DESC={
+ 'Classic Shawarma':'Seedha saada classic — garam chicken, garlic sauce, taazi sabzi.',
+ 'Veg Falafel Shawarma':'Crispy falafel, tahini sauce — bina chicken, full swaad.',
+ 'Arabic Special Shawarma':'Arabic masala chicken, halki mithaas wali sauce ke saath.',
+ 'Makhani Shawarma':'Creamy makhani gravy wala chicken, naram aur rich.',
+ 'Peri Peri Shawarma':'Peri peri masale ki tez chubhan, upar se creamy sauce.',
+ 'Cheese Shawarma':'Pighla cheese har bite mein, chicken ke saath ghula hua.',
+ 'Chipotle Shawarma':'Smoky chipotle sauce, halka teekha, alag swaad.',
+ 'Tikka Shawarma':'Tikka masale mein bhuna chicken, desi wala touch.',
+ 'Tandoori Shawarma':'Tandoori masala aur dhuaan-daar chicken ka swaad.',
+ 'Cheese Chipotle Shawarma':'Smoky chipotle ke upar cheese ki parat — dono ek saath.',
+ 'Spicy Shawarma':'Mirchi wala tez swaad, teekha pasand walon ke liye.',
+ 'Double Cheese Shawarma':'Cheese do guna — har bite mein cheese hi cheese.',
+ 'Shawarma Way Special':'Hamari signature recipe — khaas masala, khaas sauce, sab kuch loaded.',
+ 'Mexican Shawarma':'Mexican masala, jalapeno wala teekha-pan, cheesy sauce.',
+ 'Fiery Extra Hot Shawarma':'Sabse tez wala — mirchi bardasht ho tabhi order karo.',
+ 'Tangy Shawarma':'Khatta-meetha tangy sauce, halka aur fresh swaad.',
+ 'BBQ Shawarma':'BBQ sauce ki smoky mithaas, grilled chicken ke saath.',
+ 'Cheese Burst Shawarma':'Andar se cheese phootta hai — garam khao, maza dugna.',
+ 'Cheesy Fusion Shawarma':'Teen cheese ka fusion, sabse zyada creamy wala roll.',
+ 'Loaded Only Chicken Shawarma':'Sirf chicken, bhar bhar ke — sabzi kam, chicken zyada.',
+ 'Chilly Garlic Cheese':'Chilly garlic sauce aur cheese — teekha, lesun wala, cheesy.'};
+function sh(n,a,b,c){ return {n:n, d:SHAW_DESC[n]||'', opts:[['6\u2033',a],['8\u2033',b],['Rumali',c]]}; }
 function fr(n,v,nv){ return {n:n, opts:[['Veg',v],['Non-Veg',nv]]}; }
 function one(n,p,veg){ return {n:n, opts:[['Regular',p]], veg:!!veg}; }
 var ITEMIMG={"diet":"images/menu/diet.svg","classic_salad":"images/menu/classic_salad.svg","mexican_salad":"images/menu/mexican_salad.svg","peri_salad":"images/menu/peri_salad.svg","arabic_salad":"images/menu/arabic_salad.svg","special_salad":"images/menu/special_salad.svg","bbq_salad":"images/menu/bbq_salad.svg","chipotle_cheese_salad":"images/menu/chipotle_cheese_salad.svg","chipotle_salad":"images/menu/chipotle_salad.svg","double_cheese_salad":"images/menu/double_cheese_salad.svg","tandoori_salad":"images/menu/tandoori_salad.svg","protein_salad":"images/menu/protein_salad.svg","extra_chicken":"images/menu/extra_chicken.svg","extra_cheese":"images/menu/extra_cheese.svg","arabic_platter":"images/menu/arabic_platter.svg","tandoori_platter":"images/menu/tandoori_platter.svg","bbq_platter":"images/menu/bbq_platter.svg","chipotle_platter":"images/menu/chipotle_platter.svg","classic_wrap":"images/menu/classic_wrap.svg","cheese_wrap":"images/menu/cheese_wrap.svg","peri_wrap":"images/menu/peri_wrap.svg","mexican_fries":"images/menu/mexican_fries.svg","cheesy_fries":"images/menu/cheesy_fries.svg","overloaded_fries":"images/menu/overloaded_fries.svg"};
@@ -1315,7 +1349,7 @@ var FULL = [
  ]},
  {cat:'Shawarma', img:'images/home/31c9649a433c0f99.svg', items:[
    sh('Classic Shawarma',70,100,120),
-   {n:'Veg Falafel Shawarma', veg:true, opts:[['6\u2033',70],['8\u2033',100],['Rumali',120]]},
+   {n:'Veg Falafel Shawarma', veg:true, d:SHAW_DESC['Veg Falafel Shawarma'], opts:[['6\u2033',70],['8\u2033',100],['Rumali',120]]},
    sh('Arabic Special Shawarma',100,130,140), sh('Makhani Shawarma',80,120,130),
    sh('Peri Peri Shawarma',80,120,130), sh('Cheese Shawarma',100,140,150),
    sh('Chipotle Shawarma',90,120,130), sh('Tikka Shawarma',90,130,140),
@@ -1325,15 +1359,15 @@ var FULL = [
    sh('Fiery Extra Hot Shawarma',120,160,170), sh('Tangy Shawarma',90,130,140),
    sh('BBQ Shawarma',110,140,150), sh('Cheese Burst Shawarma',130,160,170),
    sh('Cheesy Fusion Shawarma',140,180,190), sh('Loaded Only Chicken Shawarma',140,180,190),
-   sh('Chilly Garlic Cheese',110,150,160), one('Add on Cheese in Shawarma',30,true)
+   sh('Chilly Garlic Cheese',110,150,160)
  ]},
- {cat:'Burgers', img:'images/home/2a2ec23a77928841.svg', items:[ one('Classic Burger',80) ]},
+ {cat:'Burger', img:'images/home/2a2ec23a77928841.svg', items:[ one('Classic Burger',80) ]},
  {cat:'Salads', img:'images/home/25f16a701db74be2.svg', items:[
    one('Diet Salad',150), one('Classic Salad',160), one('Mexican Salad',170),
    one('Peri Salad',170), one('Arabic Salad',170), one('Shawarma Way Salad',180),
    one('BBQ Salad',180), one('Chipotle Cheese Salad',200), one('Chipotle Salad',190),
    one('Double Cheese Salad',200), one('Tandoori Salad',190),
-   one('180g Chicken Protein Salad',180), one('Add on Extra Chicken',40)
+   one('180g Chicken Protein Salad',180)
  ]},
  {cat:'Platters', img:'images/home/e848ba33d73e076b.svg', photo:true, items:[
    one('Arabic Platter',240), one('Turkish Zaatar Platter',290), one('Peri Peri Platter',270),
@@ -1726,7 +1760,7 @@ function flavOf(name){
 }
 var CAT={
  Shawarma:{origin:"Ottoman Empire → Levant",name:"'Shawarma' shabd Turkish 'çevirme' se aaya, matlab 'ghumana' — kyunki chicken ghumti hui seekh par bhunta hai.",made:["Chicken masale mein marinate hota hai, taaki swaad andar tak jaye.","Seekh par chadhakar dheere-dheere ghumate hue bhuna jata hai — bahar crisp, andar juicy.","Order par garam-garam patli slices kaati jati hain.","Garam bread mein sauce, salad aur chicken bhar kar tight roll bandha jata hai."],pair:"Salted Fries aur thandi cold drink ke saath best lagta hai. Zyada bhookh ho to Rumali size lo."},
- Burgers:{origin:"Hamburg, Germany → America",name:"'Burger' naam Germany ke Hamburg sheher se aaya, America mein ye duniya ka sabse mashhoor street food ban gaya.",made:["Chicken patty crispy fry hoti hai.","Bun halka sek kar house sauce lagta hai.","Lettuce, onion aur patty jama kar band kiya jata hai.","Buy 2 @ ₹99 — ek apna, ek dost ka!"],pair:"Mexican Fries ke saath full scene. Do burger sirf ₹99 mein."},
+ Burger:{origin:"Hamburg, Germany → America",name:"'Burger' naam Germany ke Hamburg sheher se aaya, America mein ye duniya ka sabse mashhoor street food ban gaya.",made:["Chicken patty crispy fry hoti hai.","Bun halka sek kar house sauce lagta hai.","Lettuce, onion aur patty jama kar band kiya jata hai.","Buy 2 @ ₹99 — ek apna, ek dost ka!"],pair:"Mexican Fries ke saath full scene. Do burger sirf ₹99 mein."},
  Salads:{origin:"Roman Empire → duniya bhar",name:"'Salad' Latin 'sal' yani namak se aaya — purane Rome mein sabzi par namak chhidak kar khate the.",made:["Taazi sabzi aur lettuce kaat kar bowl sajta hai.","Upar garam chicken ke tukde rakhe jate hain.","Halki dressing aur masala chhidka jata hai.","Thanda-taaza, pet halka — gym aur diet walon ka dost."],pair:"Shawarma ke saath side mein, ya akela halka khana. Protein chahiye to Extra Chicken add karo."},
  Platters:{origin:"Middle East",name:"'Platter' matlab badi thaali — sab kuch ek saath, baant kar khane ke liye.",made:["Chicken seekh se garam slices utarti hain.","Plate mein salad, sauce aur bread ke saath sajta hai.","Upar masala aur sauce ki finish hoti hai.","Do-teen dost milkar khao — yahi platter ka maza hai."],pair:"Family ya doston ke saath baantne ke liye best. Saath mein fries lo."},
  Fries:{origin:"Belgium",name:"'Fries' Belgium ki den hai — wahan ke log machhli ki jagah aloo tal kar khate the, wahi duniya bhar gaya.",made:["Aloo kaat kar crispy fry hote hain.","Garam fries par masala aur sauce padta hai.","Cheese/chicken wale mein upar loaded topping sajti hai.","Garam-garam khao, thande fries ka maza nahi."],pair:"Shawarma ya burger ke saath tray ke beech mein rakho — sabke haath wahi jayenge."},
@@ -1812,10 +1846,11 @@ window.__pdCount=flat.length;window.__openDetail=openDetail;
 /* Phone carousel — exact Space 3D ring motion, all menu items */
 (function(){
  var stage=document.getElementById('pcStage'); if(!stage||typeof FULL==='undefined')return;
+ var BEST8=['Classic Shawarma','Cheese Shawarma','Peri Peri Shawarma','Cheese Burst Shawarma','Shawarma Way Special','Classic Burger','Mexican Fries','Family Shawarma Box'];
  var flatAll=[];
- FULL.forEach(function(g){g.items.forEach(function(it){flatAll.push({cat:g.cat,it:it,img:g.img});});});
- var cats=['All'].concat(FULL.map(function(g){return g.cat;}));
- var curCat='All', list=flatAll.slice();
+ BEST8.forEach(function(name){FULL.forEach(function(g){g.items.forEach(function(it){if(it.n===name)flatAll.push({cat:g.cat,it:it,img:g.img});});});});
+ var cats=['Bestsellers'];
+ var curCat='Bestsellers', list=flatAll.slice();
  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var STEP=47; /* wider spacing: side phones sit beside centre, not over its text */
  var rot=0,vel=reduced?0:0.13,target=null,dragging=false,lastX=0,lastT=0,hovering=false,lastFront=-999999;
@@ -1832,9 +1867,10 @@ window.__pdCount=flat.length;window.__openDetail=openDetail;
    return d.cat;
  }
  function desc(d){
+   if(typeof SHAW_DESC!=='undefined'&&SHAW_DESC[d.it.n])return SHAW_DESC[d.it.n];
    if(d.it.d)return d.it.d;
-   var m={Shawarma:'Garam roll, juicy chicken, house sauce — har bite mein maza.',
-     Burgers:'Crispy chicken, naram bun, creamy sauce. Ek ₹80, do sirf ₹99.',
+   var m={Shawarma:'Garam roll, juicy chicken, house sauce.',
+     Burger:'Crispy chicken, naram bun, creamy sauce. Ek ₹80, do sirf ₹99.',
      Salads:'Taazi sabzi, garam chicken, halki dressing — sehat bhi, swaad bhi.',
      Platters:'Badi plate, sab kuch ek saath — baant kar khane wala scene.',
      Fries:'Crispy garam fries, upar masala aur sauce ka dhamaka.'};
@@ -1866,9 +1902,9 @@ window.__pdCount=flat.length;window.__openDetail=openDetail;
  }
  var catsEl=document.getElementById('pcCats');
  cats.forEach(function(c){
-   var b=document.createElement('button');b.className='pc-cat'+(c==='All'?' on':'');b.textContent=c;
+   var b=document.createElement('button');b.className='pc-cat on';b.textContent=c;
    b.addEventListener('click',function(){
-     curCat=c; list=(c==='All'?flatAll:flatAll.filter(function(d){return d.cat===c;}));
+     curCat=c; list=flatAll;
      rot=0;target=null;vel=reduced?0:0.13;lastFront=-999999;
      pool.forEach(function(el){el._idx=null;});
      catsEl.querySelectorAll('.pc-cat').forEach(function(x){x.classList.toggle('on',x===b);});
