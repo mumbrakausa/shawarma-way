@@ -924,6 +924,8 @@ function renderCoForm(){
 }
 function renderCart(){
   saveCart();
+  var confClear=document.getElementById('orderConfirm');
+  if(confClear&&Object.keys(cartMap).length>0&&confClear.innerHTML)confClear.innerHTML='';
   var list = document.getElementById('cartList'), html = '';
   var empty = Object.keys(cartMap).length === 0;
   for (var k in cartMap){
