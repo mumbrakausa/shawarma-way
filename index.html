@@ -806,7 +806,7 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
     <div class="upsells" id="upsells"></div>
     <div class="ordertype" id="orderTypeRow" role="group" aria-label="Order type"><button type="button" data-otype="Dine-in">Dine-in</button><button type="button" data-otype="Pickup">Pickup</button><button type="button" data-otype="Delivery" class="on">Delivery</button></div>
     <div id="freeDelBar" style="font-weight:900;font-size:13px;margin:8px 0"></div><div class="coform" id="coForm"></div><div id="orderConfirm"></div>
-    <button class="checkout" id="checkoutBtn" disabled aria-disabled="true">WhatsApp par Order Bhejo</button>
+    <button class="checkout" id="checkoutBtn" disabled aria-disabled="true">Order Confirm Karo ✓</button>
   </footer>
 </aside>
 
@@ -1044,7 +1044,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   fetch('https://shawarma-way-login.shawarmaway.workers.dev/orders',{method:'POST',headers:headers,body:JSON.stringify(payload)})
   .then(function(r){return r.json().then(function(d){return{status:r.status,d:d};});})
   .then(function(res){
-    btn.disabled=false;btn.textContent='WhatsApp par Order Bhejo';
+    btn.disabled=false;btn.textContent='Order Confirm Karo ✓';
     if(!res.d.ok){toast(res.d.error||'Order fail hua');return;}
     var d=res.d;
     try{localStorage.setItem('sw_last_order',JSON.stringify({code:d.order_code,t:d.track_token,total:d.total}));}catch(e){}
@@ -1069,7 +1069,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     conf.scrollIntoView({behavior:'smooth',block:'start'});
   })
   .catch(function(){
-    btn.disabled=false;btn.textContent='WhatsApp par Order Bhejo';
+    btn.disabled=false;btn.textContent='Order Confirm Karo ✓';
     window.open(waLink(lines),'_blank');
   });
 });
