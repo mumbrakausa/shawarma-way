@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Order Track Karo | Shawarma Way</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>body{font-family:Archivo,system-ui,sans-serif;background:#fff8ec;color:#2b1608;margin:0;padding:24px 16px}
+.card{max-width:520px;margin:0 auto;background:#fffdf6;border:3px solid #2b1608;border-radius:24px;box-shadow:0 8px 0 #2b1608;padding:24px}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:0}.amber{color:#d97a06}
+.step{display:flex;gap:12px;align-items:center;padding:10px 0;opacity:.35;font-weight:800}
+.step.on{opacity:1}.dot{width:34px;height:34px;border-radius:50%;border:3px solid #2b1608;display:flex;align-items:center;justify-content:center;background:#fff;flex:none}
+.step.on .dot{background:#ffc61a}
+.row{display:flex;justify-content:space-between;font-weight:700;padding:4px 0}
+.wa{display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:16px;text-decoration:none}
+</style></head><body><div class="card">
+<h1>Order <span class="amber">Track</span></h1><p id="code" style="font-weight:900"></p>
+<div id="steps"></div><hr style="border:1px dashed #e5d3ae"><div id="summary">Loading…</div>
+<a class="wa" href="https://wa.me/918433601798?text=Assalamualaikum!%20Mere%20order%20ke%20baare%20mein%20help%20chahiye" target="_blank" rel="noopener">💬 WhatsApp par Help Lo</a>
+<p style="text-align:center"><a href="/" style="font-weight:900;color:#b35c00">← Menu par wapas</a></p></div>
+<script>
+var q=new URLSearchParams(location.search),code=q.get('code')||'',t=q.get('t')||'';
+document.getElementById('code').textContent=code;
+var STEPS=[['new','📥 Order Receive Hua'],['accepted','✅ Accept Ho Gaya'],['preparing','🌯 Garam Roll Ban Raha Hai'],['out_for_delivery','🛵 Out for Delivery / Ready'],['done','🎉 Delivered / Completed']];
+function load(){
+ fetch('https://shawarma-way-login.shawarmaway.workers.dev/orders/track?code='+encodeURIComponent(code)+'&t='+encodeURIComponent(t))
+ .then(function(r){return r.json();}).then(function(d){
+  if(!d.ok){document.getElementById('summary').textContent='Order nahi mila. Link check karo.';return;}
+  var o=d.order,idx=STEPS.findIndex(function(s){return s[0]===o.status;});
+  if(o.status==='cancelled'){document.getElementById('steps').innerHTML='<div class="step on"><span class="dot">✕</span>Order Cancel ho gaya</div>';}
+  else document.getElementById('steps').innerHTML=STEPS.map(function(s,i){
+    return '<div class="step'+(i<=idx?' on':'')+'"><span class="dot">'+(i<idx?'✓':(i+1))+'</span>'+s[1]+'</div>';}).join('');
+  var h=o.items.map(function(it){return '<div class="row"><span>'+it.qty+'x '+it.name+' ('+it.opt+')</span><span>₹'+(it.price*it.qty)+'</span></div>';}).join('');
+  h+='<div class="row"><span>Subtotal</span><span>₹'+o.subtotal+'</span></div>';
+  if(o.discount)h+='<div class="row" style="color:#0d7a3e"><span>Discount</span><span>−₹'+o.discount+'</span></div>';
+  h+='<div class="row"><span>Delivery fee</span><span>'+(o.delivery_fee?'₹'+o.delivery_fee:'FREE')+'</span></div>';
+  h+='<div class="row" style="font-size:20px;font-weight:900"><span>Total</span><span>₹'+o.total+'</span></div>';
+  h+='<div class="row"><span>Payment</span><span>'+o.payment_method+' ('+o.payment_status+')</span></div>';
+  document.getElementById('summary').innerHTML=h;
+  if(o.status!=='done'&&o.status!=='cancelled')setTimeout(load,10000);
+ }).catch(function(){document.getElementById('summary').textContent='Network problem, dobara try karo.';setTimeout(load,10000);});
+}
+load();
+</script></body></html>

@@ -475,6 +475,7 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
 <body>
 
 
+<div id="swStoreBanner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:95;background:#b91c1c;color:#fff;font-weight:900;text-align:center;padding:10px 14px;font-family:Archivo,system-ui,sans-serif"></div>
 <nav class="pillnav" id="pillnav" aria-label="Main">
       <button data-hero="shawarma" class="active"><img loading="lazy" decoding="async" src="images/home/31c9649a433c0f99.svg" alt="Chicken shawarma wrap at Shawarma Way Mumbra" loading="eager" fetchpriority="high">Shawarma</button>
       <button data-hero="burger"><img loading="lazy" decoding="async" src="images/home/2a2ec23a77928841.svg" alt="Peri peri shawarma in Kausa">Burger</button>
@@ -790,7 +791,7 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
     </div>
   </div>
   <div class="fine">Shawarma Way · Kausa, Mumbra · Classic Burger ₹80 — Buy 2 @ ₹99.</div>
-<div style="text-align:center;padding:14px"><a href="/privacy.html">Privacy Policy</a></div></footer>
+<div style="text-align:center;padding:14px"><a href="/privacy.html">Privacy Policy</a> · <a href="/admin.html" style="opacity:.6">Owner</a></div></footer>
 
 
 <div class="scrim" id="scrim"></div>
@@ -804,7 +805,7 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
     <div class="total" id="cartTotalRow"><span>Total</span><span id="cartTotal">₹0</span></div>
     <div class="upsells" id="upsells"></div>
     <div class="ordertype" id="orderTypeRow" role="group" aria-label="Order type"><button type="button" data-otype="Dine-in">Dine-in</button><button type="button" data-otype="Pickup">Pickup</button><button type="button" data-otype="Delivery" class="on">Delivery</button></div>
-    <div class="coform" id="coForm"></div>
+    <div id="freeDelBar" style="font-weight:900;font-size:13px;margin:8px 0"></div><div class="coform" id="coForm"></div><div id="orderConfirm"></div>
     <button class="checkout" id="checkoutBtn" disabled aria-disabled="true">WhatsApp par Order Bhejo</button>
   </footer>
 </aside>
@@ -884,6 +885,7 @@ function flyToCart(imgEl){
   });
 }
 function addToCart(name, price, qty, imgEl, opt){
+  if(window.__swStore&&window.__swStore.sold_out_items&&window.__swStore.sold_out_items.indexOf(name)>-1){toast(name+' sold out hai 😔');return;}
   qty = qty || 1; opt = opt || 'Regular';
   var key = name + '|' + opt;
   if (cartMap[key]) cartMap[key].qty += qty;
@@ -902,7 +904,8 @@ function renderCoForm(){
   var type = window.__swOrderType, h = '';
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
-      + '<textarea id="coAddress" rows="2" placeholder="Area / Address & Landmark *">' + escHtml(saved.address||'') + '</textarea>'
+      + '<select id="coArea" aria-label="Delivery area"></select>'
+      + '<textarea id="coAddress" rows="2" placeholder="Address & Landmark *">' + escHtml(saved.address||'') + '</textarea>'
       + '<div class="frow"><select id="coPayment"><option>Cash on Delivery</option><option>UPI</option></select><input id="coNotes" placeholder="Cooking notes (optional)"></div>';
   } else {
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
@@ -911,6 +914,11 @@ function renderCoForm(){
   h += '<div class="upi-note" id="upiNote" hidden>UPI payment link/QR WhatsApp par bheja jayega</div>';
   h += '<div class="ferr" id="coError" role="alert"></div>';
   box.innerHTML = h;
+  var areaSel=document.getElementById('coArea');
+  if(areaSel){var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:0},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
+    areaSel.innerHTML=areas.map(function(a){return '<option value="'+a.name+'">'+a.name+(a.fee?' (₹'+a.fee+')':' (FREE)')+'</option>';}).join('');
+    try{areaSel.value=localStorage.getItem('sw_area')||areas[0].name;}catch(e){}
+    areaSel.addEventListener('change',function(){try{localStorage.setItem('sw_area',areaSel.value);}catch(e){}renderCart();});}
   var pay=document.getElementById('coPayment');
   if(pay){var upd=function(){var n=document.getElementById('upiNote');if(n)n.hidden=pay.value!=='UPI';};pay.addEventListener('change',upd);upd();}
 }
@@ -945,10 +953,16 @@ function renderCart(){
     var sh = '<div class="srow"><span>Subtotal</span><span>₹' + sub + '</span></div>';
     if (offer.discount > 0) sh += '<div class="srow save-row"><span>Buy 2 Get 1 Free discount</span><span>−₹' + offer.discount + '</span></div>';
     if (bSave > 0) sh += '<div class="srow save-row"><span>Classic Burger Buy 2 @ ₹99</span><span>−₹' + bSave + '</span></div>';
-    sh += '<div class="snote">' + (window.__swOrderType === 'Delivery' ? 'Delivery fee area ke hisaab se WhatsApp par confirm hoga · Orders 6 PM–12 AM' : 'Orders 6 PM–12 AM · WhatsApp par confirm hoga') + '</div>';
+    var fee=deliveryFee();
+    if (window.__swOrderType==='Delivery') sh += '<div class="srow"><span>Delivery fee</span><span>' + (fee===0?'FREE':'₹'+fee) + '</span></div>';
+    sh += '<div class="snote">Orders 6 PM–12 AM · WhatsApp par confirm hoga</div>';
     sum.innerHTML = sh;
   }
-  document.getElementById('cartTotal').textContent = '₹' + cartTotal();
+  document.getElementById('cartTotal').textContent = '₹' + (cartTotal()+deliveryFee());
+  var fdb=document.getElementById('freeDelBar');
+  if(fdb){var food=cartTotal(),min=(window.__swStore&&window.__swStore.free_delivery_min)||399;
+    fdb.innerHTML=empty?'':(window.__swOrderType!=='Delivery'?'':(food>=min?'🎉 FREE Delivery unlock ho gayi!':'Aur ₹'+(min-food)+' add karo — FREE Delivery 🚚'));
+    fdb.style.display=empty?'none':'';}
   var totalSave = bSave + offer.discount;
   document.getElementById('cartSave').textContent = (!empty && totalSave > 0) ? 'Offers se kul ₹' + totalSave + ' bach gaye 🎉' : '';
   ['cartTotalRow','orderTypeRow','coForm','upsells'].forEach(function(id){ var el=document.getElementById(id); if (el) el.style.display = empty ? 'none' : ''; });
@@ -993,8 +1007,9 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   var paymentEl = document.getElementById('coPayment'); var payment = paymentEl ? paymentEl.value : '';
   var err = document.getElementById('coError'), problems = [];
   ['coName','coPhone','coAddress'].forEach(function(id){ var el=document.getElementById(id); if (el) el.classList.remove('err'); });
+  if (!name){ problems.push('Naam likho'); var _n=document.getElementById('coName'); if(_n)_n.classList.add('err'); }
   if (type === 'Delivery'){
-    if (!name){ problems.push('Naam likho'); document.getElementById('coName').classList.add('err'); }
+    if (false){ problems.push('Naam likho'); document.getElementById('coName').classList.add('err'); }
     if (!/^[6-9]\d{9}$/.test(phone.replace(/^\+?91/,''))){ problems.push('Sahi 10-digit phone number likho'); document.getElementById('coPhone').classList.add('err'); }
     if (!address){ problems.push('Area / Address & Landmark likho'); document.getElementById('coAddress').classList.add('err'); }
   }
@@ -1017,9 +1032,41 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   if (address) lines.push('Address: ' + address);
   if (payment) lines.push('Payment: ' + payment);
   if (notes) lines.push('Notes: ' + notes);
-  lines.push('Total: ₹' + cartTotal());
-  if(window.__swSaveOrderLocal)window.__swSaveOrderLocal();
-  window.open(waLink(lines), '_blank');
+  lines.push('Total: ₹' + (cartTotal()+deliveryFee()));
+  var items=[];for(var kk in cartMap){var ii=cartMap[kk];items.push({name:ii.name,opt:ii.opt,qty:ii.qty});}
+  var areaEl=document.getElementById('coArea');
+  var payload={name:name,phone:phone,area:areaEl?areaEl.value:'',address:address,notes:notes,paymentMethod:payment||'Cash on Delivery',orderType:type,items:items};
+  var btn=document.getElementById('checkoutBtn');btn.disabled=true;btn.textContent='Order bhej raha hai…';
+  var headers={'Content-Type':'application/json'};
+  if(window.__swToken&&window.__swToken())headers.Authorization='Bearer '+window.__swToken();
+  fetch('https://shawarma-way-login.shawarmaway.workers.dev/orders',{method:'POST',headers:headers,body:JSON.stringify(payload)})
+  .then(function(r){return r.json().then(function(d){return{status:r.status,d:d};});})
+  .then(function(res){
+    btn.disabled=false;btn.textContent='WhatsApp par Order Bhejo';
+    if(!res.d.ok){toast(res.d.error||'Order fail hua');return;}
+    var d=res.d;
+    try{localStorage.setItem('sw_last_order',JSON.stringify({code:d.order_code,t:d.track_token,total:d.total}));}catch(e){}
+    var waLines=['Assalamualaikum! Order ID: '+d.order_code];
+    d.items.forEach(function(it){waLines.push(it.qty+' x '+it.name+' ('+it.opt+') - ₹'+(it.price*it.qty));});
+    if(d.discount)waLines.push('Discount: -₹'+d.discount);
+    waLines.push('Delivery fee: '+(d.delivery_fee?'₹'+d.delivery_fee:'FREE'));
+    waLines.push('Total: ₹'+d.total);waLines.push('Payment: '+d.payment_method);
+    waLines.push('Track: https://shawarmaway.in/order.html?code='+d.order_code+'&t='+d.track_token);
+    var conf=document.getElementById('orderConfirm');
+    conf.innerHTML='<div style="background:#eafff1;border:3px solid #0d7a3e;border-radius:18px;padding:16px;margin-top:12px">'
+      +'<h4 style="margin:0 0 6px">✅ Order mil gaya! '+d.order_code+'</h4>'
+      +'<div style="font-weight:700;font-size:14px">Subtotal ₹'+d.subtotal+(d.discount?' · Discount −₹'+d.discount:'')+' · Delivery '+(d.delivery_fee?'₹'+d.delivery_fee:'FREE')+'<br><b>Total ₹'+d.total+'</b> · '+d.payment_method+'</div>'
+      +'<a target="_blank" rel="noopener" href="'+waLink(waLines)+'" style="display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:12px;text-decoration:none">💬 WhatsApp par Order Confirm Karo</a>'
+      +'<a href="/order.html?code='+d.order_code+'&t='+d.track_token+'" style="display:block;text-align:center;font-weight:900;margin-top:10px;color:#b35c00">Live Order Track Karo →</a>'
+      +(window.__swCust&&window.__swCust()?'':'<div style="font-size:13px;font-weight:700;margin-top:8px">Google login karne se loyalty stamps + 1-tap reorder milega 🎁</div>')
+      +'</div>';
+    cartMap={};saveCart();renderCart();
+    conf.scrollIntoView({behavior:'smooth'});
+  })
+  .catch(function(){
+    btn.disabled=false;btn.textContent='WhatsApp par Order Bhejo';
+    window.open(waLink(lines),'_blank');
+  });
 });
 document.querySelectorAll('.ordertype button').forEach(function(b){
   b.classList.toggle('on', b.dataset.otype === window.__swOrderType);
@@ -1029,6 +1076,40 @@ document.querySelectorAll('.ordertype button').forEach(function(b){
     saveCart(); renderCoForm(); renderCart();
   });
 });
+
+function deliveryFee(){
+  if(window.__swOrderType!=='Delivery')return 0;
+  var min=(window.__swStore&&window.__swStore.free_delivery_min)||399;
+  if(cartTotal()>=min)return 0;
+  var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:0},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
+  var sel=document.getElementById('coArea');var name=sel?sel.value:(localStorage.getItem('sw_area')||'MM Valley');
+  var a=areas.filter(function(x){return x.name===name;})[0];
+  return a?a.fee:40;
+}
+window.__swStore=null;
+fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(function(r){return r.json();}).then(function(d){
+  if(!d.ok)return;window.__swStore=d;
+  var banner=document.getElementById('swStoreBanner');
+  if(!d.shop_open){banner.textContent='⏸️ Orders abhi paused hain — thodi der mein try karo';banner.style.display='block';}
+  else if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
+  (d.sold_out_items||[]).forEach(function(name){
+    document.querySelectorAll('.fm-card').forEach(function(card){
+      if(card.dataset.name===name.toLowerCase()){
+        card.style.opacity='.55';
+        var btn=card.querySelector('.fm-add,.addbtn,button');if(btn){btn.disabled=true;btn.textContent='Sold Out';}
+      }});});
+  renderCoForm();renderCart();
+}).catch(function(){});
+window.__swReorder=function(items){
+  (items||[]).forEach(function(it){addToCart(it.name,it.price,it.qty,null,it.opt);});
+  openDrawer(true);
+};
+document.addEventListener('sw:auth',function(e){
+  var c=e.detail;if(!c)return;
+  try{localStorage.setItem('sw_customer_v1',JSON.stringify({name:c.name||'',phone:c.phone||'',address:c.address||''}));}catch(err){}
+  renderCoForm();
+});
+if(location.hash==='#admin')location.href='/admin.html';
 renderCoForm();
 renderCart();
 (function(){
@@ -1700,105 +1781,8 @@ fmCards.forEach(function(card,i){
 window.__pdCount=flat.length;window.__openDetail=openDetail;
 })();
 </script>
-<nav style="padding:16px;text-align:center;background:#fff8ec"><a href="/recipe.html">🍛 All Recipes</a> · <a href="/recipe-chicken-shawarma.html">Chicken Shawarma Recipe</a> · <a href="/burger-recipe.html">Burger Recipe</a> · <a href="/recipe-garlic-sauce.html">Shawarma Sauces</a> · <a href="/street-food-mumbra.html">Street Food Mumbra Guide</a> · <a href="/hi.html">हिंदी</a> · <a href="/ur.html">اردو</a> · <a href="/ar.html">العربية</a></nav><style id="sw-admin-style">
-.admin-panel{position:fixed;inset:0;z-index:400;background:rgba(28,18,6,.93);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
-.admin-panel.on{display:flex}
-.admin-card{width:min(560px,100%);background:#fdf3df;border:2px solid #f59a23;border-radius:22px;padding:22px;color:#1c1206;font-family:Archivo,system-ui,sans-serif}
-.admin-card h3{font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:0 0 6px}
-.admin-card h3 span{color:#d97a06}
-.admin-note{color:#6b5636;font-size:12.5px;font-weight:700;line-height:1.5;margin:0 0 16px}
-.admin-pin{display:flex;gap:10px}
-.admin-pin input{flex:1;min-width:0;background:#fff;border:2px solid #e5d3ae;border-radius:14px;padding:13px 15px;font-size:17px;font-weight:800;letter-spacing:.2em}
-.admin-pin input:focus{border-color:#f59a23;outline:0}
-.admin-btn{background:linear-gradient(180deg,#ffb03a,#f59a23);color:#160c02;border:0;border-radius:14px;padding:13px 20px;font-weight:900;cursor:pointer;font-family:inherit}
-.admin-btn.ghost{background:transparent;border:2px solid #e5d3ae;color:#6b5636}
-.admin-total{display:flex;justify-content:space-between;align-items:baseline;border:2px solid #e5d3ae;border-radius:16px;padding:12px 16px;margin-bottom:14px;background:#fff}
-.admin-total span{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6b5636;font-size:12px}
-.admin-total b{font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:30px;color:#d97a06}
-.admin-order{border:1px solid #e5d3ae;border-radius:16px;padding:14px 16px;margin-bottom:10px;background:#fff}
-.admin-order.done{opacity:.55}
-.admin-order .ao-head{display:flex;justify-content:space-between;gap:10px;font-weight:900;margin-bottom:6px}
-.admin-order .ao-head b{color:#d97a06}
-.admin-order ul{margin:0 0 10px;padding-left:18px;color:#6b5636;font-size:14px;font-weight:600}
-.admin-order .ao-actions{display:flex;gap:8px}
-.admin-order .ao-actions button{flex:1;border:2px solid #e5d3ae;background:transparent;border-radius:10px;padding:9px;font-weight:800;cursor:pointer;font-family:inherit}
-.admin-empty{text-align:center;color:#6b5636;font-weight:700;padding:26px 10px}
-.admin-foot{display:flex;gap:10px;margin-top:16px}
-.admin-foot .admin-btn{flex:1}
-</style>
-<div class="admin-panel" id="adminPanel" aria-hidden="true">
-  <div class="admin-card">
-    <h3>&#128276; Admin <span>Panel</span></h3>
-    <p class="admin-note">Orders sirf is device ke browser mein save hote hain. Customer ke phone par kiya gaya order yahan nahi dikhega.</p>
-    <div id="adminLogin">
-      <div class="admin-pin">
-        <input type="password" id="adminPin" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="Admin PIN">
-        <button type="button" class="admin-btn" id="adminUnlock">Open</button>
-      </div>
-    </div>
-    <div id="adminBody" hidden>
-      <div class="admin-total"><span>Aaj ka Total</span><b id="adminTodayTotal">&#8377;0</b></div>
-      <div id="adminOrders"></div>
-      <div class="admin-foot">
-        <button type="button" class="admin-btn ghost" id="adminClearDone">Done Clear Karo</button>
-        <button type="button" class="admin-btn ghost" id="adminClose">Band Karo</button>
-      </div>
-    </div>
-  </div>
-</div>
-<script id="sw-admin-script">
-(function(){
-var ADMIN_PIN='1234';
-function $(id){return document.getElementById(id);}
-function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function loadOrders(){try{return JSON.parse(localStorage.getItem('sw_orders_v1')||'[]')||[];}catch(e){return [];}}
-function saveOrders(list){try{localStorage.setItem('sw_orders_v1',JSON.stringify(list));}catch(e){}}
-window.__swSaveOrderLocal=function(){
-  try{
-    if(typeof cartMap==='undefined'||typeof cartTotal!=='function')return;
-    var items=Object.keys(cartMap).map(function(k){var c=cartMap[k];return{name:c.name,opt:c.opt,price:c.price,qty:c.qty};});
-    if(!items.length)return;
-    var list=loadOrders();
-    list.unshift({id:Date.now(),time:new Date().toISOString(),items:items,total:cartTotal(),done:false});
-    saveOrders(list.slice(0,200));
-  }catch(e){}
-};
-function renderAdmin(){
-  var list=loadOrders(),today=new Date().toDateString(),total=0;
-  list.forEach(function(o){if(new Date(o.time).toDateString()===today)total+=o.total;});
-  $('adminTodayTotal').textContent='\u20B9'+total;
-  if(!list.length){$('adminOrders').innerHTML='<div class="admin-empty">Abhi koi order save nahi hai is device par.</div>';return;}
-  $('adminOrders').innerHTML=list.map(function(o){
-    var d=new Date(o.time);
-    var when=d.toLocaleDateString('en-IN')+' \u00B7 '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
-    var items=(o.items||[]).map(function(it){return '<li>'+it.qty+'x '+esc(it.name)+' ('+esc(it.opt||'Regular')+') \u2014 \u20B9'+(it.price*it.qty)+'</li>';}).join('');
-    return '<div class="admin-order'+(o.done?' done':'')+'"><div class="ao-head"><span>'+when+'</span><b>\u20B9'+o.total+'</b></div><ul>'+items+'</ul>'+
-      '<div class="ao-actions"><button type="button" data-admin-done="'+o.id+'">'+(o.done?'Undo':'\u2713 Done')+'</button>'+
-      '<button type="button" data-admin-del="'+o.id+'">Clear</button></div></div>';
-  }).join('');
-}
-function openAdmin(){$('adminPanel').classList.add('on');$('adminPanel').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if($('adminBody').hidden)$('adminPin').focus();}
-function closeAdmin(){$('adminPanel').classList.remove('on');$('adminPanel').setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);}
-function tryUnlock(){
-  if($('adminPin').value===ADMIN_PIN){$('adminLogin').hidden=true;$('adminBody').hidden=false;renderAdmin();}
-  else{var t=$('toast');if(t){t.innerHTML='Galat PIN';t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2000);}$('adminPin').value='';$('adminPin').focus();}
-}
-$('adminUnlock').addEventListener('click',tryUnlock);
-$('adminPin').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock();});
-$('adminClose').addEventListener('click',closeAdmin);
-$('adminPanel').addEventListener('click',function(e){if(e.target.id==='adminPanel')closeAdmin();});
-$('adminClearDone').addEventListener('click',function(){saveOrders(loadOrders().filter(function(o){return !o.done;}));renderAdmin();});
-document.addEventListener('click',function(e){
-  var d=e.target.closest?e.target.closest('[data-admin-done],[data-admin-del]'):null;if(!d)return;
-  var list=loadOrders();
-  if(d.hasAttribute('data-admin-done')){var id=+d.getAttribute('data-admin-done');list.forEach(function(o){if(o.id===id)o.done=!o.done;});}
-  else{var delId=+d.getAttribute('data-admin-del');list=list.filter(function(o){return o.id!==delId;});}
-  saveOrders(list);renderAdmin();
-});
-if(location.hash==='#admin')openAdmin();
-addEventListener('hashchange',function(){if(location.hash==='#admin')openAdmin();});
-})();
-</script>
+<nav style="padding:16px;text-align:center;background:#fff8ec"><a href="/recipe.html">🍛 All Recipes</a> · <a href="/recipe-chicken-shawarma.html">Chicken Shawarma Recipe</a> · <a href="/burger-recipe.html">Burger Recipe</a> · <a href="/recipe-garlic-sauce.html">Shawarma Sauces</a> · <a href="/street-food-mumbra.html">Street Food Mumbra Guide</a> · <a href="/hi.html">हिंदी</a> · <a href="/ur.html">اردو</a> · <a href="/ar.html">العربية</a></nav>
+
 <p style="text-align:center;padding:12px"><a href="/about.html">About Shawarma Way</a></p></body>
 
 <script>
@@ -1945,5 +1929,5 @@ addEventListener('hashchange',function(){if(location.hash==='#admin')openAdmin()
 })();
 </script>
 
-<script src="/login.js?v=4" defer></script>
+<script src="/login.js?v=5" defer></script>
 </html>
