@@ -1061,7 +1061,10 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
       +(window.__swCust&&window.__swCust()?'':'<div style="font-size:13px;font-weight:700;margin-top:8px">Google login karne se loyalty stamps + 1-tap reorder milega 🎁</div>')
       +'</div>';
     cartMap={};saveCart();renderCart();
-    conf.scrollIntoView({behavior:'smooth'});
+    ['cartPromo','cartSummary','cartSave','cartTotalRow','upsells','orderTypeRow','coForm','freeDelBar'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+    var cb=document.getElementById('checkoutBtn');if(cb)cb.style.display='none';
+    var cl=document.getElementById('cartList');if(cl)cl.innerHTML='';
+    conf.scrollIntoView({behavior:'smooth',block:'start'});
   })
   .catch(function(){
     btn.disabled=false;btn.textContent='WhatsApp par Order Bhejo';
