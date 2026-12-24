@@ -874,6 +874,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   var otype = document.querySelector('.ordertype button.on');
   if (otype) lines.push('Order type: ' + otype.dataset.otype);
   lines.push('Total: \u20B9' + cartTotal());
+  if(window.__swSaveOrderLocal)window.__swSaveOrderLocal();
   window.open(waLink(lines), '_blank');
 });
 document.querySelectorAll('.ordertype button').forEach(function(b){
@@ -1549,7 +1550,105 @@ fmCards.forEach(function(card,i){
 window.__pdCount=flat.length;window.__openDetail=openDetail;
 })();
 </script>
-<nav style="padding:16px;text-align:center;background:#fff8ec"><a href="/recipe.html">🍛 All Recipes</a> · <a href="/recipe-chicken-shawarma.html">Chicken Shawarma Recipe</a> · <a href="/burger-recipe.html">Burger Recipe</a> · <a href="/recipe-garlic-sauce.html">Shawarma Sauces</a> · <a href="/street-food-mumbra.html">Street Food Mumbra Guide</a> · <a href="/hi.html">हिंदी</a> · <a href="/ur.html">اردو</a> · <a href="/ar.html">العربية</a></nav><script>if(location.hash==='#admin'){location.replace('/old-index.html#admin');}</script>
+<nav style="padding:16px;text-align:center;background:#fff8ec"><a href="/recipe.html">🍛 All Recipes</a> · <a href="/recipe-chicken-shawarma.html">Chicken Shawarma Recipe</a> · <a href="/burger-recipe.html">Burger Recipe</a> · <a href="/recipe-garlic-sauce.html">Shawarma Sauces</a> · <a href="/street-food-mumbra.html">Street Food Mumbra Guide</a> · <a href="/hi.html">हिंदी</a> · <a href="/ur.html">اردو</a> · <a href="/ar.html">العربية</a></nav><style id="sw-admin-style">
+.admin-panel{position:fixed;inset:0;z-index:400;background:rgba(28,18,6,.93);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
+.admin-panel.on{display:flex}
+.admin-card{width:min(560px,100%);background:#fdf3df;border:2px solid #f59a23;border-radius:22px;padding:22px;color:#1c1206;font-family:Archivo,system-ui,sans-serif}
+.admin-card h3{font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:0 0 6px}
+.admin-card h3 span{color:#d97a06}
+.admin-note{color:#6b5636;font-size:12.5px;font-weight:700;line-height:1.5;margin:0 0 16px}
+.admin-pin{display:flex;gap:10px}
+.admin-pin input{flex:1;min-width:0;background:#fff;border:2px solid #e5d3ae;border-radius:14px;padding:13px 15px;font-size:17px;font-weight:800;letter-spacing:.2em}
+.admin-pin input:focus{border-color:#f59a23;outline:0}
+.admin-btn{background:linear-gradient(180deg,#ffb03a,#f59a23);color:#160c02;border:0;border-radius:14px;padding:13px 20px;font-weight:900;cursor:pointer;font-family:inherit}
+.admin-btn.ghost{background:transparent;border:2px solid #e5d3ae;color:#6b5636}
+.admin-total{display:flex;justify-content:space-between;align-items:baseline;border:2px solid #e5d3ae;border-radius:16px;padding:12px 16px;margin-bottom:14px;background:#fff}
+.admin-total span{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6b5636;font-size:12px}
+.admin-total b{font-family:Anton,Archivo,sans-serif;font-weight:400;font-size:30px;color:#d97a06}
+.admin-order{border:1px solid #e5d3ae;border-radius:16px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.admin-order.done{opacity:.55}
+.admin-order .ao-head{display:flex;justify-content:space-between;gap:10px;font-weight:900;margin-bottom:6px}
+.admin-order .ao-head b{color:#d97a06}
+.admin-order ul{margin:0 0 10px;padding-left:18px;color:#6b5636;font-size:14px;font-weight:600}
+.admin-order .ao-actions{display:flex;gap:8px}
+.admin-order .ao-actions button{flex:1;border:2px solid #e5d3ae;background:transparent;border-radius:10px;padding:9px;font-weight:800;cursor:pointer;font-family:inherit}
+.admin-empty{text-align:center;color:#6b5636;font-weight:700;padding:26px 10px}
+.admin-foot{display:flex;gap:10px;margin-top:16px}
+.admin-foot .admin-btn{flex:1}
+</style>
+<div class="admin-panel" id="adminPanel" aria-hidden="true">
+  <div class="admin-card">
+    <h3>&#128276; Admin <span>Panel</span></h3>
+    <p class="admin-note">Orders sirf is device ke browser mein save hote hain. Customer ke phone par kiya gaya order yahan nahi dikhega.</p>
+    <div id="adminLogin">
+      <div class="admin-pin">
+        <input type="password" id="adminPin" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="Admin PIN">
+        <button type="button" class="admin-btn" id="adminUnlock">Open</button>
+      </div>
+    </div>
+    <div id="adminBody" hidden>
+      <div class="admin-total"><span>Aaj ka Total</span><b id="adminTodayTotal">&#8377;0</b></div>
+      <div id="adminOrders"></div>
+      <div class="admin-foot">
+        <button type="button" class="admin-btn ghost" id="adminClearDone">Done Clear Karo</button>
+        <button type="button" class="admin-btn ghost" id="adminClose">Band Karo</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="sw-admin-script">
+(function(){
+var ADMIN_PIN='1234';
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function loadOrders(){try{return JSON.parse(localStorage.getItem('sw_orders_v1')||'[]')||[];}catch(e){return [];}}
+function saveOrders(list){try{localStorage.setItem('sw_orders_v1',JSON.stringify(list));}catch(e){}}
+window.__swSaveOrderLocal=function(){
+  try{
+    if(typeof cartMap==='undefined'||typeof cartTotal!=='function')return;
+    var items=Object.keys(cartMap).map(function(k){var c=cartMap[k];return{name:c.name,opt:c.opt,price:c.price,qty:c.qty};});
+    if(!items.length)return;
+    var list=loadOrders();
+    list.unshift({id:Date.now(),time:new Date().toISOString(),items:items,total:cartTotal(),done:false});
+    saveOrders(list.slice(0,200));
+  }catch(e){}
+};
+function renderAdmin(){
+  var list=loadOrders(),today=new Date().toDateString(),total=0;
+  list.forEach(function(o){if(new Date(o.time).toDateString()===today)total+=o.total;});
+  $('adminTodayTotal').textContent='\u20B9'+total;
+  if(!list.length){$('adminOrders').innerHTML='<div class="admin-empty">Abhi koi order save nahi hai is device par.</div>';return;}
+  $('adminOrders').innerHTML=list.map(function(o){
+    var d=new Date(o.time);
+    var when=d.toLocaleDateString('en-IN')+' \u00B7 '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    var items=(o.items||[]).map(function(it){return '<li>'+it.qty+'x '+esc(it.name)+' ('+esc(it.opt||'Regular')+') \u2014 \u20B9'+(it.price*it.qty)+'</li>';}).join('');
+    return '<div class="admin-order'+(o.done?' done':'')+'"><div class="ao-head"><span>'+when+'</span><b>\u20B9'+o.total+'</b></div><ul>'+items+'</ul>'+
+      '<div class="ao-actions"><button type="button" data-admin-done="'+o.id+'">'+(o.done?'Undo':'\u2713 Done')+'</button>'+
+      '<button type="button" data-admin-del="'+o.id+'">Clear</button></div></div>';
+  }).join('');
+}
+function openAdmin(){$('adminPanel').classList.add('on');$('adminPanel').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if($('adminBody').hidden)$('adminPin').focus();}
+function closeAdmin(){$('adminPanel').classList.remove('on');$('adminPanel').setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);}
+function tryUnlock(){
+  if($('adminPin').value===ADMIN_PIN){$('adminLogin').hidden=true;$('adminBody').hidden=false;renderAdmin();}
+  else{var t=$('toast');if(t){t.innerHTML='Galat PIN';t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2000);}$('adminPin').value='';$('adminPin').focus();}
+}
+$('adminUnlock').addEventListener('click',tryUnlock);
+$('adminPin').addEventListener('keydown',function(e){if(e.key==='Enter')tryUnlock();});
+$('adminClose').addEventListener('click',closeAdmin);
+$('adminPanel').addEventListener('click',function(e){if(e.target.id==='adminPanel')closeAdmin();});
+$('adminClearDone').addEventListener('click',function(){saveOrders(loadOrders().filter(function(o){return !o.done;}));renderAdmin();});
+document.addEventListener('click',function(e){
+  var d=e.target.closest?e.target.closest('[data-admin-done],[data-admin-del]'):null;if(!d)return;
+  var list=loadOrders();
+  if(d.hasAttribute('data-admin-done')){var id=+d.getAttribute('data-admin-done');list.forEach(function(o){if(o.id===id)o.done=!o.done;});}
+  else{var delId=+d.getAttribute('data-admin-del');list=list.filter(function(o){return o.id!==delId;});}
+  saveOrders(list);renderAdmin();
+});
+if(location.hash==='#admin')openAdmin();
+addEventListener('hashchange',function(){if(location.hash==='#admin')openAdmin();});
+})();
+</script>
 <p style="text-align:center;padding:12px"><a href="/about.html">About Shawarma Way</a></p></body>
 
 <script>
