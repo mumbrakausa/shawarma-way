@@ -1,4 +1,4 @@
-/* Shawarma Way login v6: Google + WhatsApp OTP */
+/* Shawarma Way login v7: Google only */
 (function(){
 var API='https://shawarma-way-login.shawarmaway.workers.dev';
 var CLIENT='49650646479-7ef0auk75klnftgvgi8cr96i0scm7rqr.apps.googleusercontent.com';
@@ -78,30 +78,9 @@ function render(){
   }).catch(function(){});
   return;
  }
- b.innerHTML='<h3>Login Karo</h3><p>Google ya WhatsApp OTP se login — naam/address save, loyalty stamps aur 1-tap reorder milega 🎁</p><div id="gBtn"></div>'
- +'<div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:#7a5c33;font-weight:900;font-size:13px"><span style="flex:1;border-top:2px solid #e5d3ae"></span>YA<span style="flex:1;border-top:2px solid #e5d3ae"></span></div>'
- +'<div id="swWa"><input id="swWaPhone" type="tel" placeholder="WhatsApp number (10 digit)" inputmode="numeric" maxlength="10">'
- +'<button class="sw-save" id="swWaSend" style="background:#25d366">💬 WhatsApp OTP Bhejo</button></div>'
+ b.innerHTML='<h3>Login Karo</h3><p>Google se login — naam/address save, loyalty stamps aur 1-tap reorder milega 🎁</p><div id="gBtn"></div>'
  +'<div class="sw-msg" id="swMsg"></div><p style="margin-top:12px;font-size:13px">Login bina bhi order ho jayega — guest checkout chalu hai.</p>';
  initGoogle();
- document.getElementById('swWaSend').onclick=function(){
-  var ph=document.getElementById('swWaPhone').value.replace(/\D/g,'').slice(-10);
-  var msg=document.getElementById('swMsg');
-  if(!/^[6-9]\d{9}$/.test(ph)){msg.textContent='Sahi 10-digit WhatsApp number likho.';return;}
-  msg.textContent='OTP bhej rahe hain…';
-  api('/auth/whatsapp/send',{method:'POST',body:JSON.stringify({phone:ph})}).then(function(d){
-   if(!d.ok){msg.textContent=d.error||'OTP nahi gaya, dobara try karo.';return;}
-   document.getElementById('swWa').innerHTML='<p style="margin:0 0 8px">📱 OTP <b>+91 '+ph+'</b> par bhej diya. 10 minute mein dalo.</p>'
-   +'<input id="swWaCode" type="tel" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" style="font-size:22px;letter-spacing:6px;text-align:center">'
-   +'<button class="sw-save" id="swWaVerify" style="background:#25d366">✓ OTP Verify Karo</button>';
-   msg.textContent='';
-   document.getElementById('swWaVerify').onclick=function(){
-    var code=document.getElementById('swWaCode').value.replace(/\D/g,'');
-    if(code.length!==6){msg.textContent='6-digit OTP likho.';return;}
-    api('/auth/whatsapp/verify',{method:'POST',body:JSON.stringify({phone:ph,code:code})}).then(function(d2){
-     if(d2.ok){setCust(d2.token,d2.customer);render();}
-     else msg.textContent=d2.error||'OTP galat hai.';}).catch(function(){msg.textContent='Network problem, dobara try karo.';});};
-  }).catch(function(){msg.textContent='Network problem, dobara try karo.';});};
 }
 function initGoogle(){
  var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
