@@ -454,7 +454,7 @@ section[id],footer[id]{scroll-margin-top:92px}
 html,body{overflow-x:hidden}
 .pillnav{max-width:min(96vw,860px)}
 @media(min-width:901px){.pillnav button,.pillnav a{padding:7px 8px;font-size:12px;gap:3px}.pillnav button img{width:20px;height:20px}}
-@media(max-width:900px){.pillnav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:calc(100vw - 16px)!important;justify-content:flex-start}}
+@media(max-width:900px){.pillnav{left:8px!important;right:8px!important;transform:none!important;max-width:none!important;justify-content:flex-start;overflow-x:auto;-webkit-mask-image:none!important;mask-image:none!important}.pillnav button,.pillnav a{color:#f7ead2!important;flex:none}}
 .orderchip{position:fixed!important;top:76px;right:118px;z-index:91}
 @media(max-width:900px){.orderchip{top:14px;right:104px;min-height:40px}.orderchip span{padding:0 10px;font-size:13px}.orderchip .count{min-width:38px}}
 .hero .ordernow{max-width:calc(100vw - 32px)}
@@ -1446,7 +1446,7 @@ if (hasGsap && !reduced){
   var intro = gsap.timeline({defaults:{ease:'power3.out'}});
   intro
     .from('[data-intro="logo"]', {y:-22, duration:.5})
-    .from('#pillnav', {y:-18, duration:.55, ease:'back.out(1.7)'}, '<.08')
+    .from('#pillnav', {y:-18, duration:.55, ease:'back.out(1.7)', clearProps:'transform'}, '<.08')
     .from('[data-intro="chip"]', {y:-10, rotation:3, duration:.5}, '<.05')
     .from('#giantWord .ch', {yPercent:78, rotation:10, opacity:0, duration:.6, stagger:.04, ease:'back.out(1.9)'}, '-=.45')
     .from('#heroImg', {y:170, rotation:-11, scale:.78, opacity:0, duration:.95, ease:'elastic.out(1,.58)'}, '-=.62')
