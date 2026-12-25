@@ -921,14 +921,18 @@ function renderCoForm(){
   var type = window.__swOrderType, h = '';
   var onlineVal = (window.__swStore && window.__swStore.razorpay_enabled) ? 'Razorpay' : 'UPI';
   var payOpts = '<option value="' + onlineVal + '">Online Payment (UPI / Card)</option><option value="Cash on Delivery">COD (Cash on Delivery)</option>';
+  var payBtns = '<div class="frow" role="radiogroup" aria-label="Payment method" style="gap:10px">'
+    + '<button type="button" id="payBtnOnline" data-pay="online" style="flex:1;padding:14px 8px;border-radius:14px;border:2px solid #d8c9a8;background:#fff;font-weight:900;font-size:15px;cursor:pointer">💳 Online Payment<br><small style="font-weight:700;opacity:.7">UPI / Card</small></button>'
+    + '<button type="button" id="payBtnCod" data-pay="cod" style="flex:1;padding:14px 8px;border-radius:14px;border:2px solid #d8c9a8;background:#fff;font-weight:900;font-size:15px;cursor:pointer">💵 COD<br><small style="font-weight:700;opacity:.7">Cash on Delivery</small></button></div>'
+    + '<select id="coPayment" aria-label="Payment method" style="display:none">' + payOpts + '</select>';
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
       + '<select id="coArea" aria-label="Delivery area"></select>'
       + '<textarea id="coAddress" rows="2" placeholder="Address & Landmark *">' + escHtml(saved.address||'') + '</textarea>'
-      + '<div class="frow"><select id="coPayment" aria-label="Payment method">' + payOpts + '</select><input id="coNotes" placeholder="Cooking notes (optional)"></div>';
+      + payBtns + '<input id="coNotes" placeholder="Cooking notes (optional)" style="width:100%;box-sizing:border-box;margin-top:10px">';
   } else {
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
-      + '<div class="frow"><select id="coPayment" aria-label="Payment method">' + payOpts + '</select><input id="coNotes" placeholder="' + (type==='Pickup'?'Pickup time / notes (optional)':'Table / notes (optional)') + '"></div>';
+      + payBtns + '<input id="coNotes" placeholder="' + (type==='Pickup'?'Pickup time / notes (optional)':'Table / notes (optional)') + '" style="width:100%;box-sizing:border-box;margin-top:10px">';
   }
   h += '<div class="upi-note" id="upiNote">🔒 Your payment is secured by Razorpay — India\'s trusted payment brand</div>';
   h += '<div class="ferr" id="coError" role="alert"></div>';
@@ -943,11 +947,15 @@ function renderCoForm(){
     try{var _sp=localStorage.getItem('sw_pay_method');if(_sp==='Cash on Delivery'||_sp==='online')pay.value=_sp==='online'?onlineVal:'Cash on Delivery';}catch(e){}
     var upd=function(){
       var isOnline = pay.value === 'UPI' || pay.value === 'Razorpay';
+      var bo=document.getElementById('payBtnOnline'), bc=document.getElementById('payBtnCod');
+      if(bo){bo.style.borderColor=isOnline?'#b35c00':'#d8c9a8';bo.style.background=isOnline?'#fff3e0':'#fff';bo.setAttribute('aria-checked',isOnline?'true':'false');}
+      if(bc){bc.style.borderColor=!isOnline?'#b35c00':'#d8c9a8';bc.style.background=!isOnline?'#fff3e0':'#fff';bc.setAttribute('aria-checked',!isOnline?'true':'false');}
       
       var cb=document.getElementById('checkoutBtn');
       if(cb && !cb.disabled)cb.textContent=isOnline?'Pay Online & Order Karo →':'Order Confirm Karo ✓';
     };
     pay.addEventListener('change',function(){try{localStorage.setItem('sw_pay_method',(pay.value==='UPI'||pay.value==='Razorpay')?'online':'Cash on Delivery');}catch(e){}upd();});
+    ['payBtnOnline','payBtnCod'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){pay.value=(b.dataset.pay==='online')?onlineVal:'Cash on Delivery';pay.dispatchEvent(new Event('change'));});});
     upd();
   }
 }
