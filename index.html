@@ -920,7 +920,7 @@ function renderCoForm(){
   try{ saved = JSON.parse(localStorage.getItem('sw_customer_v1') || '{}'); }catch(e){}
   var type = window.__swOrderType, h = '';
   var onlineVal = (window.__swStore && window.__swStore.razorpay_enabled) ? 'Razorpay' : 'UPI';
-  var payOpts = '<option value="Cash on Delivery">Cash on Delivery</option><option value="' + onlineVal + '">Online Pay (UPI / Card / Wallet)</option>';
+  var payOpts = '<option value="Cash on Delivery">Cash on Delivery</option><option value="' + onlineVal + '">Razorpay (UPI / Card / Wallet)</option>';
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
       + '<select id="coArea" aria-label="Delivery area"></select>'

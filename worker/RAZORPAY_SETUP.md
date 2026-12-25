@@ -89,7 +89,7 @@ Agar customer UPI app (GPay/PhonePe) se pay karke browser band kar de, to webhoo
 ## Testing Checklist (Test Mode pehle!)
 
 1. Pehle **Test Keys** (`rzp_test_...`) Worker Secrets mein daal kar deploy karo.
-2. `https://shawarmaway.in` par cart mein 1 item add karo → **Online Pay (UPI / Card / Wallet)** choose karo → **Pay Online & Order Karo →**.
+2. `https://shawarmaway.in` par cart mein 1 item add karo → **Razorpay (UPI / Card / Wallet)** choose karo → **Pay Online & Order Karo →**.
 3. Razorpay Test Checkout modal khulna chahiye; Test UPI (`success@razorpay`) ya test card se pay karo.
 4. Confirm karo:
    - Order confirmation card green **✅ Payment Successful! Payment ID: pay_...** dikhaye.
