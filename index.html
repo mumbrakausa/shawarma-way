@@ -920,7 +920,7 @@ function renderCoForm(){
   try{ saved = JSON.parse(localStorage.getItem('sw_customer_v1') || '{}'); }catch(e){}
   var type = window.__swOrderType, h = '';
   var onlineVal = (window.__swStore && window.__swStore.razorpay_enabled) ? 'Razorpay' : 'UPI';
-  var payOpts = '<option value="Cash on Delivery">Cash on Delivery</option><option value="' + onlineVal + '">Razorpay (UPI / Card / Wallet)</option>';
+  var payOpts = '<option value="' + onlineVal + '">Online Payment (UPI / Card)</option><option value="Cash on Delivery">COD (Cash on Delivery)</option>';
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
       + '<select id="coArea" aria-label="Delivery area"></select>'
@@ -930,7 +930,7 @@ function renderCoForm(){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
       + '<div class="frow"><select id="coPayment" aria-label="Payment method">' + payOpts + '</select><input id="coNotes" placeholder="' + (type==='Pickup'?'Pickup time / notes (optional)':'Table / notes (optional)') + '"></div>';
   }
-  h += '<div class="upi-note" id="upiNote" hidden>🔒 Razorpay Secure Pay — UPI, Card, Wallet (fallback: WhatsApp UPI)</div>';
+  h += '<div class="upi-note" id="upiNote">🔒 Your payment is secured by Razorpay — India\'s trusted payment brand</div>';
   h += '<div class="ferr" id="coError" role="alert"></div>';
   box.innerHTML = h;
   var areaSel=document.getElementById('coArea');
@@ -943,7 +943,7 @@ function renderCoForm(){
     try{var _sp=localStorage.getItem('sw_pay_method');if(_sp==='Cash on Delivery'||_sp==='online')pay.value=_sp==='online'?onlineVal:'Cash on Delivery';}catch(e){}
     var upd=function(){
       var isOnline = pay.value === 'UPI' || pay.value === 'Razorpay';
-      var n=document.getElementById('upiNote');if(n)n.hidden=!isOnline;
+      
       var cb=document.getElementById('checkoutBtn');
       if(cb && !cb.disabled)cb.textContent=isOnline?'Pay Online & Order Karo →':'Order Confirm Karo ✓';
     };
