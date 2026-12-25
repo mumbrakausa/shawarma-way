@@ -106,7 +106,8 @@ function loadOrders(){
     var items=[];try{items=JSON.parse(o.items||'[]');}catch(e){}
     var next=NEXT[o.status];
     var waText=encodeURIComponent('Assalamualaikum '+o.name+'! Shawarma Way order '+o.order_code+' status: '+o.status+'. Total ₹'+o.total);
-    return '<div class="card"><div class="row"><b>'+esc(o.order_code||('#'+o.id))+' · '+esc(o.status)+'</b><b>₹'+o.total+'</b></div>'
+    return '<div class="card"'+(o.is_advance?' style="border:3px solid #b35c00;background:#fff8ec"':'')+'><div class="row"><b>'+esc(o.order_code||('#'+o.id))+' · '+esc(o.status)+(o.is_advance?' <span style="background:#b35c00;color:#fff;padding:1px 8px;border-radius:999px;font-size:12px">🌙 ADVANCE ORDER</span>':'')+'</b><b>₹'+o.total+'</b></div>'
+    +(o.is_advance?'<div style="font-weight:900;color:#b35c00">Shop khulte hi (6 PM) customer ko confirm karo.</div>':'')
     +'<div style="font-weight:700">'+esc(o.name)+' · <a href="tel:+91'+esc(o.phone)+'">'+esc(o.phone)+'</a> · '+esc(o.order_type)+(o.area?' · '+esc(o.area):'')+'</div>'
     +(o.address?'<div style="font-weight:600;color:#7a5c33">'+esc(o.address)+'</div>':'')
     +items.map(function(it){return '<div class="row"><span>'+it.qty+'x '+esc(it.name)+' ('+esc(it.opt)+')</span><span>₹'+(it.price*it.qty)+'</span></div>';}).join('')
@@ -138,7 +139,7 @@ function loadSettings(){
  fetch(API+'/menu').then(function(r){return r.json();}).then(function(d){catalog=d.catalog||[];renderSold();});
 }
 function renderSettings(){
- document.getElementById('shopToggle').textContent=settings.shop_open?'🟢 Shop OPEN':'🔴 Shop PAUSED';
+ document.getElementById('shopToggle').textContent=settings.shop_open?'🟢 Shop OPEN (6 PM–12 AM, bahar advance)':'🌙 Shop PAUSED — sirf advance orders';
  document.getElementById('setOpen').checked=settings.shop_open;
  document.getElementById('setHappy').checked=settings.happy_hour;
  document.getElementById('setHappyNote').value=settings.happy_hour_note||'';

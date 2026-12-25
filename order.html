@@ -52,6 +52,7 @@ function load(){
   h+='<div class="row"><span>Delivery fee</span><span>'+(o.delivery_fee?'₹'+esc(o.delivery_fee):'FREE')+'</span></div>';
   h+='<div class="row" style="font-size:20px;font-weight:900"><span>Total</span><span>₹'+esc(o.total)+'</span></div>';
   var pmLabel=window.__swRazorpay?window.__swRazorpay.paymentLabel(o.payment_method):(o.payment_method||'');
+  if(o.is_advance)h+='<div style="font-weight:900;background:#fff3d6;border-radius:10px;padding:10px;margin:8px 0">🌙 Advance order hai — hamari team shop khulte hi (6 PM) confirm karegi.</div>';
   h+='<div class="row"><span>Payment</span><span>'+esc(pmLabel)+payBadge(o.payment_status)+'</span></div>';
   if(o.razorpay_payment_id)h+='<div class="row" style="font-size:12.5px;color:#7a5c33"><span>Payment ID</span><span>'+esc(o.razorpay_payment_id)+'</span></div>';
   document.getElementById('summary').innerHTML=h;
