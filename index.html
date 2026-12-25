@@ -460,7 +460,8 @@ html,body{overflow-x:hidden}
 .hero .ordernow{max-width:calc(100vw - 32px)}
 @media(max-width:560px){.hero .ordernow{margin-left:16px;margin-right:16px;box-sizing:border-box}}
 @media(min-height:600px) and (max-height:760px) and (min-width:901px){.hero{min-height:auto!important;padding-bottom:18px}.stage{min-height:0!important}}
-.toast{border-radius:22px!important;padding:14px 20px!important;max-width:min(92vw,520px)!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;line-height:1.4}
+.toast{border-radius:22px!important;padding:14px 20px!important;max-width:min(92vw,520px)!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;line-height:1.4;opacity:0;visibility:hidden;transform:translate(-50%,24px)!important;transition:transform .4s cubic-bezier(.2,.9,.3,1.25),opacity .3s ease,visibility 0s linear .45s!important}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)!important;transition:transform .4s cubic-bezier(.2,.9,.3,1.25),opacity .25s ease,visibility 0s!important}
 section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
 .pd-bar,.detail-bar{width:100%;box-sizing:border-box}
 .pd-label,.detail-label{text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8)}
@@ -873,7 +874,7 @@ function toast(html){
   var t = document.getElementById('toast');
   t.innerHTML = html; t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3400);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
   var vo = t.querySelector('.vieworder');
   if (vo) vo.addEventListener('click', function(){ t.classList.remove('show'); openDrawer(true); });
 }
