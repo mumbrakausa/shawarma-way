@@ -118,7 +118,12 @@ function loadOrders(){
     +'<button class="ghost" data-pay="'+o.id+'" data-ps="'+o.payment_status+'">'+(o.payment_status==='paid'?'Paid ✓':'Mark Paid')+'</button>'
     +(o.phone?'<a class="btn ghost" target="_blank" href="https://wa.me/91'+esc(o.phone)+'?text='+waText+'">💬 Customer ko batao</a>':'')
     +(o.status!=='cancelled'&&o.status!=='done'?'<button class="red" data-cancel="'+o.id+'">Cancel</button>':'')
-    +'</div><div style="font-weight:700;color:#7a5c33">'+esc(o.payment_method)+' · '+esc(o.payment_status)+'</div></div>';
+    +'</div><div style="font-weight:700;color:#7a5c33">'+esc(o.payment_method)+' · '
+    +'<span style="display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:900;'
+    +(o.payment_status==='paid'?'background:#dcfce7;color:#065f2e':(o.payment_status==='failed'?'background:#fee2e2;color:#991b1b':'background:#fff3d6;color:#8a4b00'))
+    +'">'+esc(o.payment_status)+'</span>'
+    +(o.razorpay_payment_id?' · ID: <code>'+esc(o.razorpay_payment_id)+'</code>':'')
+    +'</div></div>';
   }).join(''):'<div class="card">Koi order nahi hai is filter mein.</div>';
   document.querySelectorAll('[data-status]').forEach(function(b){b.onclick=function(){
     api('/admin/orders/'+b.dataset.id,{method:'PATCH',body:JSON.stringify({status:b.dataset.status})}).then(loadOrders);};});
