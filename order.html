@@ -9,16 +9,35 @@ h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:
 .step.on .dot{background:#ffc61a}
 .row{display:flex;justify-content:space-between;font-weight:700;padding:4px 0}
 .wa{display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:16px;text-decoration:none}
+.rzp-btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:#ffc61a;color:#2b1608;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;font-size:15px;margin-top:14px;cursor:pointer;box-shadow:0 4px 0 #2b1608;font-family:inherit}
+.rzp-btn:disabled{opacity:.65;cursor:wait}
+.pay-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:900;margin-left:6px}
+.pay-badge.paid{background:#dcfce7;color:#065f2e}
+.pay-badge.pending{background:#fff3d6;color:#8a4b00}
+.pay-badge.failed{background:#fee2e2;color:#991b1b}
+.rzp-msg{border-radius:12px;padding:10px 12px;font-weight:800;font-size:13.5px;margin-top:10px;background:#fff3d6;border:2px solid #d97a06;color:#7a4100;line-height:1.45}
+.rzp-msg.paid{background:#dcfce7;border-color:#0d7a3e;color:#065f2e}
+.rzp-msg.err{background:#fee2e2;border-color:#b91c1c;color:#7f1d1d}
 </style></head><body><div class="card">
 <h1>Order <span class="amber">Track</span></h1><p id="code" style="font-weight:900"></p>
 <div id="steps"></div><hr style="border:1px dashed #e5d3ae"><div id="summary">Loading…</div>
+<div id="payActions"></div>
 <a class="wa" href="https://wa.me/918433601798?text=Assalamualaikum!%20Mere%20order%20ke%20baare%20mein%20help%20chahiye" target="_blank" rel="noopener">💬 WhatsApp par Help Lo</a>
 <p style="text-align:center"><a href="/" style="font-weight:900;color:#b35c00">← Menu par wapas</a></p></div>
+<script src="/razorpay.js?v=1"></script>
 <script>
 var q=new URLSearchParams(location.search),code=q.get('code')||'',t=q.get('t')||'';
 document.getElementById('code').textContent=code;
 var STEPS=[['new','📥 Order Receive Hua'],['accepted','✅ Accept Ho Gaya'],['preparing','🌯 Garam Roll Ban Raha Hai'],['out_for_delivery','🛵 Out for Delivery / Ready'],['done','🎉 Delivered / Completed']];
+var pollTimer=null,payBusy=false,lastPayMsg='',lastPayCls='';
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function payBadge(ps){
+ var cls=ps==='paid'?'paid':(ps==='failed'?'failed':'pending');
+ var lbl=window.__swRazorpay?window.__swRazorpay.statusLabel(ps):(ps==='paid'?'Paid ✓':(ps||'Pending'));
+ return '<span class="pay-badge '+cls+'">'+esc(lbl)+'</span>';
+}
 function load(){
+ clearTimeout(pollTimer);
  fetch('https://shawarma-way-login.shawarmaway.workers.dev/orders/track?code='+encodeURIComponent(code)+'&t='+encodeURIComponent(t))
  .then(function(r){return r.json();}).then(function(d){
   if(!d.ok){document.getElementById('summary').textContent='Order nahi mila. Link check karo.';return;}
@@ -26,15 +45,48 @@ function load(){
   if(o.status==='cancelled'){document.getElementById('steps').innerHTML='<div class="step on"><span class="dot">✕</span>Order Cancel ho gaya</div>';}
   else document.getElementById('steps').innerHTML=STEPS.map(function(s,i){
     return '<div class="step'+(i<=idx?' on':'')+'"><span class="dot">'+(i<idx?'✓':(i+1))+'</span>'+s[1]+'</div>';}).join('');
-  var h=o.items.map(function(it){return '<div class="row"><span>'+it.qty+'x '+it.name+' ('+it.opt+')</span><span>₹'+(it.price*it.qty)+'</span></div>';}).join('');
-  h+='<div class="row"><span>Subtotal</span><span>₹'+o.subtotal+'</span></div>';
-  if(o.discount)h+='<div class="row" style="color:#0d7a3e"><span>Discount</span><span>−₹'+o.discount+'</span></div>';
-  h+='<div class="row"><span>Delivery fee</span><span>'+(o.delivery_fee?'₹'+o.delivery_fee:'FREE')+'</span></div>';
-  h+='<div class="row" style="font-size:20px;font-weight:900"><span>Total</span><span>₹'+o.total+'</span></div>';
-  h+='<div class="row"><span>Payment</span><span>'+o.payment_method+' ('+o.payment_status+')</span></div>';
+  var items=Array.isArray(o.items)?o.items:[];
+  var h=items.map(function(it){return '<div class="row"><span>'+esc(it.qty)+'x '+esc(it.name)+' ('+esc(it.opt)+')</span><span>₹'+esc(it.price*it.qty)+'</span></div>';}).join('');
+  h+='<div class="row"><span>Subtotal</span><span>₹'+esc(o.subtotal)+'</span></div>';
+  if(o.discount)h+='<div class="row" style="color:#0d7a3e"><span>Discount</span><span>−₹'+esc(o.discount)+'</span></div>';
+  h+='<div class="row"><span>Delivery fee</span><span>'+(o.delivery_fee?'₹'+esc(o.delivery_fee):'FREE')+'</span></div>';
+  h+='<div class="row" style="font-size:20px;font-weight:900"><span>Total</span><span>₹'+esc(o.total)+'</span></div>';
+  var pmLabel=window.__swRazorpay?window.__swRazorpay.paymentLabel(o.payment_method):(o.payment_method||'');
+  h+='<div class="row"><span>Payment</span><span>'+esc(pmLabel)+payBadge(o.payment_status)+'</span></div>';
+  if(o.razorpay_payment_id)h+='<div class="row" style="font-size:12.5px;color:#7a5c33"><span>Payment ID</span><span>'+esc(o.razorpay_payment_id)+'</span></div>';
   document.getElementById('summary').innerHTML=h;
-  if(o.status!=='done'&&o.status!=='cancelled')setTimeout(load,10000);
- }).catch(function(){document.getElementById('summary').textContent='Network problem, dobara try karo.';setTimeout(load,10000);});
+  var pa=document.getElementById('payActions');
+  var isOnline=window.__swRazorpay&&window.__swRazorpay.isOnlinePaymentMethod(o.payment_method);
+  if(isOnline&&o.payment_status!=='paid'&&o.status!=='cancelled'){
+    if(!payBusy){
+      pa.innerHTML='<button type="button" id="trackPayBtn" class="rzp-btn">💳 Pay ₹'+esc(o.total)+' via Razorpay</button><div id="trackPayMsg"'+(lastPayMsg?' class="'+esc(lastPayCls)+'"':'')+'>'+esc(lastPayMsg)+'</div>';
+      document.getElementById('trackPayBtn').onclick=function(){
+        var bt=this,msg=document.getElementById('trackPayMsg');
+        payBusy=true;bt.disabled=true;bt.textContent='Opening Razorpay…';lastPayMsg='';lastPayCls='';msg.className='';msg.textContent='';
+        window.__swRazorpay.startPayment({
+          orderCode:code,trackToken:t,total:o.total,
+          customer:{name:o.name||'',phone:o.phone||''},
+          onVerifying:function(){lastPayCls='rzp-msg';lastPayMsg='⏳ Payment verify ho raha hai…';msg.className=lastPayCls;msg.textContent=lastPayMsg;},
+          onSuccess:function(res){
+            payBusy=false;
+            lastPayCls='rzp-msg paid';
+            lastPayMsg='✅ Payment Successful!'+(res&&res.razorpay_payment_id?' Payment ID: '+res.razorpay_payment_id:'');
+            msg.className=lastPayCls;msg.textContent=lastPayMsg;
+            bt.style.display='none';
+            setTimeout(load,800);
+          },
+          onPending:function(info){
+            payBusy=false;bt.disabled=false;bt.textContent='💳 Pay ₹'+esc(o.total)+' via Razorpay';
+            lastPayCls='rzp-msg'+((info&&(info.status==='failed'||info.status==='verify_failed'))?' err':'');
+            lastPayMsg=(info&&info.message)||'Payment pending hai.';
+            msg.className=lastPayCls;msg.textContent=lastPayMsg;
+          }
+        });
+      };
+    }
+  } else { lastPayMsg='';lastPayCls='';pa.innerHTML=''; }
+  if(o.status!=='done'&&o.status!=='cancelled')pollTimer=setTimeout(load,10000);
+ }).catch(function(){document.getElementById('summary').textContent='Network problem, dobara try karo.';pollTimer=setTimeout(load,10000);});
 }
 load();
 </script></body></html>

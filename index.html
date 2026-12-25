@@ -470,6 +470,12 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
 .drawer .checkout{position:sticky;bottom:0}
 .coform input,.coform textarea,.coform select{box-sizing:border-box;max-width:100%}
 .upi-note{font-size:12.5px;font-weight:800;color:#0d7a3e;margin-top:6px}
+.rzp-btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:#ffc61a;color:#2b1608;border:3px solid #2b1608;border-radius:14px;padding:13px;font-weight:900;font-size:15px;margin-top:10px;cursor:pointer;box-shadow:0 4px 0 #2b1608;font-family:inherit}
+.rzp-btn:disabled{opacity:.65;cursor:wait}
+.rzp-status{border-radius:12px;padding:10px 12px;font-weight:800;font-size:13.5px;margin-top:10px;line-height:1.45}
+.rzp-status.info{background:#fff3d6;border:2px solid #d97a06;color:#7a4100}
+.rzp-status.paid{background:#dcfce7;border:2px solid #0d7a3e;color:#065f2e}
+.rzp-status.err{background:#fee2e2;border:2px solid #b91c1c;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -913,16 +919,18 @@ function renderCoForm(){
   var saved = {};
   try{ saved = JSON.parse(localStorage.getItem('sw_customer_v1') || '{}'); }catch(e){}
   var type = window.__swOrderType, h = '';
+  var onlineVal = (window.__swStore && window.__swStore.razorpay_enabled) ? 'Razorpay' : 'UPI';
+  var payOpts = '<option value="Cash on Delivery">Cash on Delivery</option><option value="' + onlineVal + '">Online Pay (UPI / Card / Wallet)</option>';
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
       + '<select id="coArea" aria-label="Delivery area"></select>'
       + '<textarea id="coAddress" rows="2" placeholder="Address & Landmark *">' + escHtml(saved.address||'') + '</textarea>'
-      + '<div class="frow"><select id="coPayment"><option>Cash on Delivery</option><option>UPI</option></select><input id="coNotes" placeholder="Cooking notes (optional)"></div>';
+      + '<div class="frow"><select id="coPayment" aria-label="Payment method">' + payOpts + '</select><input id="coNotes" placeholder="Cooking notes (optional)"></div>';
   } else {
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
-      + '<div class="frow"><select id="coPayment"><option>Cash on Delivery</option><option>UPI</option></select><input id="coNotes" placeholder="' + (type==='Pickup'?'Pickup time / notes (optional)':'Table / notes (optional)') + '"></div>';
+      + '<div class="frow"><select id="coPayment" aria-label="Payment method">' + payOpts + '</select><input id="coNotes" placeholder="' + (type==='Pickup'?'Pickup time / notes (optional)':'Table / notes (optional)') + '"></div>';
   }
-  h += '<div class="upi-note" id="upiNote" hidden>UPI payment link/QR WhatsApp par bheja jayega</div>';
+  h += '<div class="upi-note" id="upiNote" hidden>🔒 Razorpay Secure Pay — UPI, Card, Wallet (fallback: WhatsApp UPI)</div>';
   h += '<div class="ferr" id="coError" role="alert"></div>';
   box.innerHTML = h;
   var areaSel=document.getElementById('coArea');
@@ -931,7 +939,17 @@ function renderCoForm(){
     try{areaSel.value=localStorage.getItem('sw_area')||areas[0].name;}catch(e){}
     areaSel.addEventListener('change',function(){try{localStorage.setItem('sw_area',areaSel.value);}catch(e){}renderCart();});}
   var pay=document.getElementById('coPayment');
-  if(pay){var upd=function(){var n=document.getElementById('upiNote');if(n)n.hidden=pay.value!=='UPI';};pay.addEventListener('change',upd);upd();}
+  if(pay){
+    try{var _sp=localStorage.getItem('sw_pay_method');if(_sp==='Cash on Delivery'||_sp==='online')pay.value=_sp==='online'?onlineVal:'Cash on Delivery';}catch(e){}
+    var upd=function(){
+      var isOnline = pay.value === 'UPI' || pay.value === 'Razorpay';
+      var n=document.getElementById('upiNote');if(n)n.hidden=!isOnline;
+      var cb=document.getElementById('checkoutBtn');
+      if(cb && !cb.disabled)cb.textContent=isOnline?'Pay Online & Order Karo →':'Order Confirm Karo ✓';
+    };
+    pay.addEventListener('change',function(){try{localStorage.setItem('sw_pay_method',(pay.value==='UPI'||pay.value==='Razorpay')?'online':'Cash on Delivery');}catch(e){}upd();});
+    upd();
+  }
 }
 function renderCart(){
   saveCart();
@@ -985,6 +1003,9 @@ function renderCart(){
     coBtn.classList.toggle('ready', !empty);
     coBtn.disabled = empty;
     coBtn.setAttribute('aria-disabled', empty ? 'true' : 'false');
+    var _pm = document.getElementById('coPayment');
+    var _isOnl = _pm && (_pm.value === 'UPI' || _pm.value === 'Razorpay');
+    coBtn.textContent = _isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓';
   }
   var up = document.getElementById('upsells');
   if (up && !empty){
@@ -1084,11 +1105,22 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
       +'<div style="color:#3a2a12;font-size:16px;line-height:1.6;margin-top:8px">"'+hd.en+'"</div>'
       +'<div style="color:#6b4e1e;font-size:13px;margin-top:10px">— '+hd.src+'</div></div>';
     var conf=document.getElementById('orderConfirm');
+    var payMethod = d.payment_method || payment || 'Cash on Delivery';
+    var isOnline = window.__swRazorpay ? window.__swRazorpay.isOnlinePaymentMethod(payMethod) : (payMethod === 'UPI' || payMethod === 'Razorpay');
+    var payDisplay = isOnline ? (window.__swRazorpay ? window.__swRazorpay.paymentLabel(payMethod) : 'Online Pay (Razorpay)') : payMethod;
+    var rzpBlock = '';
+    if (isOnline && d.payment_status !== 'paid') {
+      rzpBlock = '<div id="rzpPayStatus" class="rzp-status info">⏳ Razorpay checkout khul raha hai…</div>'
+        + '<button type="button" id="rzpRetryBtn" class="rzp-btn" style="display:none">💳 Pay ₹' + escHtml(d.total) + ' via Razorpay</button>';
+    } else if (d.payment_status === 'paid') {
+      rzpBlock = '<div id="rzpPayStatus" class="rzp-status paid">✅ Payment Successful!</div>';
+    }
     conf.innerHTML=hadithCard+'<div style="background:#eafff1;border:3px solid #0d7a3e;border-radius:18px;padding:16px;margin-top:12px">'
-      +'<h4 style="margin:0 0 6px">✅ Order mil gaya! '+d.order_code+'</h4>'
-      +'<div style="font-weight:700;font-size:14px">Subtotal ₹'+d.subtotal+(d.discount?' · Discount −₹'+d.discount:'')+' · Delivery '+(d.delivery_fee?'₹'+d.delivery_fee:'FREE')+'<br><b>Total ₹'+d.total+'</b> · '+d.payment_method+'</div>'
-      +'<a target="_blank" rel="noopener" href="'+waLink(waLines)+'" style="display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:12px;text-decoration:none">💬 WhatsApp par Order Confirm Karo</a>'
-      +'<a href="/order.html?code='+d.order_code+'&t='+d.track_token+'" style="display:block;text-align:center;font-weight:900;margin-top:10px;color:#b35c00">Live Order Track Karo →</a>'
+      +'<h4 style="margin:0 0 6px">✅ Order mil gaya! '+escHtml(d.order_code)+'</h4>'
+      +'<div style="font-weight:700;font-size:14px">Subtotal ₹'+escHtml(d.subtotal)+(d.discount?' · Discount −₹'+escHtml(d.discount):'')+' · Delivery '+(d.delivery_fee?'₹'+escHtml(d.delivery_fee):'FREE')+'<br><b>Total ₹'+escHtml(d.total)+'</b> · '+escHtml(payDisplay)+'</div>'
+      +rzpBlock
+      +'<a id="waConfirmLink" target="_blank" rel="noopener" href="'+waLink(waLines)+'" style="display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:12px;text-decoration:none">💬 WhatsApp par Order Confirm Karo</a>'
+      +'<a href="/order.html?code='+encodeURIComponent(d.order_code)+'&t='+encodeURIComponent(d.track_token)+'" style="display:block;text-align:center;font-weight:900;margin-top:10px;color:#b35c00">Live Order Track Karo →</a>'
       +(window.__swCust&&window.__swCust()?'':'<div style="font-size:13px;font-weight:700;margin-top:8px">Google login karne se loyalty stamps + 1-tap reorder milega 🎁</div>')
       +'</div>';
     cartMap={};saveCart();renderCart();
@@ -1096,6 +1128,50 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     var cb=document.getElementById('checkoutBtn');if(cb)cb.style.display='none';
     var cl=document.getElementById('cartList');if(cl)cl.innerHTML='';
     conf.scrollIntoView({behavior:'smooth',block:'start'});
+    if (isOnline && d.payment_status !== 'paid') {
+      var stEl = document.getElementById('rzpPayStatus');
+      var retryBtn = document.getElementById('rzpRetryBtn');
+      var waEl = document.getElementById('waConfirmLink');
+      var launchRzp = function () {
+        if (!window.__swRazorpay) {
+          if (stEl) { stEl.className = 'rzp-status info'; stEl.textContent = 'Online payment abhi load nahi hua — WhatsApp par UPI link/QR se pay kar sakte ho.'; }
+          return;
+        }
+        if (retryBtn) { retryBtn.disabled = true; retryBtn.style.display = 'none'; }
+        if (stEl) { stEl.className = 'rzp-status info'; stEl.textContent = '⏳ Razorpay checkout khul raha hai…'; }
+        window.__swRazorpay.startPayment({
+          orderCode: d.order_code,
+          trackToken: d.track_token,
+          total: d.total,
+          customer: { name: name, phone: phone },
+          onVerifying: function () {
+            if (stEl) { stEl.className = 'rzp-status info'; stEl.textContent = '⏳ Payment verify ho raha hai… please wait'; }
+          },
+          onSuccess: function (resPay) {
+            var pid = (resPay && resPay.razorpay_payment_id) || '';
+            if (stEl) {
+              stEl.className = 'rzp-status paid';
+              stEl.textContent = '✅ Payment Successful!' + (pid ? ' Payment ID: ' + pid : '');
+            }
+            if (retryBtn) retryBtn.style.display = 'none';
+            if (waEl) {
+              var paidLines = waLines.map(function (ln) {
+                return ln.indexOf('Payment: ') === 0 ? ('Payment: Paid via Razorpay' + (pid ? ' (' + pid + ')' : '')) : ln;
+              });
+              waEl.href = waLink(paidLines);
+            }
+            toast('✅ Payment ho gaya! Order ' + escHtml(d.order_code));
+          },
+          onPending: function (info) {
+            var cls = (info && (info.status === 'failed' || info.status === 'verify_failed')) ? 'err' : 'info';
+            if (stEl) { stEl.className = 'rzp-status ' + cls; stEl.textContent = (info && info.message) || 'Payment pending hai.'; }
+            if (retryBtn) { retryBtn.disabled = false; retryBtn.style.display = 'block'; }
+          }
+        });
+      };
+      if (retryBtn) retryBtn.addEventListener('click', launchRzp);
+      launchRzp();
+    }
   })
   .catch(function(){
     btn.disabled=false;btn.textContent='Order Confirm Karo ✓';
@@ -1988,5 +2064,6 @@ window.__pdCount=flat.length;window.__openDetail=openDetail;
 })();
 </script>
 
+<script src="/razorpay.js?v=1" defer></script>
 <script src="/login.js?v=7" defer></script>
 </html>
