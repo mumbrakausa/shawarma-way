@@ -195,7 +195,8 @@ h2.sec{color:#1c1206!important}
 <h2 class="sec">🕐 Sehri · Iftar Timings</h2>
 <p style="font-weight:700;color:#6a573d">Sample / approximate timings hain — apni local masjid ke calendar se confirm zaroor karein.</p>
 <div class="tcard" id="live-prayer" style="margin-bottom:18px">
-<h3>🕌 Aaj Mumbra Namaz Times</h3>
+<h3 id="prayer-title">🕌 Aaj Mumbra Namaz Times</h3>
+<p style="margin:0 0 10px"><button id="loc-btn" type="button" style="background:#d97a06;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer">📍 Meri location se times dekho</button></p>
 <p id="hijri-date" style="font-weight:900;color:#d97a06;margin:0 0 8px">🌙 Hijri date load ho rahi hai…</p>
 <div class="row"><span>🌅 Sehri khatm (Imsak)</span><b id="pt-sehri">~5:45 AM</b></div>
 <div class="row"><span>🕌 Fajr</span><b id="pt-fajr">~5:55 AM</b></div>
@@ -209,23 +210,53 @@ h2.sec{color:#1c1206!important}
 (function(){
 function fmt(t){if(!t)return null;var m=String(t).match(/(\d{1,2}):(\d{2})/);if(!m)return null;var h=parseInt(m[1],10),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m[2]+' '+ap;}
 function set(id,v){var e=document.getElementById(id),f=fmt(v);if(e&&f)e.textContent=f;}
-function fallback(){var h=document.getElementById('hijri-date');if(h)h.textContent='🌙 Hijri date abhi load nahi hui';var s=document.getElementById('prayer-status');if(s)s.textContent='Live time load nahi hua — sample/approximate time dikh raha hai. Apni local masjid ke calendar se confirm zaroor karein.';}
-try{
-var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());
-var o={};parts.forEach(function(p){o[p.type]=p.value;});
-var date=o.day+'-'+o.month+'-'+o.year;
-var url='https://api.aladhan.com/v1/timings/'+date+'?latitude=19.177&longitude=73.022&method=1&school=1&timezonestring=Asia%2FKolkata';
-var ctrl=('AbortController' in window)?new AbortController():null;
-var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
-fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
-if(timer)clearTimeout(timer);
-var d=j&&j.data,t=d&&d.timings;if(!t)throw new Error('no timings');
-set('pt-sehri',t.Imsak||t.Fajr);set('pt-fajr',t.Fajr);set('pt-zuhr',t.Dhuhr);set('pt-asr',t.Asr);set('pt-maghrib',t.Maghrib);set('pt-isha',t.Isha);
-var h=d.date&&d.date.hijri;
-if(h&&h.day&&h.year){document.getElementById('hijri-date').textContent='🌙 Hijri: '+h.day+' '+((h.month&&h.month.en)||'')+' '+h.year+' AH';}
-document.getElementById('prayer-status').textContent='Aaj ke live times hain (Mumbra, Karachi method). Sample/approximate samjhein — apni local masjid ke calendar se confirm zaroor karein.';
-}).catch(function(){if(timer)clearTimeout(timer);fallback();});
-}catch(e){fallback();}
+function status(t){var s=document.getElementById('prayer-status');if(s)s.textContent=t;}
+function fallback(){var h=document.getElementById('hijri-date');if(h)h.textContent='🌙 Hijri date abhi load nahi hui';status('Live time load nahi hua — sample/approximate time dikh raha hai. Apni local masjid ke calendar se confirm zaroor karein.');}
+var NOTE=' Sample/approximate samjhein — apni local masjid ke calendar se confirm zaroor karein.';
+function methodFor(cc){var m={IN:1,PK:1,BD:1,AF:1,AE:8,QA:10,KW:9,SA:4,EG:5,TR:13,GB:3,US:2,CA:2,MY:11,ID:20,SG:11};return m[cc]||1;}
+function loadTimes(lat,lon,label,cc){
+ try{
+  var tz='Asia/Kolkata';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(e){}
+  if(label==='Mumbra')tz='Asia/Kolkata';
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:tz,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());
+  var o={};parts.forEach(function(p){o[p.type]=p.value;});
+  var date=o.day+'-'+o.month+'-'+o.year;
+  var url='https://api.aladhan.com/v1/timings/'+date+'?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&method='+methodFor(cc)+'&school=1&timezonestring='+encodeURIComponent(tz);
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  status('Live times load ho rahe hain ('+label+')…'+NOTE);
+  fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
+   if(timer)clearTimeout(timer);
+   var d=j&&j.data,t=d&&d.timings;if(!t)throw new Error('no timings');
+   set('pt-sehri',t.Imsak||t.Fajr);set('pt-fajr',t.Fajr);set('pt-zuhr',t.Dhuhr);set('pt-asr',t.Asr);set('pt-maghrib',t.Maghrib);set('pt-isha',t.Isha);
+   var h=d.date&&d.date.hijri;
+   if(h&&h.day&&h.year){document.getElementById('hijri-date').textContent='🌙 Hijri: '+h.day+' '+((h.month&&h.month.en)||'')+' '+h.year+' AH';}
+   document.getElementById('prayer-title').textContent='🕌 Aaj '+label+' Namaz Times';
+   status('Aaj ke live times hain ('+label+').'+NOTE);
+  }).catch(function(){if(timer)clearTimeout(timer);fallback();});
+ }catch(e){fallback();}
+}
+function useLocation(){
+ if(!('geolocation' in navigator)){status('Is device par location nahi mili — Mumbra ke times dikh rahe hain.'+NOTE);return;}
+ status('Location ki permission maang rahe hain… allow karein to aapke sheher ke times aayenge.'+NOTE);
+ navigator.geolocation.getCurrentPosition(function(pos){
+  var lat=pos.coords.latitude,lon=pos.coords.longitude;
+  fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=en')
+   .then(function(r){return r.ok?r.json():null;})
+   .then(function(g){
+     var city=(g&&(g.city||g.locality||g.principalSubdivision))||'Aapki Location';
+     var cc=(g&&g.countryCode)||'';
+     loadTimes(lat,lon,city,cc);
+   }).catch(function(){loadTimes(lat,lon,'Aapki Location','');});
+ },function(){
+  status('Location permission nahi mili — Mumbra ke times dikh rahe hain.'+NOTE);
+  loadTimes(19.177,73.022,'Mumbra','IN');
+ },{timeout:10000,maximumAge:600000});
+}
+var btn=document.getElementById('loc-btn');
+if(btn)btn.addEventListener('click',useLocation);
+loadTimes(19.177,73.022,'Mumbra','IN');
+useLocation();
 })();
 </script>
 <div class="tgrid">
@@ -237,6 +268,67 @@ document.getElementById('prayer-status').textContent='Aaj ke live times hain (Mu
 
 <h2 class="sec">🍽️ Iftar Recipes</h2><div class="grid"><article class="card"><a href="/recipe-haleem.html"><img src="/images/haleem.svg" alt="Haleem Ramadan recipe" loading="lazy"><div class="b"><span class="badge catb">Ramadan Special</span><h3>Haleem</h3><p class="meta">Step-by-step recipe →</p></div></a></article><article class="card"><a href="/recipe-pakora.html"><img src="/images/pakora.svg" alt="Pakora Ramadan recipe" loading="lazy"><div class="b"><span class="badge catb">Street Food</span><h3>Pakora</h3><p class="meta">Step-by-step recipe →</p></div></a></article><article class="card"><a href="/recipe-chicken-shorba.html"><img src="/images/chicken-shorba.svg" alt="Chicken Shorba Ramadan recipe" loading="lazy"><div class="b"><span class="badge catb">Chicken</span><h3>Chicken Shorba</h3><p class="meta">Step-by-step recipe →</p></div></a></article><article class="card"><a href="/recipe-chicken-biryani.html"><img src="/images/chicken-biryani.svg" alt="Chicken Biryani Ramadan recipe" loading="lazy"><div class="b"><span class="badge catb">Biryani</span><h3>Chicken Biryani</h3><p class="meta">Step-by-step recipe →</p></div></a></article><article class="card"><a href="/recipe-samosa.html"><img src="/images/samosa.svg" alt="Samosa Ramadan recipe" loading="lazy"><div class="b"><span class="badge catb">Street Food</span><h3>Samosa</h3><p class="meta">Step-by-step recipe →</p></div></a></article><article class="card"><a href="/recipe-kheer.html"><img src="/images/kheer.svg" alt="Kheer Ramadan recipe" loading="lazy"><div class="b"><span class="badge catb">Sweets</span><h3>Kheer</h3><p class="meta">Step-by-step recipe →</p></div></a></article></div>
 <p style="text-align:center;margin-top:24px"><a class="pill on" style="text-decoration:none;display:inline-block" href="/recipe.html">Saari Browse All 40 Recipes Dekho →</a></p>
+
+
+<h2 class="sec">📖 Roz Ka Islamic Tohfa</h2>
+<div class="tgrid">
+<div class="tcard"><h3>📖 Aaj Ki Ayat</h3><p id="daily-ayat" dir="rtl" lang="ar" style="font-size:1.25rem;line-height:2">Load ho rahi hai…</p><p id="daily-ayat-ur" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9"></p><p id="daily-ayat-ref" style="color:#6a573d;font-weight:800"></p></div>
+<div class="tcard"><h3>🌿 Aaj Ki Hadith</h3><p id="daily-hadith" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9">Load ho rahi hai…</p><p id="daily-hadith-ref" style="color:#6a573d;font-weight:800"></p></div>
+<div class="tcard"><h3>🤲 Aaj Ki Dua</h3><p id="daily-dua" dir="rtl" lang="ar" style="font-size:1.2rem;line-height:2"></p><p id="daily-dua-meaning" style="font-weight:700"></p></div>
+<div class="tcard"><h3>✨ Allah Ka Ek Naam</h3><p id="daily-name" dir="rtl" lang="ar" style="font-size:1.8rem;line-height:1.8">Load ho raha hai…</p><p id="daily-name-meaning" style="font-weight:800"></p></div>
+<div class="tcard"><h3>🧭 Qibla Direction</h3><p id="qibla-dir" style="font-size:1.4rem;font-weight:900">Location se hisaab ho raha hai…</p><p id="qibla-note" style="font-weight:700;color:#6a573d">Default Mumbra se. Location allow karein to aapki jagah se direction milegi.</p></div>
+</div>
+<script>
+(function(){
+var now=new Date();var seed=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+function el(id){return document.getElementById(id);}
+function getJSON(u){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},9000):null;return fetch(u,c?{signal:c.signal}:undefined).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+// Ayat of the day (AlQuran.cloud, Arabic + Urdu Jalandhry)
+var ayahNo=(seed%6236)+1;
+getJSON('https://api.alquran.cloud/v1/ayah/'+ayahNo+'/editions/quran-uthmani,ur.jalandhry').then(function(j){
+ var a=j.data[0],u=j.data[1];
+ el('daily-ayat').textContent=a.text;el('daily-ayat-ur').textContent=u.text;
+ el('daily-ayat-ref').textContent='Surah '+a.surah.englishName+' ('+a.surah.number+':'+a.numberInSurah+')';
+}).catch(function(){el('daily-ayat').textContent='إِنَّ مَعَ الْعُسْرِ يُسْرًا';el('daily-ayat-ur').textContent='بے شک مشکل کے ساتھ آسانی ہے۔';el('daily-ayat-ref').textContent='Surah Ash-Sharh (94:6)';});
+// Hadith of the day (fawazahmed0 hadith-api, Urdu Bukhari)
+var hNo=(seed%500)+1;
+getJSON('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari/'+hNo+'.json').then(function(j){
+ var h=j.hadiths&&j.hadiths[0];if(!h||!h.text)throw 0;
+ el('daily-hadith').textContent=h.text;
+ el('daily-hadith-ref').textContent='Sahih al-Bukhari, Hadith '+(h.hadithnumber||hNo);
+}).catch(function(){el('daily-hadith').textContent='اعمال کا دارومدار نیتوں پر ہے۔';el('daily-hadith-ref').textContent='Sahih al-Bukhari, Hadith 1';});
+// Dua of the day (curated rotation)
+var duas=[
+['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا','Aye Allah, main Tujhse nafa dene wala ilm, paak rizq aur qubool hone wala amal maangta hoon.'],
+['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Aye hamare Rabb, humein duniya mein bhalai de aur aakhirat mein bhalai de, aur aag ke azaab se bacha. (2:201)'],
+['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي','Aye Allah, Tu maaf karne wala hai, maafi ko pasand karta hai, mujhe maaf farma.'],
+['يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ','Aye dilon ko pherne wale, mere dil ko Apne deen par jama de.'],
+['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ','Aye Allah, Apne zikr, shukr aur achhi ibadat par meri madad farma.'],
+['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','Aye mere Rabb, mera seena khol de aur mera kaam aasan kar de. (20:25-26)'],
+['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ','Aye Allah, main fikr aur gham se Teri panah maangta hoon.']];
+var dua=duas[seed%duas.length];el('daily-dua').textContent=dua[0];el('daily-dua-meaning').textContent=dua[1];
+// 99 Names (Aladhan Asma al Husna)
+var nameNo=(seed%99)+1;
+getJSON('https://api.aladhan.com/v1/asmaAlHusna/'+nameNo).then(function(j){
+ var n=j.data&&j.data[0];if(!n)throw 0;
+ el('daily-name').textContent=n.name;
+ el('daily-name-meaning').textContent=n.transliteration+' — '+((n.en&&n.en.meaning)||'');
+}).catch(function(){el('daily-name').textContent='ٱلرَّحْمَـٰنُ';el('daily-name-meaning').textContent='Ar-Rahmaan — The Most Merciful';});
+// Qibla (Aladhan, formula fallback)
+function bearing(lat,lon){var kLat=21.4225*Math.PI/180,kLon=39.8262*Math.PI/180,la=lat*Math.PI/180,dLon=kLon-lon*Math.PI/180;var y=Math.sin(dLon)*Math.cos(kLat);var x=Math.cos(la)*Math.sin(kLat)-Math.sin(la)*Math.cos(kLat)*Math.cos(dLon);return (Math.atan2(y,x)*180/Math.PI+360)%360;}
+function compass(d){var dirs=['North (Shumal)','North-East','East (Mashriq)','South-East','South (Junub)','South-West','West (Maghrib)','North-West'];return dirs[Math.round(d/45)%8];}
+function showQibla(lat,lon,label){
+ var d=bearing(lat,lon);
+ el('qibla-dir').textContent='🧭 '+Math.round(d)+'° — '+compass(d);
+ el('qibla-note').textContent=label+' se Qibla is taraf hai. Compass app se confirm kar lein.';
+ getJSON('https://api.aladhan.com/v1/qibla/'+lat+'/'+lon).then(function(j){
+  if(j&&j.data&&typeof j.data.direction==='number'){el('qibla-dir').textContent='🧭 '+Math.round(j.data.direction)+'° — '+compass(j.data.direction);}
+ }).catch(function(){});
+}
+showQibla(19.177,73.022,'Mumbra');
+if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(function(pos){showQibla(pos.coords.latitude,pos.coords.longitude,'Aapki location');},function(){},{timeout:10000,maximumAge:600000});}
+})();
+</script>
 
 <h2 class="sec">🤲 Roz Ki Dua</h2>
 <div class="panel" style="padding:30px"><p class="dua">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ</p>
