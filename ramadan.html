@@ -326,6 +326,60 @@ if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(function
 })();
 </script>
 
+
+<h2 class="sec">🕌 Aur Islamic Khazana</h2>
+<div class="tgrid">
+<div class="tcard"><h3>📚 Aaj Ki Ayat — Urdu Tarjuma + Tashreeh</h3><p id="qe-ayat" dir="rtl" lang="ar" style="font-size:1.15rem;line-height:2">Load ho rahi hai…</p><p id="qe-ur" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9"></p><p id="qe-note" dir="rtl" lang="ur" style="line-height:1.9;color:#6a573d"></p><p id="qe-ref" style="color:#6a573d;font-weight:800"></p><p style="font-size:.85rem;font-weight:700">Source: <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc</a> (Urdu Junagarhi)</p></div>
+<div class="tcard"><h3>📰 Bayan — Naye Islamic Mazameen</h3><ul id="bayan-list" style="line-height:2;font-weight:700;padding-left:18px"><li>Load ho rahe hain…</li></ul><p style="font-size:.85rem;font-weight:700">Source: <a href="https://bayan.alwa7i.com" target="_blank" rel="noopener">Bayan Islamic Encyclopedia</a> — title par tap karke poora mazmoon wahi padhein.</p></div>
+<div class="tcard"><h3>🗓️ Aane Wali Chhuttiyan (Bahar Wale)</h3><p style="font-weight:700">London, Toronto, Sydney walon ke liye — Eid/Ramadan plan mein kaam aayengi.</p><select id="hol-country" style="width:100%;padding:12px;border-radius:999px;font-weight:800;margin:8px 0"><option value="GB">🇬🇧 UK</option><option value="US">🇺🇸 USA</option><option value="CA">🇨🇦 Canada</option><option value="AU">🇦🇺 Australia</option></select><ul id="hol-list" style="line-height:2;font-weight:700;padding-left:18px"><li>Load ho rahi hain…</li></ul><p style="font-size:.85rem;font-weight:700">Source: <a href="https://date.nager.at" target="_blank" rel="noopener">Nager.Date</a> public holidays. India ki chhuttiyan is API mein nahi hain.</p></div>
+</div>
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+function getJSON(u){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},9000):null;return fetch(u,c?{signal:c.signal}:undefined).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+var now=new Date();var seed=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+// QuranEnc daily ayat (curated famous ayahs, Urdu Junagarhi + footnote)
+var refs=[[2,255],[94,6],[65,3],[2,152],[13,28],[40,60],[2,286],[14,7],[55,13],[3,139],[2,45],[93,5],[65,7],[29,69],[8,46],[49,13],[2,153],[3,160],[9,51],[112,1]];
+var ref=refs[seed%refs.length];
+getJSON('https://quranenc.com/api/v1/translation/aya/urdu_junagarhi/'+ref[0]+'/'+ref[1]).then(function(j){
+ var d=j.result;if(!d)throw 0;
+ el('qe-ayat').textContent=d.arabic_text;el('qe-ur').textContent=d.translation;
+ var fn=(d.footnotes||'').replace(/\s+/g,' ').slice(0,350);
+ el('qe-note').textContent=fn?fn+'…':'';
+ el('qe-ref').textContent='Surah '+ref[0]+', Ayat '+ref[1];
+}).catch(function(){el('qe-ayat').textContent='إِنَّ مَعَ الْعُسْرِ يُسْرًا';el('qe-ur').textContent='بے شک مشکل کے ساتھ آسانی ہے۔';el('qe-ref').textContent='Surah Ash-Sharh (94:6)';});
+// Bayan latest articles (titles + links only)
+getJSON('https://bayan.alwa7i.com/api/articles').then(function(j){
+ var items=(j.items||[]).slice(0,5);if(!items.length)throw 0;
+ el('bayan-list').innerHTML='';
+ items.forEach(function(a){
+  var li=document.createElement('li');var link=document.createElement('a');
+  link.href='https://bayan.alwa7i.com/articles/'+a.slug;link.target='_blank';link.rel='noopener';
+  link.textContent=(a.titleEn||a.title||a.slug);
+  li.appendChild(link);el('bayan-list').appendChild(li);
+ });
+}).catch(function(){el('bayan-list').innerHTML='<li><a href="https://bayan.alwa7i.com" target="_blank" rel="noopener">Bayan par Islamic mazameen padhein</a></li>';});
+// Nager.Date upcoming public holidays
+function holidays(cc){
+ el('hol-list').innerHTML='<li>Load ho rahi hain…</li>';
+ var yr=now.getFullYear();
+ Promise.all([getJSON('https://date.nager.at/api/v3/PublicHolidays/'+yr+'/'+cc).catch(function(){return[];}),getJSON('https://date.nager.at/api/v3/PublicHolidays/'+(yr+1)+'/'+cc).catch(function(){return[];})]).then(function(all){
+  var today=now.toISOString().slice(0,10);
+  var list=all[0].concat(all[1]).filter(function(h){return h.date>=today;}).slice(0,6);
+  if(!list.length)throw 0;
+  el('hol-list').innerHTML='';
+  list.forEach(function(h){
+   var li=document.createElement('li');
+   li.textContent=new Date(h.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' — '+h.name;
+   el('hol-list').appendChild(li);
+  });
+ }).catch(function(){el('hol-list').innerHTML='<li>Abhi load nahi hui, baad mein try karein.</li>';});
+}
+holidays('GB');
+el('hol-country').addEventListener('change',function(){holidays(this.value);});
+})();
+</script>
+
 <h2 class="sec">🤲 Roz Ki Dua</h2>
 <div class="panel" style="padding:30px"><p class="dua">اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ</p>
 <p style="text-align:center;font-weight:700">“Allahumma inni laka sumtu, wa bika aamantu, wa alaika tawakkaltu, wa ala rizqika aftartu.”<br>Aye Allah, maine Tere liye roza rakha, Tujh par imaan laya, Tujh par bharosa kiya aur Tere diye rizq se iftar kiya.</p></div>

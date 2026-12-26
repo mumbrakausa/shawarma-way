@@ -492,6 +492,70 @@ h2.sec{color:#1c1206!important}
 <li><b>Garam masala, biryani masala</b> — Shan/National brands Gulf mein, East End/Rajah UK mein, MDH/Deep USA-Canada mein.</li>
 <li><b>Dahi</b> ke liye Greek yogurt, <b>malai/cream</b> ke liye double cream ya whipping cream.</li></ul>
 <p>Ramadan aur Eid par <a href="/recipe-haleem.html">Haleem</a>, <a href="/recipe-chicken-biryani.html">Chicken Biryani</a> aur <a href="/recipe-kheer.html">Kheer</a> sabse zyada banti hain. Diwali par <a href="/recipe-gulab-jamun.html">Gulab Jamun</a> aur <a href="/recipe-samosa.html">Samosa</a> try karo.</p></section>
+
+<section class="panel" id="api-tools"><h2>💡 Nayi Recipe Ideas + Kitchen Tools</h2>
+<p style="font-weight:700">Upar hamari apni 55 recipes hain. Neeche bahar ki free APIs se sirf <b>idea</b> lo — kisi ki recipe copy nahi ki gayi hai.</p>
+<h3>🍽️ Dish Idea Search (TheMealDB)</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="meal-q" type="search" placeholder="Dish ka naam likho — biryani, pasta, curry..." style="flex:1;min-width:220px;padding:13px 18px;border-radius:999px;border:2px solid #ffb84d;font-weight:700"><button id="meal-btn" style="padding:13px 22px;border-radius:999px;border:0;background:#ff8c1a;color:#fff;font-weight:900;cursor:pointer">Search</button></div>
+<div id="meal-out" style="margin-top:14px;font-weight:700">Naam likh kar search karo, dish ke ideas photo ke saath aayenge.</div>
+<h3 style="margin-top:26px">🥭 Fruit Nutrition (Fruityvice)</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="fruit-q" type="search" placeholder="Fruit ka naam — mango, banana, apple..." style="flex:1;min-width:220px;padding:13px 18px;border-radius:999px;border:2px solid #ffb84d;font-weight:700"><button id="fruit-btn" style="padding:13px 22px;border-radius:999px;border:0;background:#ff8c1a;color:#fff;font-weight:900;cursor:pointer">Dekho</button></div>
+<div id="fruit-out" style="margin-top:14px;font-weight:700">Iftar ke fruits ki calories aur sugar yahan check karo.</div>
+<h3 style="margin-top:26px">⚖️ Cup to Gram Converter (ExactCup)</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="cup-ing" style="flex:1;min-width:200px;padding:13px;border-radius:999px;font-weight:800"><option>Load ho raha hai…</option></select><input id="cup-n" type="number" min="0" step="0.25" value="1" style="width:90px;padding:13px;border-radius:999px;border:2px solid #ffb84d;font-weight:800"> cup = <b id="cup-out">— gram</b></div>
+<p style="font-size:.85rem;font-weight:700;margin-top:10px">Sources: <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a> · <a href="https://www.fruityvice.com" target="_blank" rel="noopener">Fruityvice</a> · <a href="https://exactcup.github.io/" target="_blank" rel="noopener">Ingredient density data by ExactCup</a></p>
+</section>
+<script>
+(function(){
+function el(id){return document.getElementById(id);}
+function getJSON(u){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},9000):null;return fetch(u,c?{signal:c.signal}:undefined).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+// TheMealDB idea search: name/photo/area/category + ingredient names only, no instructions copied
+function mealSearch(){
+ var q=el('meal-q').value.trim();if(!q)return;
+ el('meal-out').textContent='Dhoondh raha hoon…';
+ getJSON('https://www.themealdb.com/api/json/v1/1/search.php?s='+encodeURIComponent(q)).then(function(j){
+  var meals=(j.meals||[]).slice(0,6);
+  if(!meals.length){el('meal-out').textContent='Kuch nahi mila, dusra naam try karo.';return;}
+  el('meal-out').innerHTML=meals.map(function(m){
+   var ings=[];for(var i=1;i<=20;i++){if(m['strIngredient'+i])ings.push(m['strIngredient'+i]);}
+   return '<div style="display:flex;gap:14px;align-items:center;margin:12px 0;text-align:left"><img src="'+esc(m.strMealThumb)+'" alt="'+esc(m.strMeal)+'" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:16px"><div><b>'+esc(m.strMeal)+'</b><br><small>'+esc(m.strArea||'')+' · '+esc(m.strCategory||'')+'</small><br><small>Samaan: '+esc(ings.slice(0,8).join(', '))+'</small></div></div>';
+  }).join('')+'<p><small>Ye sirf idea hai. Hamari apni recipes upar search karo.</small></p>';
+ }).catch(function(){el('meal-out').textContent='Abhi load nahi hua, baad mein try karo.';});
+}
+el('meal-btn').addEventListener('click',mealSearch);
+el('meal-q').addEventListener('keydown',function(e){if(e.key==='Enter')mealSearch();});
+// Fruityvice nutrition
+function fruitSearch(){
+ var q=el('fruit-q').value.trim().toLowerCase();if(!q)return;
+ el('fruit-out').textContent='Dhoondh raha hoon…';
+ getJSON('https://www.fruityvice.com/api/fruit/'+encodeURIComponent(q)).then(function(f){
+  var n=f.nutritions||{};
+  el('fruit-out').innerHTML='<b>'+esc(f.name)+'</b> (100g mein): '+esc(n.calories)+' kcal · Sugar '+esc(n.sugar)+'g · Carbs '+esc(n.carbohydrates)+'g · Protein '+esc(n.protein)+'g · Fat '+esc(n.fat)+'g';
+ }).catch(function(){el('fruit-out').textContent='Ye fruit nahi mila, English naam try karo (mango, banana, apple).';});
+}
+el('fruit-btn').addEventListener('click',fruitSearch);
+el('fruit-q').addEventListener('keydown',function(e){if(e.key==='Enter')fruitSearch();});
+// ExactCup cup->gram
+var cupData={};
+function cupCalc(){
+ var sel=el('cup-ing');var g=cupData[sel.value];var n=parseFloat(el('cup-n').value)||0;
+ el('cup-out').textContent=g?Math.round(g*n)+' gram':'— gram';
+}
+getJSON('https://exactcup.github.io/api/v1/ingredients.json').then(function(j){
+ var list=j.ingredients||[];if(!list.length)throw 0;
+ el('cup-ing').innerHTML='';
+ list.forEach(function(it){
+  cupData[it.slug]=it.grams_per_us_cup;
+  var o=document.createElement('option');o.value=it.slug;o.textContent=it.name;el('cup-ing').appendChild(o);
+ });
+ cupCalc();
+}).catch(function(){el('cup-ing').innerHTML='<option value="">Abhi load nahi hua</option>';});
+el('cup-ing').addEventListener('change',cupCalc);
+el('cup-n').addEventListener('input',cupCalc);
+})();
+</script>
+
 <section class="panel"><h2>❓ Frequently Asked Questions</h2><h3>Where can I find easy Indian recipes for beginners?</h3><p>Shawarma Way Recipes has 55 step-by-step Indian recipes — biryani, curries, dal, roti, street food and sweets — with cup and gram measurements, perfect for beginners in India and abroad.</p><h3>Can I make Indian food in Dubai, London or Toronto without Indian ingredients?</h3><p>Yes. Every recipe lists ingredient substitutes available in Gulf, UK, USA, Canada and Australia supermarkets, like alternatives for kasuri methi, paneer and curry leaves.</p><h3>What are the best Ramadan and Eid recipes?</h3><p>Haleem, chicken biryani, chicken 65, samosa, pakora and kheer are our most loved Ramadan and Eid recipes, with full step-by-step methods.</p><h3>How do I search recipes by category?</h3><p>Use the search box or category pills on this page — Mughlai, Biryani, Chicken, Veg Sabzi, Dal, Roti &amp; Paratha, Chinese, Street Food, Sweets, Ramadan Special and Shawarma.</p></section>
 <section class="panel" style="text-align:center"><h2>📲 Share These Recipes</h2><p>Jo recipe pasand aaye, WhatsApp par family group mein share karo.</p>
 <div class="share" style="justify-content:center"><a href="https://wa.me/?text=Indian Recipes - Shawarma Way https://shawarmaway.in/recipe.html" target="_blank" rel="noopener">WhatsApp par Share Karo</a></div></section>
