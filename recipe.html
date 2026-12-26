@@ -656,6 +656,44 @@ el('cup-n').addEventListener('input',cupCalc);
 </tbody></table></div>
 <p class="note">Bahar (UK/USA/Canada) mein cup aur tablespoon hi chalta hai, isliye hamari recipes mein cup ke saath gram bhi diya hai.</p></div>
 </section>
+
+<!-- sw-apis-v2 -->
+<section class="swfill" id="sw-more-apis">
+<h2>🧰 Aur Kitchen APIs — Nutrition, Storage, Halal Search</h2>
+<p class="sub">Free APIs se live jaankari. Sharab/pork wali cheezein filter ki gayi hain.</p>
+<div class="grid2">
+<div class="box"><h3>🍗 IndiaRestros — Thane Mein Shawarma Prices</h3><ul id="api-indiarestros" style="line-height:2"><li>Load ho raha hai…</li></ul><p class="note">Source: <a href="https://indiarestros.com" target="_blank" rel="noopener">IndiaRestros</a> — prices badal sakte hain, confirm kar lein. Hamara shawarma in sab se sasta hai 😉</p></div>
+<div class="box"><h3>🥗 FiberUp — Daal-Chawal Mein Fiber</h3><ul id="api-fiberup" style="line-height:2"><li>Load ho raha hai…</li></ul><p class="note">Source: <a href="https://fiberup.app" target="_blank" rel="noopener">FiberUp</a></p></div>
+<div class="box"><h3>🧊 ShelfDays — Khana Kitne Din Rakhein</h3><ul id="api-shelfdays" style="line-height:2"><li>Load ho raha hai…</li></ul><p class="note">Source: ShelfDays — fridge/freezer storage guide.</p></div>
+<div class="box"><h3>🏷️ Open Food Facts — Packaged Khana Check</h3><ul id="api-off" style="line-height:2"><li>Load ho raha hai…</li></ul><p class="note">Source: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> — halal label packet par khud confirm karein.</p></div>
+<div class="box"><h3>🍽️ Racion — Naye Dish Ideas</h3><ul id="api-racion" style="line-height:2"><li>Load ho rahe hain…</li></ul><p class="note">Sirf idea ke liye, recipe copy nahi. Source: <a href="https://racion.app" target="_blank" rel="noopener">Racion</a></p></div>
+<div class="box"><h3>☕ Coffee Photo</h3><p><img src="https://coffee.alexflipnote.dev/random" alt="Coffee" style="width:100%;border-radius:14px" loading="lazy"></p><p class="note">Har refresh par nayi coffee photo. Source: alexflipnote.dev</p></div>
+</div>
+</section>
+<script>
+(function(){function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fill(id,items,fallback){var el=document.getElementById(id);if(!el)return;el.innerHTML=items&&items.length?items.map(function(x){return '<li>'+x+'</li>'}).join(''):'<li>'+fallback+'</li>';}
+var bad=/pork|bacon|ham\b|wine|beer|alcohol|whisky|vodka/i;
+fetch('https://indiarestros.com/api/v1/dishes?q=shawarma&city=thane').then(r=>r.json()).then(d=>{
+ fill('api-indiarestros',(d.results||[]).filter(x=>!bad.test(x.name)).slice(0,6).map(x=>esc(x.name)+' — ₹'+esc(x.price)+' ('+esc(x.r_name)+')'),'Prices load nahi hue.');
+}).catch(()=>fill('api-indiarestros',null,'Prices load nahi hue.'));
+fetch('https://fiberup.app/api/v1/foods.json').then(r=>r.json()).then(d=>{
+ var list=Array.isArray(d)?d:(d.foods||d.data||[]);
+ fill('api-fiberup',list.slice(0,6).map(f=>esc(f.name||f.food||f.slug)+' — fiber '+(f.fiber_g_per_100g||f.fiber||'?')+'g/100g'),'Fiber data load nahi hua.');
+}).catch(()=>fill('api-fiberup',null,'Fiber data load nahi hua.'));
+fetch('https://shelfdays.nuttakul-sv.workers.dev/v1/foods?q=chicken').then(r=>r.json()).then(d=>{
+ var list=Array.isArray(d)?d:(d.foods||d.results||d.data||[]);
+ fill('api-shelfdays',list.slice(0,6).map(f=>esc(f.name||f.food||JSON.stringify(f).slice(0,80))),'Storage data load nahi hua.');
+}).catch(()=>fill('api-shelfdays',null,'Storage data load nahi hua.'));
+fetch('https://world.openfoodfacts.org/cgi/search.pl?search_terms=dates+khajoor&json=1&page_size=6&fields=product_name,brands').then(r=>r.json()).then(d=>{
+ fill('api-off',(d.products||[]).filter(p=>p.product_name).map(p=>esc(p.product_name)+(p.brands?' — '+esc(p.brands):'')),'Products load nahi hue.');
+}).catch(()=>fill('api-off',null,'Products load nahi hue.'));
+fetch('https://racion.app/api/recipes?q=chicken&lang=en&limit=8').then(r=>r.json()).then(d=>{
+ var list=Array.isArray(d)?d:(d.recipes||d.results||d.data||[]);
+ fill('api-racion',list.filter(x=>!bad.test(JSON.stringify(x))).slice(0,6).map(x=>esc(x.title||x.name||'Dish')),'Ideas load nahi hue.');
+}).catch(()=>fill('api-racion',null,'Ideas load nahi hue.'));
+})();
+</script>
 <footer>Recipe illustrations are created by Shawarma Way.<br>© Shawarma Way, MM Valley, Mumbra · <a href="/recipe.html">Recipes</a> · <a href="/">Home</a> · <a href="/offers.html">Offers</a><div style="text-align:center;padding:14px"><a href="/privacy.html">Privacy Policy</a></div></footer>
 <script>
 (function(){var cur='All';var q=document.getElementById('q');

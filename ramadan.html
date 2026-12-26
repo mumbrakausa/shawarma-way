@@ -532,6 +532,46 @@ navigator.geolocation.getCurrentPosition(function(p){setQ(p.coords.latitude,p.co
 function(){qt.textContent='Location allow nahi hui — Mumbra wala direction dikh raha hai.';});};
 })();
 </script>
+
+<!-- sw-apis-v2 -->
+<section class="swfill" id="sw-more-apis">
+<h2>📚 Aur Islamic APIs — Kitabein, Calendar, Countdown</h2>
+<p class="sub">Neeche aur free APIs se live data aa raha hai. Koi API band ho to uska link dikhega, page nahi tootega.</p>
+<div class="grid2">
+<div class="box"><h3>📖 IslamHouse — Urdu Kitabein</h3><ul id="api-islamhouse" style="line-height:2"><li>Load ho rahi hain…</li></ul><p class="note">Source: <a href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a></p></div>
+<div class="box"><h3>📚 Open Library — Ramadan Kitabein</h3><ul id="api-openlibrary" style="line-height:2"><li>Load ho rahi hain…</li></ul><p class="note">Source: <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></p></div>
+<div class="box"><h3>🕌 SalahTable — Mumbai 7 Din Namaz</h3><ul id="api-salahtable" style="line-height:2"><li>Load ho raha hai…</li></ul><p class="note">Karachi method, Hanafi Asr. Source: <a href="https://salahtable.com" target="_blank" rel="noopener">SalahTable</a> — masjid se confirm karein.</p></div>
+<div class="box"><h3>🇮🇳 India Chhuttiyan 2027</h3><ul id="api-holidays-in" style="line-height:2"><li>Load ho rahi hain…</li></ul><p class="note">Source: <a href="https://holidayexplore.com/in/" target="_blank" rel="noopener">HolidayExplore</a> (CC BY 4.0). Eid dates tentative, chaand par depend.</p></div>
+<div class="box"><h3>🌍 Duniya Ki Chhuttiyan (caldays)</h3><ul id="api-caldays" style="line-height:2"><li>Load ho rahi hain…</li></ul><p class="note">Source: <a href="https://caldays.com" target="_blank" rel="noopener">caldays</a></p></div>
+<div class="box"><h3>🔎 Quran Search Aur Islamic Content</h3>
+<p><a href="https://openquran.app" target="_blank" rel="noopener">OpenQuran</a> — sawal likho, Quran se ayat ka reference milega.</p>
+<p><a href="https://www.byenah.com" target="_blank" rel="noopener">Bayan Al-Islam</a> — 120+ zubaanon mein Islam ki maloomat.</p>
+<p><a href="https://content.mofeed.org" target="_blank" rel="noopener">Al Montaka</a> — Islamic research content, Hindi/English mein.</p>
+<p class="note">Ye teenon browser se direct data nahi dete (CORS band hai), isliye link diye hain.</p></div>
+</div>
+</section>
+<script>
+(function(){function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fill(id,items,fallback){var el=document.getElementById(id);if(!el)return;el.innerHTML=items&&items.length?items.map(function(x){return '<li>'+x+'</li>'}).join(''):'<li>'+fallback+'</li>';}
+fetch('https://api3.islamhouse.com/v3/paV29H2gm56kvLPy/main/books/ur/ur/1/6/json').then(r=>r.json()).then(d=>{
+ fill('api-islamhouse',(d.data||[]).map(b=>{var a=(b.attachments||[])[0];return a&&a.url?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(b.title)+'</a> (PDF)':esc(b.title)}),'Kitabein load nahi huin — IslamHouse.com par dekhein.');
+}).catch(()=>fill('api-islamhouse',null,'Kitabein load nahi huin — IslamHouse.com par dekhein.'));
+fetch('https://openlibrary.org/search.json?q=ramadan&limit=6&fields=title,author_name').then(r=>r.json()).then(d=>{
+ fill('api-openlibrary',(d.docs||[]).map(b=>esc(b.title)+(b.author_name?' — '+esc(b.author_name[0]):'')),'List load nahi hui.');
+}).catch(()=>fill('api-openlibrary',null,'List load nahi hui.'));
+fetch('https://salahtable.com/api/times/india/mumbai?method=karachi&school=hanafi').then(r=>r.json()).then(d=>{
+ fill('api-salahtable',(d.week||[]).slice(0,7).map(w=>esc(w.date)+' — Fajr '+esc(w.fajr)+' · Maghrib/Iftar '+esc(w.maghrib)+' · Isha '+esc(w.isha)),'Times load nahi hue.');
+}).catch(()=>fill('api-salahtable',null,'Times load nahi hue.'));
+fetch('https://holidayexplore.com/api/v1/holidays?country=IN&year=2027').then(r=>r.json()).then(d=>{
+ var today=new Date().toISOString().slice(0,10);
+ fill('api-holidays-in',(d.holidays||[]).filter(h=>h.date>=today).slice(0,8).map(h=>esc(h.date)+' — '+esc(h.name)),'Chhuttiyan load nahi huin.');
+}).catch(()=>fill('api-holidays-in',null,'Chhuttiyan load nahi huin.'));
+fetch('https://caldays.com/api/holidays/ae').then(r=>r.json()).then(d=>{
+ var list=Array.isArray(d)?d:(d.holidays||d.data||[]);
+ fill('api-caldays',list.slice(0,6).map(h=>esc(h.date||h.start||'')+' — '+esc(h.name||h.title||'')),'UAE chhuttiyan load nahi huin — caldays.com par dekhein.');
+}).catch(()=>fill('api-caldays',null,'UAE chhuttiyan load nahi huin — caldays.com par dekhein.'));
+})();
+</script>
 <footer><div class="wrap" style="padding:34px 16px;text-align:center"><b style="font-family:Anton,sans-serif;font-size:26px;text-transform:uppercase">Shawarma Way</b><p><a href="/">Home</a> · <a href="/recipe.html">Recipes</a> · <a href="/ramadan.html">Ramadan</a> · <a href="/offers.html">Offers</a> · <a href="/privacy.html">Privacy Policy</a></p><p>Timings approximate hain, local masjid se confirm karein.</p></div></footer>
 <nav class="tabbar" aria-label="Mobile"><a href="/">🏠 Home</a><a href="/#fullmenu">🌯 Menu</a><a href="/recipe.html">🍛 Recipes</a><a class="on" href="/ramadan.html">🌙 Ramadan</a><a href="/offers.html">🎁 Offers</a></nav>
 <script>
