@@ -631,6 +631,285 @@ fetch('https://caldays.com/api/holidays/ae').then(r=>r.json()).then(d=>{
 }).catch(()=>fill('api-caldays',null,'UAE chhuttiyan load nahi huin — caldays.com par dekhein.'));
 })();
 </script>
+<!-- sw-islamic-companion-tabs : Ayaz 27 Dec 2026 -->
+<style id="sw-tabs-css">
+.swtabs{max-width:1180px;margin:44px auto 0;padding:0 16px}
+.swtabs .tabnav{position:sticky;top:86px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:rgba(4,42,30,.94);border:1px solid rgba(201,162,39,.65);border-radius:26px;box-shadow:0 22px 48px rgba(4,42,30,.38);backdrop-filter:blur(10px)}
+.swtabs .tabnav a{color:#f3e5bb;text-decoration:none;font-weight:900;padding:9px 15px;border-radius:999px;border:1px solid rgba(232,199,102,.35);transition:.25s}
+.swtabs .tabnav a:hover,.swtabs .tabnav a:focus{background:linear-gradient(135deg,#e8c766,#c9a227);color:#231a02;transform:translateY(-2px)}
+.swtabs section{scroll-margin-top:170px;margin-top:46px}
+.swtabs h2{color:#04392a;font-size:clamp(28px,5vw,46px);text-align:center;margin:0 0 8px}
+.swtabs h2:after{content:"";display:block;width:130px;height:3px;margin:12px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.swtabs .sub{text-align:center;color:#5a4a2f;font-weight:700;max-width:820px;margin:0 auto 20px;line-height:1.7}
+.swtabs .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.swtabs .card{background:linear-gradient(165deg,#fffdf6,#fdf6e3);border:1px solid rgba(201,162,39,.48);border-top:4px solid #c9a227;border-radius:24px;padding:22px;box-shadow:0 20px 44px rgba(4,42,30,.15);transition:transform .35s,box-shadow .35s;line-height:1.75}
+.swtabs .card:hover{transform:translateY(-5px);box-shadow:0 30px 58px rgba(4,42,30,.23)}
+.swtabs .card h3{color:#04392a;margin-top:0}
+.swtabs .ar{font-family:'Amiri',serif;font-size:1.45rem;line-height:2.15;text-align:right}
+.swtabs .ur{font-family:'Amiri',serif;font-size:1.12rem;line-height:2;text-align:right;font-weight:700}
+.swtabs select,.swtabs input{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid rgba(201,162,39,.65);background:#fffdf6;font-weight:800;margin:6px 0 12px;box-sizing:border-box}
+.swtabs label{font-weight:900;color:#04392a}
+.swtabs button{background:linear-gradient(135deg,#0a5c42,#04392a);color:#fff8e7;border:1px solid rgba(232,199,102,.75);border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer;box-shadow:0 12px 26px rgba(4,57,42,.3);transition:.2s}
+.swtabs button:hover{transform:translateY(-2px)}
+.swtabs button.gold{background:linear-gradient(135deg,#e8c766,#c9a227);color:#231a02}
+.swtabs details{background:#fffdf6;border:1px solid rgba(201,162,39,.5);border-radius:18px;padding:16px 18px;margin:12px 0;line-height:1.75}
+.swtabs summary{font-weight:900;color:#04392a;cursor:pointer}
+.swtabs table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px;background:#fffdf6}
+.swtabs th{background:#04392a;color:#f3e5bb;padding:12px;text-align:left}
+.swtabs td{padding:12px;border-top:1px solid rgba(201,162,39,.3);line-height:1.6;vertical-align:top}
+.swtabs .ayah{border-bottom:1px dashed rgba(201,162,39,.55);padding:16px 4px}
+.swtabs .ayah:last-child{border-bottom:0}
+.swtabs .badge{display:inline-block;background:#04392a;color:#e8c766;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:900}
+.swtabs .note{color:#6a573d;font-weight:700;line-height:1.7}
+.swtabs .tj-madd{color:#0a5c42;font-weight:700}.swtabs .tj-ghunnah{color:#b45309;font-weight:700}.swtabs .tj-qalqalah{color:#7c2d12;font-weight:700}
+.swtabs .stars{font-size:1.7rem;letter-spacing:4px;color:#c9a227}
+.swtabs .mission{display:flex;gap:10px;align-items:flex-start;background:#fffdf6;border:1px solid rgba(201,162,39,.45);border-radius:16px;padding:14px;margin:10px 0;font-weight:700;line-height:1.6}
+.swtabs .mission input{width:auto;margin-top:5px;transform:scale(1.35)}
+.swtabs .rv2{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.swtabs .rv2.in{opacity:1;transform:none}
+@media(max-width:760px){.swtabs .tabnav{top:8px;border-radius:20px}.swtabs .tabnav a{padding:8px 11px;font-size:.86rem}.swtabs section{scroll-margin-top:150px}.swtabs table{display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.swtabs .rv2{opacity:1;transform:none;transition:none}}
+</style>
+<div class="swtabs" id="islamic-companion">
+<nav class="tabnav" aria-label="Islamic Companion sections">
+<a href="#live-prayer">☀️ Today</a><a href="#tab-mushaf">📖 Mushaf</a><a href="#tab-hifz">🎧 Hifz</a><a href="#tab-zakat-studio">🧮 Zakat</a><a href="#tab-fiqh">⚖️ Fiqh</a><a href="#tab-history">🏛️ History</a><a href="#sw-fill-ramadan">🌙 Ramadan</a><a href="#tab-students">🎓 Students</a><a href="#tab-kids">🧒 Kids</a><a href="#tab-professionals">💼 Professionals</a>
+</nav>
+
+<section id="tab-mushaf">
+<h2>📖 Living Mushaf — Surah Reader</h2>
+<p class="sub">Chhoti surahen poori padhein — Arabic Uthmani, English aur Urdu tarjuma saath saath. Data AlQuran.cloud se live aata hai.</p>
+<div class="card">
+<label for="sw-surah">Surah chunein</label>
+<select id="sw-surah">
+<option value="1">1 · Al-Fatiha — الفاتحة</option>
+<option value="36">36 · Ya-Sin — يس</option>
+<option value="67">67 · Al-Mulk — الملك</option>
+<option value="78">78 · An-Naba — النبأ</option>
+<option value="93">93 · Ad-Duha — الضحى</option>
+<option value="94">94 · Ash-Sharh — الشرح</option>
+<option value="97">97 · Al-Qadr — القدر</option>
+<option value="103">103 · Al-Asr — العصر</option>
+<option value="105">105 · Al-Fil — الفيل</option>
+<option value="106">106 · Quraysh — قريش</option>
+<option value="107">107 · Al-Ma'un — الماعون</option>
+<option value="108">108 · Al-Kawthar — الكوثر</option>
+<option value="109">109 · Al-Kafirun — الكافرون</option>
+<option value="110">110 · An-Nasr — النصر</option>
+<option value="111">111 · Al-Masad — المسد</option>
+<option value="112" selected>112 · Al-Ikhlaas — الإخلاص</option>
+<option value="113">113 · Al-Falaq — الفلق</option>
+<option value="114">114 · An-Nas — الناس</option>
+</select>
+<p><button type="button" id="sw-surah-load">📖 Surah Kholo</button> <span class="badge">Arabic · English · Urdu</span></p>
+<div id="sw-surah-out"><p class="note">Surah load ho rahi hai…</p></div>
+<p class="note">Source: <a href="https://alquran.cloud" target="_blank" rel="noopener">AlQuran.cloud</a> — Uthmani text, Saheeh International English, Fateh Muhammad Jalandhry Urdu.</p>
+</div>
+</section>
+
+<section id="tab-hifz">
+<h2>🎧 Hifz &amp; Tajweed Coach</h2>
+<p class="sub">Yaad karne ka asaan tareeqa: suno, dekho, chhupao, dohrao. Neeche tajweed ke rang aur 7 din ka revision plan hai.</p>
+<div class="grid">
+<div class="card"><h3>🌈 Tajweed Ke Rang</h3>
+<p class="ar" dir="rtl" lang="ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ</p>
+<p><span class="tj-madd">■ Madd</span> — lambi awaaz ko kheench kar padhein (2 harkat).<br>
+<span class="tj-ghunnah">■ Ghunnah</span> — Noon/Meem par naak se goonj, 2 harkat.<br>
+<span class="tj-qalqalah">■ Qalqalah</span> — Qaf, Ta, Ba, Jeem, Dal par halki goonj wali awaaz.</p>
+<p class="note">Ye sirf pehchan ke liye hai — sahi talafuz ustad/qari se sun kar seekhein.</p></div>
+<div class="card"><h3>🫣 Chhupa Kar Yaad Karo</h3>
+<p class="ar" dir="rtl" lang="ar" id="sw-hifz-ayah">إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا</p>
+<p id="sw-hifz-meaning">Beshak mushkil ke saath aasani hai. (94:6)</p>
+<p><button type="button" id="sw-hifz-toggle">🫣 Ayat Chhupao</button></p>
+<p class="note">Pehle 5 baar dekho, fir chhupa kar bina dekhe bolo. Galti ho to dobara dekho.</p></div>
+<div class="card"><h3>⭐ Aaj Ki Rating</h3>
+<p>Jo surah yaad ki, khud ko rating do:</p>
+<p class="stars" id="sw-hifz-stars" aria-label="Hifz rating">☆☆☆☆☆</p>
+<p><button type="button" class="gold" data-rate="3">Theek thaak</button> <button type="button" data-rate="5">Pakka yaad</button></p>
+<p class="note" id="sw-hifz-rate-note">Kamzor ayat kal subah sabse pehle dohrana hai.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>🗓️ 7 Din Revision Schedule</h3>
+<table><tr><th>Din</th><th>Naya Sabaq</th><th>Purana Dohrao</th></tr>
+<tr><td>Day 1</td><td>5 nayi ayat</td><td>—</td></tr>
+<tr><td>Day 2</td><td>5 nayi ayat</td><td>Day 1 wali</td></tr>
+<tr><td>Day 3</td><td>5 nayi ayat</td><td>Day 1–2</td></tr>
+<tr><td>Day 4</td><td>5 nayi ayat</td><td>Day 2–3</td></tr>
+<tr><td>Day 5</td><td>5 nayi ayat</td><td>Poora hafta</td></tr>
+<tr><td>Day 6</td><td>Naya nahi</td><td>Kamzor ayat khaas</td></tr>
+<tr><td>Day 7</td><td>Naya nahi</td><td>Namaz mein padh kar test</td></tr></table></div>
+</section>
+
+<section id="tab-zakat-studio">
+<h2>🧮 Zakat Studio — Bada Hisaab</h2>
+<p class="sub">Cash, sona, chaandi ke saath shares, mutual funds, crypto aur business inventory bhi jodein. Upar wala simple calculator bhi waisa hi hai.</p>
+<div class="card">
+<div class="grid">
+<div><label>Cash / Bank (₹)</label><input id="zs-cash" type="number" min="0" placeholder="0"></div>
+<div><label>Sona ki value (₹)</label><input id="zs-gold" type="number" min="0" placeholder="0"></div>
+<div><label>Chaandi ki value (₹)</label><input id="zs-silver" type="number" min="0" placeholder="0"></div>
+<div><label>Shares / Mutual Funds (₹)</label><input id="zs-shares" type="number" min="0" placeholder="0"></div>
+<div><label>Crypto (₹)</label><input id="zs-crypto" type="number" min="0" placeholder="0"></div>
+<div><label>Business inventory / maal (₹)</label><input id="zs-stock" type="number" min="0" placeholder="0"></div>
+<div><label>Udhar jo milna hai (₹)</label><input id="zs-owed" type="number" min="0" placeholder="0"></div>
+<div><label>Qarz jo dena hai (₹)</label><input id="zs-debt" type="number" min="0" placeholder="0"></div>
+</div>
+<div class="zout"><span style="font-weight:900;letter-spacing:.18em">KUL MAAL · ZAKAT 2.5%</span><b id="zs-out">₹0</b><small id="zs-total">Kul zakat-wala maal: ₹0</small></div>
+<p class="note">Nisab: sona 87.48 gram ya chaandi 612.36 gram ki value. Maal par ek Hijri saal guzarna shart hai. Shares/crypto par madhab ke hisaab se farq ho sakta hai — final hisaab qualified aalim se confirm karein.</p>
+</div>
+</section>
+
+<section id="tab-fiqh">
+<h2>⚖️ Fiqh Navigator — 4 Madhhab</h2>
+<p class="sub">Aam maslon par chaaron madhhabs ka khulasa. Ye sirf maloomat hai, fatwa nahi — apna masla local qualified scholar se zaroor confirm karein.</p>
+<details><summary>✈️ Safar mein namaz qasr (chhoti) kab hoti hai?</summary>
+<table><tr><th>Madhhab</th><th>Khulasa</th></tr>
+<tr><td>Hanafi</td><td>Karib 77 km (48 mile) ya zyada safar par 4 rakaat wali farz 2 padhna wajib samjha jata hai; 15 din se kam rukne ki niyyat ho.</td></tr>
+<tr><td>Shafi'i</td><td>Karib 81 km par qasr jaiz hai; 4 din se zyada rukne par poori namaz.</td></tr>
+<tr><td>Maliki</td><td>Karib 81 km par qasr sunnat-e-muakkadah; 4 din rukne par poori.</td></tr>
+<tr><td>Hanbali</td><td>Karib 81 km par qasr jaiz; 4 din se zyada rukne par poori namaz.</td></tr></table></details>
+<details><summary>🤲 Witr namaz ka hukum</summary>
+<table><tr><th>Madhhab</th><th>Khulasa</th></tr>
+<tr><td>Hanafi</td><td>Wajib hai, 3 rakaat ek salaam se.</td></tr>
+<tr><td>Shafi'i / Maliki / Hanbali</td><td>Sunnat-e-muakkadah hai; 1, 3, 5… rakaat jaiz hain.</td></tr></table></details>
+<details><summary>🌙 Roza todne wali cheezein</summary>
+<p>Khana-peena aur jima (biwi se talluq) sab madhhabs mein roza todte hain. Injection, inhaler, khoon test jaise naye maslon mein ikhtilaf hai — apne doctor aur aalim dono se poochhein. Bhool kar kha lene se roza nahi tootta, ye hadith se sabit hai (Bukhari 1933).</p></details>
+<details><summary>💰 Zakat kis maal par hai?</summary>
+<p>Sona, chaandi, cash, tijarat ka maal — sab par ittefaq hai. Shares, crypto, salary par tafseel mein farq hai, isliye Zakat Studio ka hisaab aalim ko dikha kar confirm karein.</p></details>
+<p class="note">⚠️ Koi bhi personal ruling lene se pehle qualified local scholar se verify karein.</p>
+</section>
+
+<section id="tab-history">
+<h2>🏛️ Islamic History Atlas</h2>
+<p class="sub">Golden Age se Mughal daur tak — 8 bade daur, ek nazar mein.</p>
+<div class="grid">
+<div class="card"><span class="badge">632–661</span><h3>Khulafa-e-Rashidun</h3><p>Madina se Islam Arabia, Sham, Misr aur Fars tak phaila. Quran ek mushaf mein jama hua, diwan aur sheher bane.</p></div>
+<div class="card"><span class="badge">661–750</span><h3>Umayyad — Damascus</h3><p>Andalus (Spain) se Sindh tak saltanat. Dome of the Rock aur Umayyad Masjid isi daur ki nishaniyan hain.</p></div>
+<div class="card"><span class="badge">750–1258</span><h3>Abbasid — Baghdad</h3><p>Bayt al-Hikmah mein Greek, Farsi, Sanskrit kitabon ka tarjuma. Algebra (Al-Khwarizmi), optics (Ibn al-Haytham), hospital system.</p></div>
+<div class="card"><span class="badge">756–1492</span><h3>Al-Andalus — Cordoba</h3><p>Europe ka sabse roshan sheher: libraries, street lights, Mezquita. Ibn Rushd aur Az-Zahrawi jaise scholars.</p></div>
+<div class="card"><span class="badge">969–1171</span><h3>Fatimid — Cairo</h3><p>Al-Azhar ki buniyad, Cairo bada ilmi aur tijarati markaz bana.</p></div>
+<div class="card"><span class="badge">1299–1922</span><h3>Ottoman — Istanbul</h3><p>1453 mein Constantinople fatah. Suleiman ke daur mein qanoon, architecture (Sinan) aur teen bar-e-azam tak saltanat.</p></div>
+<div class="card"><span class="badge">1526–1857</span><h3>Mughal — Hindustan</h3><p>Babur se Aurangzeb tak. Taj Mahal, Lal Qila, Badshahi Masjid. Akbar ka daur, Shah Jahan ki architecture mashhoor hai.</p></div>
+<div class="card"><span class="badge">711–1843</span><h3>Sindh aur Deccan</h3><p>Muhammad bin Qasim se Islam Sindh aaya. Deccan sultanaton mein Golconda, Bijapur aur Urdu zaban phali-phooli.</p></div>
+</div>
+</section>
+
+<section id="tab-students">
+<h2>🎓 Students — Grammar, Study, Citation</h2>
+<div class="grid">
+<div class="card"><h3>📚 Arabic Grammar (Nahw &amp; Sarf)</h3>
+<p class="ar" dir="rtl" lang="ar">كَتَبَ الطَّالِبُ الدَّرْسَ</p>
+<p><b>Kataba</b> = Fi'l (verb, likha) · <b>At-Taalibu</b> = Ism, faa'il (likhne wala) · <b>Ad-Darsa</b> = Ism, maf'ool (jis cheez ko likha).</p>
+<p>Teen buniyadi qismein: <b>Ism</b> (naam), <b>Fi'l</b> (kaam), <b>Harf</b> (jodne wala lafz jaise <span lang="ar">فِي</span> mein, <span lang="ar">إِلَى</span> tak).</p></div>
+<div class="card"><h3>⏱️ Salah-Aware Study Timer</h3>
+<p>25 minute padhai, 5 minute break. Namaz ka waqt aaye to timer rok kar pehle namaz.</p>
+<p style="font-size:2.2rem;font-weight:900;color:#04392a" id="sw-study-clock">25:00</p>
+<p><button type="button" id="sw-study-start">▶️ Shuru Karo</button> <button type="button" class="gold" id="sw-study-reset">Reset</button></p>
+<p class="note">Exam ke din: Fajr ke baad revision sabse behtar hota hai, dimaag taaza rehta hai.</p></div>
+<div class="card"><h3>🔖 Citation Desk</h3>
+<p>Assignment mein hawala aise likhein:</p>
+<p><b>Quran:</b> Surah Al-Baqarah, 2:255<br>
+<b>Hadith:</b> Sahih al-Bukhari, Hadith 1<br>
+<b>Kitab:</b> Author, Kitab ka naam, publisher, saal, page.</p>
+<p class="note">Quote bhejne se pehle number check karein — ghalat hawala sabse aam galti hai.</p></div>
+</div>
+</section>
+
+<section id="tab-kids">
+<h2>🧒 Kids — Kahaniyan Aur Mission</h2>
+<div class="grid">
+<div class="card"><h3>🌊 Hazrat Nuh (A.S.) Ki Kashti</h3>
+<p>Hazrat Nuh (A.S.) ne saalon logon ko Allah ki taraf bulaya. Jab toofan aaya, Allah ke hukum se bani kashti mein imaan wale aur janwar sawaar hue aur bach gaye.</p>
+<p><b>Sochho:</b> Sabr se kaam karne ka kya fayda hota hai?</p></div>
+<div class="card"><h3>⭐ Hazrat Yusuf (A.S.) Ka Khwab</h3>
+<p>Bachpan mein Yusuf (A.S.) ne khwab dekha: 11 sitaare, sooraj aur chaand sajda kar rahe hain. Mushkilon ke baad Allah ne unhein Misr ka wazir banaya aur khwab sach hua.</p>
+<p><b>Sochho:</b> Mushkil waqt mein Allah par bharosa kaise rakhein?</p></div>
+<div class="card"><h3>🐋 Hazrat Yunus (A.S.) Aur Machhli</h3>
+<p>Andhere mein machhli ke pait se Yunus (A.S.) ne dua ki: <span lang="ar" dir="rtl">لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ</span> — Allah ne dua qubool ki aur unhein kinare par pahuncha diya.</p>
+<p><b>Sochho:</b> Galti ho jaye to kya karna chahiye?</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>🎯 Aaj Ka Mission — Star Jeeto</h3>
+<label class="mission"><input type="checkbox" class="sw-mission"> Ek Arabic harf likho: <b lang="ar">ب</b> (Ba) — 5 baar saaf saaf.</label>
+<label class="mission"><input type="checkbox" class="sw-mission"> Khana khane se pehle Bismillah bolo aur ammi/abbu ko shukriya kaho.</label>
+<label class="mission"><input type="checkbox" class="sw-mission"> Kisi ek ki madad karo — paani pilao ya cheez utha kar do.</label>
+<p class="stars" id="sw-kid-stars">☆☆☆</p>
+<p class="note">Teeno mission poore = 3 star! Walidain bacchon ke saath baith kar check karein.</p></div>
+<details><summary>❓ Ask Why? — Hum roza kyun rakhte hain?</summary><p>Allah ne hukum diya hai, aur roze se hum gareebon ki bhook samajhte hain aur sabr seekhte hain.</p></details>
+<details><summary>❓ Ask Why? — Qibla Makkah ki taraf kyun hai?</summary><p>Kaaba Allah ka ghar hai. Duniya bhar ke Musalman ek hi taraf munh karke namaz padhte hain, isse ekta banti hai.</p></details>
+</section>
+
+<section id="tab-professionals">
+<h2>💼 Professionals — Kaam Aur Barakah</h2>
+<div class="grid">
+<div class="card"><h3>🗓️ Meeting Planner</h3>
+<label>Kaam shuru (ghanta, 24h)</label><input id="sw-work-start" type="number" min="0" max="23" value="9">
+<label>Kaam khatm (ghanta, 24h)</label><input id="sw-work-end" type="number" min="0" max="23" value="18">
+<p><button type="button" id="sw-plan-btn">Plan Banao</button></p>
+<p id="sw-plan-out" class="note">Zuhr aur Asr ke aas-paas 20 minute ka buffer rakhein, Jumuah ko 12:30–2:30 meeting na rakhein.</p></div>
+<div class="card"><h3>⚖️ Workplace Ethics</h3>
+<p>• Rishwat aur jhooti report hamesha mana hai, chahe boss kahe.<br>
+• Namaz ke liye polite tareeqe se pehle bata dein: “Mujhe din mein 10 minute ka break chahiye hota hai, kaam cover kar dunga.”<br>
+• Company ka samaan/waqt amanat hai.<br>
+• Mushkil masla ho to qualified scholar se poochhein.</p></div>
+<div class="card"><h3>🚀 Ethical Business Launchpad</h3>
+<p>• Daam aur quality mein dhoka (gharar) na ho — jo likha hai wahi mile.<br>
+• Customer ka paisa aur data amanat hai.<br>
+• Wazan/naap poora, delivery waqt par.<br>
+• Zakat aur sadqa business ka hissa banayein, saal ke aakhir ka intezaar na karein.</p></div>
+</div>
+</section>
+</div>
+<script id="sw-tabs-js">
+(function(){
+function esc(s){return String(s||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+// Mushaf reader
+var sel=document.getElementById('sw-surah'),out=document.getElementById('sw-surah-out');
+function loadSurah(){if(!sel||!out)return;out.innerHTML='<p class="note">Load ho rahi hai…</p>';
+fetch('https://api.alquran.cloud/v1/surah/'+sel.value+'/editions/quran-uthmani,en.sahih,ur.jalandhry')
+.then(function(r){return r.json()}).then(function(d){
+var ar=d.data[0],en=d.data[1],ur=d.data[2];
+var html='<h3 style="text-align:center;color:#04392a">'+esc(ar.englishName)+' — '+esc(ar.englishNameTranslation)+' <span class="badge">'+ar.numberOfAyahs+' ayat</span></h3>';
+ar.ayahs.forEach(function(a,i){html+='<div class="ayah"><p class="ar" dir="rtl" lang="ar">'+esc(a.text)+' <span class="badge">'+a.numberInSurah+'</span></p>'
++'<p>'+esc(en.ayahs[i].text)+'</p><p class="ur" dir="rtl" lang="ur">'+esc(ur.ayahs[i].text)+'</p></div>';});
+out.innerHTML=html;
+}).catch(function(){out.innerHTML='<p class="note">Surah load nahi hui — internet check karke dobara try karein.</p>';});}
+if(sel){document.getElementById('sw-surah-load').onclick=loadSurah;sel.onchange=loadSurah;loadSurah();}
+// Hifz hide/show + rating
+var hb=document.getElementById('sw-hifz-toggle'),ha=document.getElementById('sw-hifz-ayah'),hm=document.getElementById('sw-hifz-meaning'),hidden=false;
+if(hb)hb.onclick=function(){hidden=!hidden;ha.style.visibility=hidden?'hidden':'visible';hm.style.visibility=hidden?'hidden':'visible';hb.textContent=hidden?'👀 Ayat Dikhao':'🫣 Ayat Chhupao';};
+document.querySelectorAll('[data-rate]').forEach(function(b){b.onclick=function(){var n=+b.getAttribute('data-rate');
+document.getElementById('sw-hifz-stars').textContent='★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+document.getElementById('sw-hifz-rate-note').textContent=n>=5?'MashaAllah! Kal isey namaz mein padho.':'Theek hai, kal subah pehle isey dohrao.';};});
+// Zakat studio
+var zids=['zs-cash','zs-gold','zs-silver','zs-shares','zs-crypto','zs-stock','zs-owed'];
+function zstudio(){var v=function(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0};
+var total=Math.max(0,zids.reduce(function(s,id){return s+v(id)},0)-v('zs-debt'));
+var o=document.getElementById('zs-out'),t=document.getElementById('zs-total');if(!o)return;
+o.textContent='₹'+Math.round(total*0.025).toLocaleString('en-IN');
+t.textContent='Kul zakat-wala maal: ₹'+Math.round(total).toLocaleString('en-IN')+' · Zakat 2.5%';}
+zids.concat(['zs-debt']).forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',zstudio)});zstudio();
+// Study timer
+var remain=25*60,timer=null,clock=document.getElementById('sw-study-clock');
+function showClock(){if(clock)clock.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');}
+var sb=document.getElementById('sw-study-start');
+if(sb)sb.onclick=function(){if(timer){clearInterval(timer);timer=null;sb.textContent='▶️ Shuru Karo';return;}
+sb.textContent='⏸️ Roko';timer=setInterval(function(){if(remain>0){remain--;showClock();}else{clearInterval(timer);timer=null;sb.textContent='▶️ Shuru Karo';if(navigator.vibrate)navigator.vibrate(200);}},1000);};
+var sr=document.getElementById('sw-study-reset');if(sr)sr.onclick=function(){remain=25*60;showClock();};
+// Kids missions
+var missions=document.querySelectorAll('.sw-mission');
+missions.forEach(function(m){m.onchange=function(){var n=0;missions.forEach(function(x){if(x.checked)n++});
+document.getElementById('sw-kid-stars').textContent='★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);};});
+// Meeting planner
+var pb=document.getElementById('sw-plan-btn');
+if(pb)pb.onclick=function(){var s=+document.getElementById('sw-work-start').value||9,e=+document.getElementById('sw-work-end').value||18;
+document.getElementById('sw-plan-out').textContent='Plan: '+s+':00–'+e+':00 kaam. Deep work subah rakhein, Zuhr par 20 min break, Asr par 15 min break, Jumuah 12:30–2:30 khaali rakhein. Meeting namaz se pehle khatm karne ka buffer rakhein.';};
+// Reveal motion
+var els=document.querySelectorAll('.swtabs section,.swtabs .card');
+if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+els.forEach(function(el){el.classList.add('rv2')});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.06});
+els.forEach(function(el){io.observe(el)});}
+})();
+</script>
+
 <p class="photo-credit">Photos: Kaaba — MohmmadRjab, Madina Green Dome — TheHadiRahim (Wikimedia Commons, CC0)</p><footer><div class="wrap" style="padding:34px 16px;text-align:center"><b style="font-family:Anton,sans-serif;font-size:26px;text-transform:uppercase">Shawarma Way</b><p><a href="/">Home</a> · <a href="/recipe.html">Recipes</a> · <a href="/ramadan.html">Ramadan</a> · <a href="/offers.html">Offers</a> · <a href="/privacy.html">Privacy Policy</a></p><p>Timings approximate hain, local masjid se confirm karein.</p></div></footer>
 <nav class="tabbar" aria-label="Mobile"><a href="/">🏠 Home</a><a href="/#fullmenu">🌯 Menu</a><a href="/recipe.html">🍛 Recipes</a><a class="on" href="/ramadan.html">🌙 Ramadan</a><a href="/offers.html">🎁 Offers</a></nav>
 <script>
