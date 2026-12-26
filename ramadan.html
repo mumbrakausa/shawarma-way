@@ -268,9 +268,9 @@ useLocation();
 
 <h2 class="sec">📖 Roz Ka Islamic Tohfa</h2>
 <div class="tgrid">
-<div class="tcard"><h3>📖 Aaj Ki Ayat</h3><p id="daily-ayat" dir="rtl" lang="ar" style="font-size:1.25rem;line-height:2">Load ho rahi hai…</p><p id="daily-ayat-ur" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9"></p><p id="daily-ayat-ref" style="color:#6a573d;font-weight:800"></p></div>
-<div class="tcard"><h3>🌿 Aaj Ki Hadith</h3><p id="daily-hadith" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9">Load ho rahi hai…</p><p id="daily-hadith-ref" style="color:#6a573d;font-weight:800"></p></div>
-<div class="tcard"><h3>🤲 Aaj Ki Dua</h3><p id="daily-dua" dir="rtl" lang="ar" style="font-size:1.2rem;line-height:2"></p><p id="daily-dua-meaning" style="font-weight:700"></p></div>
+<div class="tcard"><h3>📖 Aaj Ki Ayat</h3><p id="daily-ayat" dir="rtl" lang="ar" style="font-size:1.25rem;line-height:2">Load ho rahi hai…</p><p id="daily-ayat-ur" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9"></p><p id="daily-ayat-en" lang="en" style="font-weight:600;line-height:1.7;color:#4a3a26"></p><p id="daily-ayat-ref" style="color:#6a573d;font-weight:800"></p></div>
+<div class="tcard"><h3>🌿 Aaj Ki Hadith</h3><p id="daily-hadith" dir="rtl" lang="ur" style="font-weight:700;line-height:1.9">Load ho rahi hai…</p><p id="daily-hadith-en" lang="en" style="font-weight:600;line-height:1.7;color:#4a3a26"></p><p id="daily-hadith-ref" style="color:#6a573d;font-weight:800"></p></div>
+<div class="tcard"><h3>🤲 Aaj Ki Dua</h3><p id="daily-dua" dir="rtl" lang="ar" style="font-size:1.2rem;line-height:2"></p><p id="daily-dua-meaning" style="font-weight:700"></p><p id="daily-dua-en" lang="en" style="font-weight:600;line-height:1.7;color:#4a3a26"></p></div>
 <div class="tcard"><h3>✨ Allah Ka Ek Naam</h3><p id="daily-name" dir="rtl" lang="ar" style="font-size:1.8rem;line-height:1.8">Load ho raha hai…</p><p id="daily-name-meaning" style="font-weight:800"></p></div>
 <div class="tcard"><h3>🧭 Qibla Direction</h3><p id="qibla-dir" style="font-size:1.4rem;font-weight:900">Location se hisaab ho raha hai…</p><p id="qibla-note" style="font-weight:700;color:#6a573d">Default Mumbra se. Location allow karein to aapki jagah se direction milegi.</p></div>
 </div>
@@ -281,11 +281,11 @@ function el(id){return document.getElementById(id);}
 function getJSON(u){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort();},9000):null;return fetch(u,c?{signal:c.signal}:undefined).then(function(r){if(t)clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
 // Ayat of the day (AlQuran.cloud, Arabic + Urdu Jalandhry)
 var ayahNo=(seed%6236)+1;
-getJSON('https://api.alquran.cloud/v1/ayah/'+ayahNo+'/editions/quran-uthmani,ur.jalandhry').then(function(j){
- var a=j.data[0],u=j.data[1];
- el('daily-ayat').textContent=a.text;el('daily-ayat-ur').textContent=u.text;
+getJSON('https://api.alquran.cloud/v1/ayah/'+ayahNo+'/editions/quran-uthmani,ur.jalandhry,en.sahih').then(function(j){
+ var a=j.data[0],u=j.data[1],e=j.data[2];
+ el('daily-ayat').textContent=a.text;el('daily-ayat-ur').textContent=u.text;if(e)el('daily-ayat-en').textContent='English: '+e.text;
  el('daily-ayat-ref').textContent='Surah '+a.surah.englishName+' ('+a.surah.number+':'+a.numberInSurah+')';
-}).catch(function(){el('daily-ayat').textContent='إِنَّ مَعَ الْعُسْرِ يُسْرًا';el('daily-ayat-ur').textContent='بے شک مشکل کے ساتھ آسانی ہے۔';el('daily-ayat-ref').textContent='Surah Ash-Sharh (94:6)';});
+}).catch(function(){el('daily-ayat').textContent='إِنَّ مَعَ الْعُسْرِ يُسْرًا';el('daily-ayat-ur').textContent='بے شک مشکل کے ساتھ آسانی ہے۔';el('daily-ayat-en').textContent='English: Indeed, with hardship comes ease.';el('daily-ayat-ref').textContent='Surah Ash-Sharh (94:6)';});
 // Hadith of the day (fawazahmed0 hadith-api, Urdu Bukhari)
 var hNo=(seed%500)+1;
 getJSON('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari/'+hNo+'.json').then(function(j){
@@ -293,6 +293,9 @@ getJSON('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukha
  el('daily-hadith').textContent=h.text;
  el('daily-hadith-ref').textContent='Sahih al-Bukhari, Hadith '+(h.hadithnumber||hNo);
 }).catch(function(){el('daily-hadith').textContent='اعمال کا دارومدار نیتوں پر ہے۔';el('daily-hadith-ref').textContent='Sahih al-Bukhari, Hadith 1';});
+getJSON('https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/'+hNo+'.json').then(function(j){
+ var h=j.hadiths&&j.hadiths[0];if(h&&h.text)el('daily-hadith-en').textContent='English: '+h.text;
+}).catch(function(){el('daily-hadith-en').textContent='English: Actions are judged by intentions.';});
 // Dua of the day (curated rotation)
 var duas=[
 ['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا','Aye Allah, main Tujhse nafa dene wala ilm, paak rizq aur qubool hone wala amal maangta hoon.'],
@@ -302,7 +305,8 @@ var duas=[
 ['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ','Aye Allah, Apne zikr, shukr aur achhi ibadat par meri madad farma.'],
 ['رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي','Aye mere Rabb, mera seena khol de aur mera kaam aasan kar de. (20:25-26)'],
 ['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ','Aye Allah, main fikr aur gham se Teri panah maangta hoon.']];
-var dua=duas[seed%duas.length];el('daily-dua').textContent=dua[0];el('daily-dua-meaning').textContent=dua[1];
+var duaEn=['O Allah, I ask You for beneficial knowledge, pure provision and accepted deeds.','Our Lord, give us good in this world and good in the Hereafter, and shield us from the punishment of the Fire. (2:201)','O Allah, You are Pardoning and love pardon, so pardon me.','O Turner of hearts, keep my heart firm upon Your religion.','O Allah, help me to remember You, thank You and worship You excellently.','My Lord, expand my chest for me and ease my task for me. (20:25-26)','O Allah, I seek refuge in You from anxiety and sorrow.'];
+var dua=duas[seed%duas.length];el('daily-dua').textContent=dua[0];el('daily-dua-meaning').textContent=dua[1];el('daily-dua-en').textContent='English: '+duaEn[seed%duas.length];
 // 99 Names (Aladhan Asma al Husna)
 var nameNo=(seed%99)+1;
 getJSON('https://api.aladhan.com/v1/asmaAlHusna/'+nameNo).then(function(j){
