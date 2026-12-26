@@ -194,6 +194,40 @@ h2.sec{color:#1c1206!important}
 
 <h2 class="sec">🕐 Sehri · Iftar Timings</h2>
 <p style="font-weight:700;color:#6a573d">Sample / approximate timings hain — apni local masjid ke calendar se confirm zaroor karein.</p>
+<div class="tcard" id="live-prayer" style="margin-bottom:18px">
+<h3>🕌 Aaj Mumbra Namaz Times</h3>
+<p id="hijri-date" style="font-weight:900;color:#d97a06;margin:0 0 8px">🌙 Hijri date load ho rahi hai…</p>
+<div class="row"><span>🌅 Sehri khatm (Imsak)</span><b id="pt-sehri">~5:45 AM</b></div>
+<div class="row"><span>🕌 Fajr</span><b id="pt-fajr">~5:55 AM</b></div>
+<div class="row"><span>☀️ Zuhr</span><b id="pt-zuhr">~12:45 PM</b></div>
+<div class="row"><span>🌤️ Asr</span><b id="pt-asr">~4:45 PM</b></div>
+<div class="row"><span>🌇 Maghrib / Iftar</span><b id="pt-maghrib">~6:35 PM</b></div>
+<div class="row"><span>🌙 Isha</span><b id="pt-isha">~8:00 PM</b></div>
+<p id="prayer-status" style="font-weight:700;color:#6a573d;margin:12px 0 0">Live times load ho rahe hain. Sample/approximate samjhein — apni local masjid ke calendar se confirm zaroor karein.</p>
+</div>
+<script>
+(function(){
+function fmt(t){if(!t)return null;var m=String(t).match(/(\d{1,2}):(\d{2})/);if(!m)return null;var h=parseInt(m[1],10),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m[2]+' '+ap;}
+function set(id,v){var e=document.getElementById(id),f=fmt(v);if(e&&f)e.textContent=f;}
+function fallback(){var h=document.getElementById('hijri-date');if(h)h.textContent='🌙 Hijri date abhi load nahi hui';var s=document.getElementById('prayer-status');if(s)s.textContent='Live time load nahi hua — sample/approximate time dikh raha hai. Apni local masjid ke calendar se confirm zaroor karein.';}
+try{
+var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());
+var o={};parts.forEach(function(p){o[p.type]=p.value;});
+var date=o.day+'-'+o.month+'-'+o.year;
+var url='https://api.aladhan.com/v1/timings/'+date+'?latitude=19.177&longitude=73.022&method=1&school=1&timezonestring=Asia%2FKolkata';
+var ctrl=('AbortController' in window)?new AbortController():null;
+var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
+if(timer)clearTimeout(timer);
+var d=j&&j.data,t=d&&d.timings;if(!t)throw new Error('no timings');
+set('pt-sehri',t.Imsak||t.Fajr);set('pt-fajr',t.Fajr);set('pt-zuhr',t.Dhuhr);set('pt-asr',t.Asr);set('pt-maghrib',t.Maghrib);set('pt-isha',t.Isha);
+var h=d.date&&d.date.hijri;
+if(h&&h.day&&h.year){document.getElementById('hijri-date').textContent='🌙 Hijri: '+h.day+' '+((h.month&&h.month.en)||'')+' '+h.year+' AH';}
+document.getElementById('prayer-status').textContent='Aaj ke live times hain (Mumbra, Karachi method). Sample/approximate samjhein — apni local masjid ke calendar se confirm zaroor karein.';
+}).catch(function(){if(timer)clearTimeout(timer);fallback();});
+}catch(e){fallback();}
+})();
+</script>
 <div class="tgrid">
 <div class="tcard"><h3>Mumbra / Mumbai</h3><div class="row"><span>🌅 Sehri khatm</span><b>~5:45 AM</b></div><div class="row"><span>🌇 Iftar</span><b>~6:35 PM</b></div></div>
 <div class="tcard"><h3>Dubai</h3><div class="row"><span>🌅 Sehri khatm</span><b>~5:35 AM</b></div><div class="row"><span>🌇 Iftar</span><b>~6:15 PM</b></div></div>
