@@ -951,7 +951,7 @@ function renderCoForm(){
     + '<select id="coPayment" aria-label="Payment method" style="display:none">' + payOpts + '</select>';
   if (type === 'Delivery'){
     h = '<div class="frow"><input id="coName" placeholder="Naam *" autocomplete="name" value="' + escHtml(saved.name||'') + '"><input id="coPhone" placeholder="Phone (10 digit) *" inputmode="numeric" autocomplete="tel" maxlength="13" value="' + escHtml(saved.phone||'') + '"></div>'
-      + '<select id="coArea" aria-label="Delivery area"></select>'
+      + '<div style="border:1.6px solid #e0cda6;background:#fff8ec;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#211407">🛵 Delivery charge ₹25 <span style="opacity:.65;font-weight:700">· ₹399+ par FREE</span></div>'
       + '<textarea id="coAddress" rows="2" placeholder="Address & Landmark *">' + escHtml(saved.address||'') + '</textarea>'
       + payBtns + '<input id="coNotes" placeholder="Cooking notes (optional)" style="width:100%;box-sizing:border-box;margin-top:10px">';
   } else {
@@ -961,11 +961,6 @@ function renderCoForm(){
   h += '<div class="upi-note" id="upiNote">🔒 Your payment is secured by Razorpay — India\'s trusted payment brand</div>';
   h += '<div class="ferr" id="coError" role="alert"></div>';
   box.innerHTML = h;
-  var areaSel=document.getElementById('coArea');
-  if(areaSel){var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:25},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
-    areaSel.innerHTML=areas.map(function(a){return '<option value="'+a.name+'">'+a.name+(a.fee?' (₹'+a.fee+')':' (FREE)')+'</option>';}).join('');
-    try{areaSel.value=localStorage.getItem('sw_area')||areas[0].name;}catch(e){}
-    areaSel.addEventListener('change',function(){try{localStorage.setItem('sw_area',areaSel.value);}catch(e){}renderCart();});}
   var pay=document.getElementById('coPayment');
   if(pay){
     try{var _sp=localStorage.getItem('sw_pay_method');if(_sp==='Cash on Delivery'||_sp==='online')pay.value=_sp==='online'?onlineVal:'Cash on Delivery';}catch(e){}
@@ -1140,8 +1135,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   if (notes) lines.push('Notes: ' + notes);
   lines.push('Total: ₹' + (cartTotal()+deliveryFee()));
   var items=[];for(var kk in cartMap){var ii=cartMap[kk];items.push({name:ii.name,opt:ii.opt,qty:ii.qty});}
-  var areaEl=document.getElementById('coArea');
-  var payload={name:name,phone:phone,area:areaEl?areaEl.value:'',address:address,notes:notes,paymentMethod:payment||'Cash on Delivery',orderType:type,items:items};
+  var payload={name:name,phone:phone,address:address,notes:notes,paymentMethod:payment||'Cash on Delivery',orderType:type,items:items};
   var btn=document.getElementById('checkoutBtn');btn.disabled=true;btn.textContent='Order bhej raha hai…';
   var headers={'Content-Type':'application/json'};
   if(window.__swToken&&window.__swToken())headers.Authorization='Bearer '+window.__swToken();
@@ -1268,10 +1262,7 @@ function deliveryFee(){
   if(window.__swOrderType!=='Delivery')return 0;
   var min=(window.__swStore&&window.__swStore.free_delivery_min)||399;
   if(cartTotal()>=min)return 0;
-  var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:25},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
-  var sel=document.getElementById('coArea');var name=sel?sel.value:(localStorage.getItem('sw_area')||'MM Valley');
-  var a=areas.filter(function(x){return x.name===name;})[0];
-  return a?a.fee:40;
+  return (window.__swStore&&window.__swStore.delivery_fee!=null)?Number(window.__swStore.delivery_fee):25;
 }
 window.__swStore=null;
 window.__swClosedState=null; /* {emergency:true} sirf emergency bandh par, warna null */
@@ -1369,7 +1360,7 @@ function swFetchStatus(){
     /* Server na mile to time se faisla: 6 PM se pehle bandh, warna khula.
        Poll chalta rahega, status milte hi sahi ho jayega. */
     var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();
-    swApplyStatus({ok:true,shop_open:istH>=18,advance_mode:istH<18,emergency_closed:false,happy_hour:false,sold_out_items:[],free_delivery_min:399,delivery_areas:(window.__swStore&&window.__swStore.delivery_areas)||null,razorpay_enabled:true});
+    swApplyStatus({ok:true,shop_open:istH>=18,advance_mode:istH<18,emergency_closed:false,happy_hour:false,sold_out_items:[],free_delivery_min:399,delivery_fee:25,razorpay_enabled:true});
   });
 }
 swFetchStatus();

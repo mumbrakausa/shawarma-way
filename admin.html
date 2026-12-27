@@ -46,8 +46,7 @@ label{font-weight:900;display:block;margin-top:12px}.chip.on{background:#2b1608;
 <label><input type="checkbox" id="setHappy"> Happy Hour banner</label>
 <label>Happy Hour note</label><input id="setHappyNote" style="width:100%;box-sizing:border-box">
 <label>Free Delivery Min (₹)</label><input id="setFreeMin" type="number" style="width:140px">
-<label>Delivery Areas & Fees</label><div id="areaEditor"></div>
-<button id="addArea" class="ghost" type="button">+ Area Add Karo</button>
+<label>Delivery Charge</label><div style="font-weight:800">₹25 flat (sab areas) · upar wale amount par FREE</div>
 <label>Sold Out Items (tick karo)</label>
 <input id="soldSearch" placeholder="Item search karo" style="width:100%;box-sizing:border-box">
 <div id="soldList" style="max-height:260px;overflow:auto"></div>
@@ -144,10 +143,6 @@ function renderSettings(){
  document.getElementById('setHappy').checked=settings.happy_hour;
  document.getElementById('setHappyNote').value=settings.happy_hour_note||'';
  document.getElementById('setFreeMin').value=settings.free_delivery_min;
- document.getElementById('areaEditor').innerHTML=settings.delivery_areas.map(function(a,i){
-  return '<div class="bar"><input data-area-name="'+i+'" value="'+esc(a.name)+'"><input data-area-fee="'+i+'" type="number" value="'+a.fee+'" style="width:90px"><button class="red" data-area-del="'+i+'" type="button">✕</button></div>';}).join('');
- document.querySelectorAll('[data-area-del]').forEach(function(b){b.onclick=function(){
-   settings.delivery_areas.splice(+b.dataset.areaDel,1);renderSettings();};});
  renderSold();
 }
 function renderSold(){
@@ -157,17 +152,14 @@ function renderSold(){
   return '<label style="font-weight:700;margin:6px 0"><input type="checkbox" data-sold="'+esc(c.name)+'" '+(on?'checked':'')+'> '+esc(c.name)+' <small>('+esc(c.cat)+')</small></label>';}).join('');
 }
 document.getElementById('soldSearch').addEventListener('input',renderSold);
-document.getElementById('addArea').onclick=function(){settings.delivery_areas.push({name:'Naya Area',fee:40});renderSettings();};
 document.getElementById('saveSettings').onclick=function(){
- var areas=settings.delivery_areas.map(function(a,i){
-   return {name:document.querySelector('[data-area-name="'+i+'"]').value,fee:Number(document.querySelector('[data-area-fee="'+i+'"]').value)||0};});
  var sold=[];document.querySelectorAll('[data-sold]:checked').forEach(function(c){sold.push(c.dataset.sold);});
  api('/admin/settings',{method:'POST',body:JSON.stringify({
    shop_open:document.getElementById('setOpen').checked,
    happy_hour:document.getElementById('setHappy').checked,
    happy_hour_note:document.getElementById('setHappyNote').value,
    free_delivery_min:Number(document.getElementById('setFreeMin').value)||399,
-   delivery_areas:areas,sold_out_items:sold})}).then(function(res){
+   sold_out_items:sold})}).then(function(res){
    settings=res.d;renderSettings();document.getElementById('setMsg').textContent='✅ Save ho gaya';});
 };
 document.getElementById('shopToggle').onclick=function(){
