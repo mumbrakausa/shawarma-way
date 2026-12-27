@@ -867,7 +867,7 @@ function isShawarmaItem(it){
 function shawarmaOffer(){
   var units = [];
   for (var k in cartMap){ var it = cartMap[k]; if (!isShawarmaItem(it)) continue;
-    for (var i=0;i<it.qty;i++) units.push({name:it.name,opt:it.opt,price:it.price}); }
+    for (var i=0;i<it.qty;i++) units.push({key:k,name:it.name,opt:it.opt,price:it.price}); }
   units.sort(function(a,b){ return a.price-b.price; });
   var freeCount = Math.floor(units.length/3);
   var freeUnits = units.slice(0,freeCount);
@@ -985,21 +985,30 @@ function renderCart(){
   if(confClear&&Object.keys(cartMap).length>0&&confClear.innerHTML)confClear.innerHTML='';
   var list = document.getElementById('cartList'), html = '';
   var empty = Object.keys(cartMap).length === 0;
+  var offer = shawarmaOffer();
+  /* Buy 2 Get 1 Free: teesra (sabse sasta) shawarma cart mein FREE ₹0
+     dikhega — alag discount line nahi, taaki customer confuse na ho
+     ke free bhi mila aur discount bhi. Total pehle jaisa hi rahega. */
+  var freeByKey = {};
+  offer.freeUnits.forEach(function(u){ freeByKey[u.key] = (freeByKey[u.key]||0) + 1; });
   for (var k in cartMap){
     var it = cartMap[k];
-    html += '<div class="cartrow"><div class="info"><div class="nm">' + it.name + '</div>' +
-      '<div class="opt">' + it.opt + ' · ₹' + it.price + ' each</div></div>' +
+    var freeQty = freeByKey[k] || 0;
+    var paidAmt = lineTotal(it) - freeQty * it.price;
+    var optLine = it.opt + ' · ₹' + it.price + ' each';
+    if (freeQty > 0) optLine += ' · <b style="color:#0d7a3e">' + freeQty + ' FREE (₹0)</b>';
+    html += '<div class="cartrow"><div class="info"><div class="nm">' + it.name + (freeQty > 0 && freeQty >= it.qty ? ' <span style="background:#0d7a3e;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px">FREE</span>' : '') + '</div>' +
+      '<div class="opt">' + optLine + '</div></div>' +
       '<span class="cqty"><button data-dec="' + k + '" aria-label="Ek kam">−</button><b>' + it.qty + '</b>' +
       '<button data-inc="' + k + '" aria-label="Ek zyada">+</button></span>' +
-      '<span class="amt">₹' + lineTotal(it) + '</span>' +
+      '<span class="amt">' + (paidAmt === 0 && freeQty > 0 ? '<b style="color:#0d7a3e">FREE · ₹0</b>' : '₹' + paidAmt) + '</span>' +
       '<button class="cartremove" data-remove="' + k + '" aria-label="Hatao">🗑</button></div>';
   }
-  var offer = shawarmaOffer();
   list.innerHTML = html || '<div class="cartempty">🌯 Tray khaali hai!<br>Kuch tasty add karo, order yahin banega.<br><button type="button" class="menu-cta" id="emptyMenuBtn">Menu Dekho →</button></div>';
   var promo = document.getElementById('cartPromo');
   if (offer.freeCount > 0){
     var freeNames = offer.freeUnits.map(function(u){ return u.name + ' (' + u.opt + ')'; }).join(', ');
-    promo.textContent = '🎉 Buy 2 Get 1 FREE lag gaya — FREE: ' + freeNames + ' · ₹' + offer.discount + ' kam hue';
+    promo.textContent = '🎉 Buy 2 Get 1 FREE lag gaya — FREE: ' + freeNames + ' · ₹0';
     promo.classList.add('show');
   } else if (offer.qty > 0 && offer.qty % 3 === 2){
     promo.textContent = '🌯 Ek aur shawarma add karo — teesra FREE hoga (Buy 2 Get 1 Free)';
@@ -1009,8 +1018,7 @@ function renderCart(){
   var sum = document.getElementById('cartSummary');
   if (empty){ sum.innerHTML=''; }
   else{
-    var sh = '<div class="srow"><span>Subtotal</span><span>₹' + sub + '</span></div>';
-    if (offer.discount > 0) sh += '<div class="srow save-row"><span>Buy 2 Get 1 Free discount</span><span>−₹' + offer.discount + '</span></div>';
+    var sh = '<div class="srow"><span>Subtotal</span><span>₹' + (sub - offer.discount) + '</span></div>';
     if (bSave > 0) sh += '<div class="srow save-row"><span>Classic Burger Buy 2 @ ₹99</span><span>−₹' + bSave + '</span></div>';
     var fee=deliveryFee();
     if (window.__swOrderType==='Delivery') sh += '<div class="srow"><span>Delivery fee</span><span>' + (fee===0?'FREE':'₹'+fee) + '</span></div>';
@@ -1022,7 +1030,7 @@ function renderCart(){
   if(fdb){var food=cartTotal(),min=(window.__swStore&&window.__swStore.free_delivery_min)||399;
     fdb.innerHTML=empty?'':(window.__swOrderType!=='Delivery'?'':(food>=min?'🎉 FREE Delivery unlock ho gayi!':'Aur ₹'+(min-food)+' add karo — FREE Delivery 🚚'));
     fdb.style.display=empty?'none':'';}
-  var totalSave = bSave + offer.discount;
+  var totalSave = bSave;
   document.getElementById('cartSave').textContent = (!empty && totalSave > 0) ? 'Offers se kul ₹' + totalSave + ' bach gaye 🎉' : '';
   ['cartTotalRow','orderTypeRow','coForm','upsells'].forEach(function(id){ var el=document.getElementById(id); if (el) el.style.display = empty ? 'none' : ''; });
   var coBtn = document.getElementById('checkoutBtn');
@@ -1086,7 +1094,10 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     return;
   }
   var lines = [];
-  for (var k in cartMap){ var it = cartMap[k]; lines.push(it.qty + ' x ' + it.name + ' (' + it.opt + ') - ₹' + lineTotal(it)); }
+  var _offer0 = shawarmaOffer(), _freeByKey = {};
+  _offer0.freeUnits.forEach(function(u){ _freeByKey[u.key] = (_freeByKey[u.key]||0) + 1; });
+  for (var k in cartMap){ var it = cartMap[k]; var _fq = _freeByKey[k]||0;
+    lines.push(it.qty + ' x ' + it.name + ' (' + it.opt + ')' + (_fq ? ' — ' + _fq + ' FREE' : '') + ' - ₹' + (lineTotal(it) - _fq * it.price)); }
   if (!lines.length){ toast('Tray khaali hai — pehle menu se kuch add karo'); return; }
   var type = window.__swOrderType || 'Delivery';
   var name = coVal('coName'), phone = coVal('coPhone').replace(/[\s-]/g,''), address = coVal('coAddress'), notes = coVal('coNotes');
@@ -1109,7 +1120,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   var offer = shawarmaOffer();
   if (offer.freeCount > 0){
     var freeNames = offer.freeUnits.map(function(u){ return '1 x ' + u.name + ' (' + u.opt + ')'; }).join(', ');
-    lines.push('Buy 2 Get 1 Free discount (' + freeNames + ' FREE): -₹' + offer.discount);
+    lines.push('FREE (Buy 2 Get 1 Free): ' + freeNames + ' - ₹0');
   }
   if (burgerSave() > 0) lines.push('Classic Burger Buy 2 @ ₹99 discount: -₹' + burgerSave());
   lines.push('Order type: ' + type);
@@ -1133,8 +1144,10 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     var d=res.d;
     try{localStorage.setItem('sw_last_order',JSON.stringify({code:d.order_code,t:d.track_token,total:d.total}));}catch(e){}
     var waLines=['Assalamualaikum! Order ID: '+d.order_code];
-    d.items.forEach(function(it){waLines.push(it.qty+' x '+it.name+' ('+it.opt+') - ₹'+(it.price*it.qty));});
-    if(d.discount)waLines.push('Discount: -₹'+d.discount);
+    var _fmap={};(d.free_units||[]).forEach(function(u){var kk=u.name+'|'+u.opt;_fmap[kk]=(_fmap[kk]||0)+1;});
+    d.items.forEach(function(it){var fq=_fmap[it.name+'|'+it.opt]||0;waLines.push(it.qty+' x '+it.name+' ('+it.opt+')'+(fq?' — '+fq+' FREE':'')+' - ₹'+(it.price*it.qty-fq*it.price));});
+    if(d.free_units&&d.free_units.length)waLines.push('FREE (Buy 2 Get 1 Free): '+d.free_units.map(function(u){return '1 x '+u.name+' ('+u.opt+')';}).join(', ')+' - ₹0');
+    if(d.burger_discount)waLines.push('Classic Burger Buy 2 @ ₹99: -₹'+d.burger_discount);
     waLines.push('Delivery fee: '+(d.delivery_fee?'₹'+d.delivery_fee:'FREE'));
     waLines.push('Total: ₹'+d.total);waLines.push('Payment: '+d.payment_method);
     if(d.is_advance)waLines.push('🌙 ADVANCE ORDER — shop 6 PM khulegi, team tab confirm karegi.');
@@ -1171,7 +1184,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     conf.innerHTML=hadithCard+'<div style="background:#eafff1;border:3px solid #0d7a3e;border-radius:18px;padding:16px;margin-top:12px">'
       +'<h4 style="margin:0 0 6px">'+(d.is_advance?'🌙 Advance order mil gaya! ':'✅ Order mil gaya! ')+escHtml(d.order_code)+'</h4>'
       +(d.is_advance?'<div style="font-weight:800;font-size:14px;background:#fff3d6;border-radius:10px;padding:10px;margin:6px 0">Advance order mil gaya! Hamari team shop khulte hi (6 PM) confirm karegi.</div>':'')
-      +'<div style="font-weight:700;font-size:14px">Subtotal ₹'+escHtml(d.subtotal)+(d.discount?' · Discount −₹'+escHtml(d.discount):'')+' · Delivery '+(d.delivery_fee?'₹'+escHtml(d.delivery_fee):'FREE')+'<br><b>Total ₹'+escHtml(d.total)+'</b> · '+escHtml(payDisplay)+'</div>'
+      +'<div style="font-weight:700;font-size:14px">Subtotal ₹'+escHtml(d.subtotal-(d.b2g1_discount||0))+((d.free_units&&d.free_units.length)?' · FREE: '+escHtml(d.free_units.map(function(u){return u.name+' ('+u.opt+')';}).join(', '))+' ₹0':'')+(d.burger_discount?' · Burger offer −₹'+escHtml(d.burger_discount):'')+' · Delivery '+(d.delivery_fee?'₹'+escHtml(d.delivery_fee):'FREE')+'<br><b>Total ₹'+escHtml(d.total)+'</b> · '+escHtml(payDisplay)+'</div>'
       +rzpBlock
       +'<a id="waConfirmLink" target="_blank" rel="noopener" href="'+waLink(waLines)+'" style="display:block;text-align:center;background:#25d366;color:#063b1c;border:3px solid #2b1608;border-radius:14px;padding:14px;font-weight:900;margin-top:12px;text-decoration:none">💬 WhatsApp par Order Confirm Karo</a>'
       +'<a href="/order.html?code='+encodeURIComponent(d.order_code)+'&t='+encodeURIComponent(d.track_token)+'" style="display:block;text-align:center;font-weight:900;margin-top:10px;color:#b35c00">Live Order Track Karo →</a>'
