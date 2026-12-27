@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Fresh chicken &amp; rumali shawarma, health salads, platters &amp; fries at MM Valley, Mumbra. View menu &amp; offers. Open daily — orders start 6:00 PM, till 12 AM. Order on WhatsApp.">
 
 <meta charset="utf-8">
-<!-- sw-version: 2026-12-27-cart-popup-v2 -->
+<!-- sw-version: 2026-12-28-advance-vs-emergency-v3 -->
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1040,9 +1040,10 @@ function renderCart(){
   ['cartTotalRow','orderTypeRow','coForm','upsells'].forEach(function(id){ var el=document.getElementById(id); if (el) el.style.display = empty ? 'none' : ''; });
   var coBtn = document.getElementById('checkoutBtn');
   if (coBtn){
-    /* Shop bandh ho to cart par order bilkul nahi hoga — popup band
-       karne ke baad bhi button disabled hi rahega. */
-    var _closed = !!window.__swClosedState;
+    /* Emergency bandh ho to order bilkul nahi hoga. Normal bandh
+       (time ke bahar / /band pause) mein ADVANCE order hoga. */
+    var _closed = !!window.__swClosedState; /* sirf emergency */
+    var _advance = !!window.__swAdvanceMode;
     var _unknown = window.__swStatusKnown === false;
     coBtn.style.display = empty ? 'none' : '';
     coBtn.classList.toggle('ready', !empty && !_closed && !_unknown);
@@ -1050,7 +1051,7 @@ function renderCart(){
     coBtn.setAttribute('aria-disabled', (empty || _closed || _unknown) ? 'true' : 'false');
     var _pm = document.getElementById('coPayment');
     var _isOnl = _pm && (_pm.value === 'UPI' || _pm.value === 'Razorpay');
-    coBtn.textContent = _closed ? '🌙 Shop bandh hai — 6 PM ko order chalu honge' : (_unknown ? '⏳ Shop status check ho raha hai…' : (_isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓'));
+    coBtn.textContent = _closed ? '🚨 Aaj emergency ki wajah se bandh hai' : (_unknown ? '⏳ Shop status check ho raha hai…' : (_advance ? '🌙 Advance Order Karo ✓' : (_isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓')));
   }
   var up = document.getElementById('upsells');
   if (up && !empty){
@@ -1073,15 +1074,17 @@ function openDrawer(o){
   document.getElementById('drawer').classList.toggle('show', o);
   document.getElementById('scrim').classList.toggle('show', o);
   updateCartBar();
-  /* Shop bandh ho to cart/checkout par popup CONTINUOUS dikhe — 15 second
-     wala timer sirf homepage ke liye hai. Cart band karne par continuous
-     popup hat jayega, cart phir kholne par phir dikhega. */
-  if(o && window.__swClosedState && typeof swClosedPopup==='function'){
-    swClosedPopup(window.__swClosedState.emergency, true);
+  /* Emergency bandh: cart par popup CONTINUOUS, koi order nahi.
+     Normal bandh: cart par popup dikhe lekin band karke ADVANCE
+     order ho sake. 15 second timer sirf homepage ke liye hai. */
+  if(o && typeof swClosedPopup==='function'){
+    if(window.__swClosedState)swClosedPopup(true, true);
+    else if(window.__swAdvanceMode){window.__swAdvancePopShown=true;swClosedPopup(false, false, true);}
   }
   if(!o){
     var _cp=document.getElementById('swClosedPop');
-    if(_cp && _cp.dataset.mode==='continuous' && _cp.__swClose)_cp.__swClose();
+    window.__swAdvancePopShown=false;
+    if(_cp && (_cp.dataset.mode==='continuous'||_cp.dataset.mode==='advance') && _cp.__swClose)_cp.__swClose();
   }
 }
 document.getElementById('orderChip').addEventListener('click', function(){ openDrawer(true); });
@@ -1091,11 +1094,12 @@ document.getElementById('drawerClose').addEventListener('click', function(){ ope
 document.getElementById('scrim').addEventListener('click', function(){ openDrawer(false); });
 function coVal(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
 document.getElementById('checkoutBtn').addEventListener('click', function(){
-  /* Shop bandh hai to order kisi haal mein nahi jayega, popup band
-     karne ke baad bhi nahi. */
+  /* Sirf EMERGENCY bandh mein order nahi jayega. Normal bandh mein
+     ye ADVANCE order bankar jayega (server Telegram par ADVANCE
+     ORDER bhejta hai). */
   if(window.__swClosedState){
-    if(typeof swClosedPopup==='function')swClosedPopup(window.__swClosedState.emergency, true);
-    toast('🌙 Shop bandh hai — 6 PM ko order chalu honge');
+    if(typeof swClosedPopup==='function')swClosedPopup(true, true);
+    toast('🚨 Aaj emergency ki wajah se bandh hai');
     return;
   }
   var lines = [];
@@ -1144,7 +1148,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
   fetch('https://shawarma-way-login.shawarmaway.workers.dev/orders',{method:'POST',headers:headers,body:JSON.stringify(payload)})
   .then(function(r){return r.json().then(function(d){return{status:r.status,d:d};});})
   .then(function(res){
-    btn.disabled=false;btn.textContent='Order Confirm Karo ✓';
+    btn.disabled=false;btn.textContent=window.__swAdvanceMode?'🌙 Advance Order Karo ✓':'Order Confirm Karo ✓';
     if(!res.d.ok){toast(res.d.error||'Order fail hua');return;}
     var d=res.d;
     try{localStorage.setItem('sw_last_order',JSON.stringify({code:d.order_code,t:d.track_token,total:d.total}));}catch(e){}
@@ -1246,7 +1250,7 @@ document.getElementById('checkoutBtn').addEventListener('click', function(){
     }
   })
   .catch(function(){
-    btn.disabled=false;btn.textContent='Order Confirm Karo ✓';
+    btn.disabled=false;btn.textContent=window.__swAdvanceMode?'🌙 Advance Order Karo ✓':'Order Confirm Karo ✓';
     toast('Server se order nahi gaya — WhatsApp par bhej rahe hain…');
     setTimeout(function(){ location.href=waLink(lines); },600);
   });
@@ -1270,20 +1274,24 @@ function deliveryFee(){
   return a?a.fee:40;
 }
 window.__swStore=null;
-window.__swClosedState=null; /* {emergency:true/false} jab shop bandh ho, warna null */
+window.__swClosedState=null; /* {emergency:true} sirf emergency bandh par, warna null */
+window.__swAdvanceMode=false; /* normal bandh: advance order chalu */
+window.__swAdvancePopShown=false; /* advance popup ek cart-open par ek baar, poll se baar-baar nahi */
 window.__swStatusKnown=false; /* status fetch hone tak order button band */
 window.__swTimedShown=false;
-function swClosedPopup(emergency, continuous){
+function swClosedPopup(emergency, continuous, advanceCart){
+  var mode=continuous?'continuous':(advanceCart?'advance':'timed');
   var existing=document.getElementById('swClosedPop');
   if(existing){
-    /* Homepage wala 15-second popup chal raha ho aur cart khul jaye to
-       use continuous popup se badal do. Continuous pehle se hai to wahi
-       rahega, homepage wala use kabhi downgrade nahi karega. */
-    if(continuous && existing.dataset.mode!=='continuous' && existing.__swClose)existing.__swClose();
-    else return;
+    /* Mode badle to purana popup hata kar naya lagao: homepage timed ->
+       cart advance/emergency continuous; emergency khatam ho to
+       continuous -> advance. Same mode hai to wahi rahega. */
+    if(existing.dataset.mode===mode)return;
+    if(mode==='timed')return; /* cart popup ko homepage wala downgrade nahi karega */
+    if(existing.__swClose)existing.__swClose();
   }
   var wrap=document.createElement('div');wrap.id='swClosedPop';
-  wrap.dataset.mode=continuous?'continuous':'timed';
+  wrap.dataset.mode=mode;
   wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Shop bandh hai');
   wrap.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,5,5,.55);font-family:Archivo,system-ui,sans-serif';
   var line=emergency?'Aaj emergency ki wajah se bandh hai':'Abhi shop bandh hai, 6 PM ko order chalu honge';
@@ -1295,13 +1303,14 @@ function swClosedPopup(emergency, continuous){
     +'<div style="font-size:15px;font-weight:700">Happy Hours 6–9 PM</div>'
     +'<div style="margin-top:14px;background:rgba(0,0,0,.28);border-radius:10px;padding:10px;font-size:16px;font-weight:800">🌙 '+line+'</div>'
     +'<div id="swClosedPopCd" style="margin-top:12px;font-size:13px;font-weight:600;opacity:.85">'
-    +(continuous?'Shop khulne par hi order hoga — abhi order bandh hai':'This pop up will go after 15 seconds')
+    +(continuous?'Aaj order bandh hai — advance order bhi nahi hoga':(advanceCart?'Advance order abhi de sakte ho — shop khulte hi (6 PM) confirm hoga':'This pop up will go after 15 seconds'))
     +'</div>'
     +(continuous?'<button id="swClosedPopBack" style="margin-top:16px;background:#fbbf24;color:#7f1d1d;border:0;border-radius:12px;padding:12px 22px;font-weight:900;font-size:15px;cursor:pointer">Menu par wapas jao</button>':'')
+    +(advanceCart?'<button id="swClosedPopAdvance" style="margin-top:16px;background:#fbbf24;color:#7f1d1d;border:0;border-radius:12px;padding:12px 22px;font-weight:900;font-size:15px;cursor:pointer">🌙 Advance Order Karo</button>':'')
     +'</div>';
   document.body.appendChild(wrap);
   var timer=null,tick=null;
-  if(!continuous){
+  if(mode==='timed'){
     /* 15-second countdown sirf homepage popup ke liye hai. */
     var left=15,cdEl=wrap.querySelector('#swClosedPopCd');
     tick=setInterval(function(){left--;if(left<=0){close();return;}cdEl.textContent='This pop up will go after '+left+' seconds';},1000);
@@ -1309,25 +1318,34 @@ function swClosedPopup(emergency, continuous){
   }
   function close(){if(timer)clearTimeout(timer);if(tick)clearInterval(tick);wrap.remove();}
   wrap.__swClose=close;
-  /* ✕ se popup band ho sakta hai, lekin shop bandh rehne tak order
-     button disabled hi rahega (renderCart + checkout guard). */
+  /* ✕ / Advance button se popup band hoga. Emergency mein ✕ hai hi
+     nahi aur order button disabled rahega. */
   var _x=wrap.querySelector('#swClosedPopX'); if(_x)_x.addEventListener('click',close);
   var _back=wrap.querySelector('#swClosedPopBack'); if(_back)_back.addEventListener('click',function(){openDrawer(false);});
+  var _adv=wrap.querySelector('#swClosedPopAdvance'); if(_adv)_adv.addEventListener('click',close);
   if(!continuous)wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
 }
 function swApplyStatus(d){
   window.__swStore=d; window.__swStatusKnown=true;
   var banner=document.getElementById('swStoreBanner');
   var cartOpen=document.getElementById('drawer').classList.contains('show');
-  if(d.emergency_closed||!d.shop_open||d.advance_mode){
-    window.__swClosedState={emergency:!!d.emergency_closed};
-    banner.textContent=d.emergency_closed?'🚨 Aaj emergency ki wajah se shop bandh hai':'🌙 Shop abhi band hai — 6 PM ko order chalu honge';
+  if(d.emergency_closed){
+    /* EMERGENCY bandh: koi order nahi, advance bhi nahi */
+    window.__swClosedState={emergency:true}; window.__swAdvanceMode=false;
+    banner.textContent='🚨 Aaj emergency ki wajah se shop bandh hai';
     banner.style.background=''; banner.style.display='block';
-    /* Cart khula hai to popup CONTINUOUS, homepage par 15-sec sirf ek baar */
-    if(cartOpen)swClosedPopup(!!d.emergency_closed,true);
-    else if(!window.__swTimedShown){window.__swTimedShown=true;swClosedPopup(!!d.emergency_closed,false);}
+    if(cartOpen)swClosedPopup(true,true);
+    else if(!window.__swTimedShown){window.__swTimedShown=true;swClosedPopup(true,false);}
+  } else if(!d.shop_open||d.advance_mode){
+    /* NORMAL bandh (time ke bahar ya /band pause): advance order chalu */
+    window.__swClosedState=null; window.__swAdvanceMode=true;
+    banner.textContent='🌙 Shop abhi band hai — Advance order de sakte ho, 6 PM confirm hoga';
+    banner.style.background=''; banner.style.display='block';
+    /* Cart khula hai to advance popup ek baar, homepage par 15-sec sirf ek baar */
+    if(cartOpen && !window.__swAdvancePopShown){window.__swAdvancePopShown=true;swClosedPopup(false,false,true);}
+    else if(!window.__swTimedShown){window.__swTimedShown=true;swClosedPopup(false,false);}
   } else {
-    window.__swClosedState=null; window.__swTimedShown=false;
+    window.__swClosedState=null; window.__swAdvanceMode=false; window.__swTimedShown=false;
     var _cp=document.getElementById('swClosedPop'); if(_cp&&_cp.__swClose)_cp.__swClose();
     if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
     else banner.style.display='none';
