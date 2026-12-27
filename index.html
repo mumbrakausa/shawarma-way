@@ -1241,10 +1241,13 @@ function swClosedPopup(emergency){
     +'<div style="font-size:24px;font-weight:900;color:#fbbf24;margin:6px 0">Buy 2 Shawarma, 1 FREE</div>'
     +'<div style="font-size:15px;font-weight:700">Happy Hours 6–9 PM</div>'
     +'<div style="margin-top:14px;background:rgba(0,0,0,.28);border-radius:10px;padding:10px;font-size:16px;font-weight:800">🌙 '+line+'</div>'
+    +'<div id="swClosedPopCd" style="margin-top:12px;font-size:13px;font-weight:600;opacity:.85">This pop up will go after 15 seconds</div>'
     +'</div>';
   document.body.appendChild(wrap);
-  var timer=setTimeout(function(){wrap.remove();},5000);
-  function close(){clearTimeout(timer);wrap.remove();}
+  var left=15,cdEl=wrap.querySelector('#swClosedPopCd');
+  var tick=setInterval(function(){left--;if(left<=0){close();return;}cdEl.textContent='This pop up will go after '+left+' seconds';},1000);
+  var timer=setTimeout(function(){close();},15000);
+  function close(){clearTimeout(timer);clearInterval(tick);wrap.remove();}
   wrap.querySelector('#swClosedPopX').addEventListener('click',close);
   wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
 }
