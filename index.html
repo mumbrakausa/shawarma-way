@@ -29,6 +29,9 @@
 <meta name="twitter:description" content="Fresh chicken &amp; rumali shawarma, health salads, platters &amp; fries at MM Valley, Mumbra. View menu &amp; offers. Open daily — orders start 6:00 PM, till 12 AM. Order on WhatsApp.">
 
 <meta charset="utf-8">
+<!-- sw-version: 2026-12-27-cart-popup-v2 -->
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 
@@ -968,7 +971,7 @@ function renderCoForm(){
       if(bc){bc.style.borderColor=!isOnline?'#b35c00':'#d8c9a8';bc.style.background=!isOnline?'#fff3e0':'#fff';bc.setAttribute('aria-checked',!isOnline?'true':'false');}
       
       var cb=document.getElementById('checkoutBtn');
-      if(cb && !cb.disabled)cb.textContent=isOnline?'Pay Online & Order Karo →':'Order Confirm Karo ✓';
+      if(cb && !cb.disabled && !window.__swClosedState)cb.textContent=isOnline?'Pay Online & Order Karo →':'Order Confirm Karo ✓';
     };
     pay.addEventListener('change',function(){try{localStorage.setItem('sw_pay_method',(pay.value==='UPI'||pay.value==='Razorpay')?'online':'Cash on Delivery');}catch(e){}upd();});
     ['payBtnOnline','payBtnCod'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){pay.value=(b.dataset.pay==='online')?onlineVal:'Cash on Delivery';pay.dispatchEvent(new Event('change'));});});
@@ -1027,13 +1030,14 @@ function renderCart(){
     /* Shop bandh ho to cart par order bilkul nahi hoga — popup band
        karne ke baad bhi button disabled hi rahega. */
     var _closed = !!window.__swClosedState;
+    var _unknown = window.__swStatusKnown === false;
     coBtn.style.display = empty ? 'none' : '';
-    coBtn.classList.toggle('ready', !empty && !_closed);
-    coBtn.disabled = empty || _closed;
-    coBtn.setAttribute('aria-disabled', (empty || _closed) ? 'true' : 'false');
+    coBtn.classList.toggle('ready', !empty && !_closed && !_unknown);
+    coBtn.disabled = empty || _closed || _unknown;
+    coBtn.setAttribute('aria-disabled', (empty || _closed || _unknown) ? 'true' : 'false');
     var _pm = document.getElementById('coPayment');
     var _isOnl = _pm && (_pm.value === 'UPI' || _pm.value === 'Razorpay');
-    coBtn.textContent = _closed ? '🌙 Shop bandh hai — 6 PM ko order chalu honge' : (_isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓');
+    coBtn.textContent = _closed ? '🌙 Shop bandh hai — 6 PM ko order chalu honge' : (_unknown ? '⏳ Shop status check ho raha hai…' : (_isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓'));
   }
   var up = document.getElementById('upsells');
   if (up && !empty){
@@ -1249,6 +1253,8 @@ function deliveryFee(){
 }
 window.__swStore=null;
 window.__swClosedState=null; /* {emergency:true/false} jab shop bandh ho, warna null */
+window.__swStatusKnown=false; /* status fetch hone tak order button band */
+window.__swTimedShown=false;
 function swClosedPopup(emergency, continuous){
   var existing=document.getElementById('swClosedPop');
   if(existing){
@@ -1264,7 +1270,7 @@ function swClosedPopup(emergency, continuous){
   wrap.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,5,5,.55);font-family:Archivo,system-ui,sans-serif';
   var line=emergency?'Aaj emergency ki wajah se bandh hai':'Abhi shop bandh hai, 6 PM ko order chalu honge';
   wrap.innerHTML='<div style="position:relative;background:#7f1d1d;color:#fff;border:2px solid #fbbf24;border-radius:18px;padding:26px 22px 22px;text-align:center;width:100%;max-width:360px;box-shadow:0 18px 50px rgba(0,0,0,.45)">'
-    +'<button id="swClosedPopX" aria-label="Band karo" style="position:absolute;top:8px;right:10px;background:none;border:0;color:#fbbf24;font-size:22px;line-height:1;cursor:pointer;padding:6px">✕</button>'
+    +(continuous?'':'<button id="swClosedPopX" aria-label="Band karo" style="position:absolute;top:8px;right:10px;background:none;border:0;color:#fbbf24;font-size:22px;line-height:1;cursor:pointer;padding:6px">✕</button>')
     +'<div style="font-size:34px">🔥</div>'
     +'<div style="font-size:15px;font-weight:700;opacity:.92;margin-top:4px">Kal ke liye offer ready hai</div>'
     +'<div style="font-size:24px;font-weight:900;color:#fbbf24;margin:6px 0">Buy 2 Shawarma, 1 FREE</div>'
@@ -1273,6 +1279,7 @@ function swClosedPopup(emergency, continuous){
     +'<div id="swClosedPopCd" style="margin-top:12px;font-size:13px;font-weight:600;opacity:.85">'
     +(continuous?'Shop khulne par hi order hoga — abhi order bandh hai':'This pop up will go after 15 seconds')
     +'</div>'
+    +(continuous?'<button id="swClosedPopBack" style="margin-top:16px;background:#fbbf24;color:#7f1d1d;border:0;border-radius:12px;padding:12px 22px;font-weight:900;font-size:15px;cursor:pointer">Menu par wapas jao</button>':'')
     +'</div>';
   document.body.appendChild(wrap);
   var timer=null,tick=null;
@@ -1286,16 +1293,27 @@ function swClosedPopup(emergency, continuous){
   wrap.__swClose=close;
   /* ✕ se popup band ho sakta hai, lekin shop bandh rehne tak order
      button disabled hi rahega (renderCart + checkout guard). */
-  wrap.querySelector('#swClosedPopX').addEventListener('click',close);
+  var _x=wrap.querySelector('#swClosedPopX'); if(_x)_x.addEventListener('click',close);
+  var _back=wrap.querySelector('#swClosedPopBack'); if(_back)_back.addEventListener('click',function(){openDrawer(false);});
   if(!continuous)wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
 }
-fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(function(r){return r.json();}).then(function(d){
-  if(!d.ok)return;window.__swStore=d;
+function swApplyStatus(d){
+  window.__swStore=d; window.__swStatusKnown=true;
   var banner=document.getElementById('swStoreBanner');
-  var _cartOpen=document.getElementById('drawer').classList.contains('show');
-  if(d.emergency_closed){window.__swClosedState={emergency:true};banner.textContent='🚨 Aaj emergency ki wajah se shop bandh hai';banner.style.display='block';swClosedPopup(true,_cartOpen);}
-  else if(!d.shop_open||d.advance_mode){window.__swClosedState={emergency:false};banner.textContent='🌙 Shop abhi band hai — 6 PM ko order chalu honge';banner.style.display='block';swClosedPopup(false,_cartOpen);}
-  else if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
+  var cartOpen=document.getElementById('drawer').classList.contains('show');
+  if(d.emergency_closed||!d.shop_open||d.advance_mode){
+    window.__swClosedState={emergency:!!d.emergency_closed};
+    banner.textContent=d.emergency_closed?'🚨 Aaj emergency ki wajah se shop bandh hai':'🌙 Shop abhi band hai — 6 PM ko order chalu honge';
+    banner.style.background=''; banner.style.display='block';
+    /* Cart khula hai to popup CONTINUOUS, homepage par 15-sec sirf ek baar */
+    if(cartOpen)swClosedPopup(!!d.emergency_closed,true);
+    else if(!window.__swTimedShown){window.__swTimedShown=true;swClosedPopup(!!d.emergency_closed,false);}
+  } else {
+    window.__swClosedState=null; window.__swTimedShown=false;
+    var _cp=document.getElementById('swClosedPop'); if(_cp&&_cp.__swClose)_cp.__swClose();
+    if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
+    else banner.style.display='none';
+  }
   (d.sold_out_items||[]).forEach(function(name){
     document.querySelectorAll('.fm-card').forEach(function(card){
       if(card.dataset.name===name.toLowerCase()){
@@ -1303,7 +1321,23 @@ fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(fu
         var btn=card.querySelector('.fm-add,.addbtn,button');if(btn){btn.disabled=true;btn.textContent='Sold Out';}
       }});});
   renderCoForm();renderCart();
-}).catch(function(){var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();if(istH<18){window.__swClosedState={emergency:false};swClosedPopup(false,document.getElementById('drawer').classList.contains('show'));renderCart();}});
+}
+var _swStatusTries=0;
+function swFetchStatus(){
+  fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status',{cache:'no-store'})
+  .then(function(r){return r.json();})
+  .then(function(d){if(!d.ok)throw new Error('bad');_swStatusTries=0;swApplyStatus(d);})
+  .catch(function(){
+    _swStatusTries++;
+    if(_swStatusTries<3){setTimeout(swFetchStatus,3000);return;}
+    /* Server na mile to time se faisla: 6 PM se pehle bandh, warna khula.
+       Poll chalta rahega, status milte hi sahi ho jayega. */
+    var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();
+    swApplyStatus({ok:true,shop_open:istH>=18,advance_mode:istH<18,emergency_closed:false,happy_hour:false,sold_out_items:[],free_delivery_min:399,delivery_areas:(window.__swStore&&window.__swStore.delivery_areas)||null,razorpay_enabled:true});
+  });
+}
+swFetchStatus();
+setInterval(swFetchStatus,45000);
 window.__swReorder=function(items){
   (items||[]).forEach(function(it){addToCart(it.name,it.price,it.qty,null,it.opt);});
   openDrawer(true);
