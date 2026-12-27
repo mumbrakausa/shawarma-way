@@ -818,6 +818,11 @@ section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
     </div>
   </div>
   <div class="fine">Shawarma Way · Kausa, Mumbra · Classic Burger ₹80 — Buy 2 @ ₹99.</div>
+<div id="visitorCounter" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:18px 14px 4px;font-weight:800;font-size:14px">
+<span style="background:rgba(255,248,236,.08);border:1px solid rgba(247,234,210,.25);border-radius:999px;padding:9px 16px">👥 Total visitors: <b id="vcTotal" style="color:var(--orange)">…</b></span>
+<span style="background:rgba(255,248,236,.08);border:1px solid rgba(247,234,210,.25);border-radius:999px;padding:9px 16px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px;animation:vcPulse 1.6s infinite"></span>Abhi live dekh rahe hain: <b id="vcLive" style="color:#4ade80">…</b></span>
+</div>
+<style>@keyframes vcPulse{0%,100%{opacity:1}50%{opacity:.35}}</style>
 <div style="text-align:center;padding:14px"><a href="/privacy.html">Privacy Policy</a></div></footer>
 
 
@@ -2221,4 +2226,25 @@ window.__pdCount=flat.length;window.__openDetail=openDetail;
 
 <script src="/razorpay.js?v=1" defer></script>
 <script src="/login.js?v=7" defer></script>
+<script>
+/* Visitor counter — total (unique browsers) + live (heartbeat, 45s window) */
+(function(){
+ function uid(){try{return crypto.randomUUID();}catch(e){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);}}
+ var vid,sid;
+ try{vid=localStorage.getItem('sw_vid');if(!vid){vid=uid();localStorage.setItem('sw_vid',vid);}}catch(e){vid=uid();}
+ try{sid=sessionStorage.getItem('sw_sid');if(!sid){sid=uid();sessionStorage.setItem('sw_sid',sid);}}catch(e){sid=uid();}
+ var tEl=document.getElementById('vcTotal'),lEl=document.getElementById('vcLive');
+ function fmt(n){return Number(n).toLocaleString('en-IN');}
+ function beat(){
+   if(document.hidden)return;
+   fetch('https://shawarma-way-login.shawarmaway.workers.dev/visitors/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vid:vid,sid:sid}),keepalive:true})
+   .then(function(r){return r.json();})
+   .then(function(d){if(d&&d.ok){if(tEl)tEl.textContent=fmt(d.total_visitors);if(lEl)lEl.textContent=fmt(d.live_now);}})
+   .catch(function(){});
+ }
+ beat();
+ setInterval(beat,20000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)beat();});
+})();
+</script>
 </html>
