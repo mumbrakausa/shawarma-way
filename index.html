@@ -1053,6 +1053,12 @@ function openDrawer(o){
   document.getElementById('drawer').classList.toggle('show', o);
   document.getElementById('scrim').classList.toggle('show', o);
   updateCartBar();
+  /* Shop bandh ho to Offer popup cart/checkout par bhi continue dikhe:
+     popup pehle se chal raha hai to countdown waisa hi chalta rahega,
+     khatam/band ho chuka hai to cart khulte hi phir 15 second dikhega. */
+  if(o && window.__swClosedState && typeof swClosedPopup==='function'){
+    swClosedPopup(window.__swClosedState.emergency);
+  }
 }
 document.getElementById('orderChip').addEventListener('click', function(){ openDrawer(true); });
 document.getElementById('cartBar').addEventListener('click', function(){ openDrawer(true); });
@@ -1228,6 +1234,7 @@ function deliveryFee(){
   return a?a.fee:40;
 }
 window.__swStore=null;
+window.__swClosedState=null; /* {emergency:true/false} jab shop bandh ho, warna null */
 function swClosedPopup(emergency){
   if(document.getElementById('swClosedPop'))return;
   var wrap=document.createElement('div');wrap.id='swClosedPop';
@@ -1254,8 +1261,8 @@ function swClosedPopup(emergency){
 fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(function(r){return r.json();}).then(function(d){
   if(!d.ok)return;window.__swStore=d;
   var banner=document.getElementById('swStoreBanner');
-  if(d.emergency_closed){banner.textContent='🚨 Aaj emergency ki wajah se shop bandh hai';banner.style.display='block';swClosedPopup(true);}
-  else if(!d.shop_open||d.advance_mode){banner.textContent='🌙 Shop abhi band hai — Advance order le rahe hain, shop 6 PM khulegi';banner.style.display='block';swClosedPopup(false);}
+  if(d.emergency_closed){window.__swClosedState={emergency:true};banner.textContent='🚨 Aaj emergency ki wajah se shop bandh hai';banner.style.display='block';swClosedPopup(true);}
+  else if(!d.shop_open||d.advance_mode){window.__swClosedState={emergency:false};banner.textContent='🌙 Shop abhi band hai — Advance order le rahe hain, shop 6 PM khulegi';banner.style.display='block';swClosedPopup(false);}
   else if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
   (d.sold_out_items||[]).forEach(function(name){
     document.querySelectorAll('.fm-card').forEach(function(card){
@@ -1264,7 +1271,7 @@ fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(fu
         var btn=card.querySelector('.fm-add,.addbtn,button');if(btn){btn.disabled=true;btn.textContent='Sold Out';}
       }});});
   renderCoForm();renderCart();
-}).catch(function(){var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();if(istH<18)swClosedPopup(false);});
+}).catch(function(){var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();if(istH<18){window.__swClosedState={emergency:false};swClosedPopup(false);}});
 window.__swReorder=function(items){
   (items||[]).forEach(function(it){addToCart(it.name,it.price,it.qty,null,it.opt);});
   openDrawer(true);
