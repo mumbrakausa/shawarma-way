@@ -957,7 +957,7 @@ function renderCoForm(){
   h += '<div class="ferr" id="coError" role="alert"></div>';
   box.innerHTML = h;
   var areaSel=document.getElementById('coArea');
-  if(areaSel){var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:0},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
+  if(areaSel){var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:25},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
     areaSel.innerHTML=areas.map(function(a){return '<option value="'+a.name+'">'+a.name+(a.fee?' (₹'+a.fee+')':' (FREE)')+'</option>';}).join('');
     try{areaSel.value=localStorage.getItem('sw_area')||areas[0].name;}catch(e){}
     areaSel.addEventListener('change',function(){try{localStorage.setItem('sw_area',areaSel.value);}catch(e){}renderCart();});}
@@ -1259,7 +1259,7 @@ function deliveryFee(){
   if(window.__swOrderType!=='Delivery')return 0;
   var min=(window.__swStore&&window.__swStore.free_delivery_min)||399;
   if(cartTotal()>=min)return 0;
-  var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:0},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
+  var areas=(window.__swStore&&window.__swStore.delivery_areas)||[{name:'MM Valley',fee:25},{name:'Kausa',fee:20},{name:'Amrut Nagar',fee:30},{name:'Other Mumbra',fee:40}];
   var sel=document.getElementById('coArea');var name=sel?sel.value:(localStorage.getItem('sw_area')||'MM Valley');
   var a=areas.filter(function(x){return x.name===name;})[0];
   return a?a.fee:40;
