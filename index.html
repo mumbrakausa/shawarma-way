@@ -1024,13 +1024,16 @@ function renderCart(){
   ['cartTotalRow','orderTypeRow','coForm','upsells'].forEach(function(id){ var el=document.getElementById(id); if (el) el.style.display = empty ? 'none' : ''; });
   var coBtn = document.getElementById('checkoutBtn');
   if (coBtn){
+    /* Shop bandh ho to cart par order bilkul nahi hoga — popup band
+       karne ke baad bhi button disabled hi rahega. */
+    var _closed = !!window.__swClosedState;
     coBtn.style.display = empty ? 'none' : '';
-    coBtn.classList.toggle('ready', !empty);
-    coBtn.disabled = empty;
-    coBtn.setAttribute('aria-disabled', empty ? 'true' : 'false');
+    coBtn.classList.toggle('ready', !empty && !_closed);
+    coBtn.disabled = empty || _closed;
+    coBtn.setAttribute('aria-disabled', (empty || _closed) ? 'true' : 'false');
     var _pm = document.getElementById('coPayment');
     var _isOnl = _pm && (_pm.value === 'UPI' || _pm.value === 'Razorpay');
-    coBtn.textContent = _isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓';
+    coBtn.textContent = _closed ? '🌙 Shop bandh hai — 6 PM ko order chalu honge' : (_isOnl ? 'Pay Online & Order Karo →' : 'Order Confirm Karo ✓');
   }
   var up = document.getElementById('upsells');
   if (up && !empty){
@@ -1053,11 +1056,15 @@ function openDrawer(o){
   document.getElementById('drawer').classList.toggle('show', o);
   document.getElementById('scrim').classList.toggle('show', o);
   updateCartBar();
-  /* Shop bandh ho to Offer popup cart/checkout par bhi continue dikhe:
-     popup pehle se chal raha hai to countdown waisa hi chalta rahega,
-     khatam/band ho chuka hai to cart khulte hi phir 15 second dikhega. */
+  /* Shop bandh ho to cart/checkout par popup CONTINUOUS dikhe — 15 second
+     wala timer sirf homepage ke liye hai. Cart band karne par continuous
+     popup hat jayega, cart phir kholne par phir dikhega. */
   if(o && window.__swClosedState && typeof swClosedPopup==='function'){
-    swClosedPopup(window.__swClosedState.emergency);
+    swClosedPopup(window.__swClosedState.emergency, true);
+  }
+  if(!o){
+    var _cp=document.getElementById('swClosedPop');
+    if(_cp && _cp.dataset.mode==='continuous' && _cp.__swClose)_cp.__swClose();
   }
 }
 document.getElementById('orderChip').addEventListener('click', function(){ openDrawer(true); });
@@ -1067,6 +1074,13 @@ document.getElementById('drawerClose').addEventListener('click', function(){ ope
 document.getElementById('scrim').addEventListener('click', function(){ openDrawer(false); });
 function coVal(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
 document.getElementById('checkoutBtn').addEventListener('click', function(){
+  /* Shop bandh hai to order kisi haal mein nahi jayega, popup band
+     karne ke baad bhi nahi. */
+  if(window.__swClosedState){
+    if(typeof swClosedPopup==='function')swClosedPopup(window.__swClosedState.emergency, true);
+    toast('🌙 Shop bandh hai — 6 PM ko order chalu honge');
+    return;
+  }
   var lines = [];
   for (var k in cartMap){ var it = cartMap[k]; lines.push(it.qty + ' x ' + it.name + ' (' + it.opt + ') - ₹' + lineTotal(it)); }
   if (!lines.length){ toast('Tray khaali hai — pehle menu se kuch add karo'); return; }
@@ -1235,9 +1249,17 @@ function deliveryFee(){
 }
 window.__swStore=null;
 window.__swClosedState=null; /* {emergency:true/false} jab shop bandh ho, warna null */
-function swClosedPopup(emergency){
-  if(document.getElementById('swClosedPop'))return;
+function swClosedPopup(emergency, continuous){
+  var existing=document.getElementById('swClosedPop');
+  if(existing){
+    /* Homepage wala 15-second popup chal raha ho aur cart khul jaye to
+       use continuous popup se badal do. Continuous pehle se hai to wahi
+       rahega, homepage wala use kabhi downgrade nahi karega. */
+    if(continuous && existing.dataset.mode!=='continuous' && existing.__swClose)existing.__swClose();
+    else return;
+  }
   var wrap=document.createElement('div');wrap.id='swClosedPop';
+  wrap.dataset.mode=continuous?'continuous':'timed';
   wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','Shop bandh hai');
   wrap.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,5,5,.55);font-family:Archivo,system-ui,sans-serif';
   var line=emergency?'Aaj emergency ki wajah se bandh hai':'Abhi shop bandh hai, 6 PM ko order chalu honge';
@@ -1248,21 +1270,31 @@ function swClosedPopup(emergency){
     +'<div style="font-size:24px;font-weight:900;color:#fbbf24;margin:6px 0">Buy 2 Shawarma, 1 FREE</div>'
     +'<div style="font-size:15px;font-weight:700">Happy Hours 6–9 PM</div>'
     +'<div style="margin-top:14px;background:rgba(0,0,0,.28);border-radius:10px;padding:10px;font-size:16px;font-weight:800">🌙 '+line+'</div>'
-    +'<div id="swClosedPopCd" style="margin-top:12px;font-size:13px;font-weight:600;opacity:.85">This pop up will go after 15 seconds</div>'
+    +'<div id="swClosedPopCd" style="margin-top:12px;font-size:13px;font-weight:600;opacity:.85">'
+    +(continuous?'Shop khulne par hi order hoga — abhi order bandh hai':'This pop up will go after 15 seconds')
+    +'</div>'
     +'</div>';
   document.body.appendChild(wrap);
-  var left=15,cdEl=wrap.querySelector('#swClosedPopCd');
-  var tick=setInterval(function(){left--;if(left<=0){close();return;}cdEl.textContent='This pop up will go after '+left+' seconds';},1000);
-  var timer=setTimeout(function(){close();},15000);
-  function close(){clearTimeout(timer);clearInterval(tick);wrap.remove();}
+  var timer=null,tick=null;
+  if(!continuous){
+    /* 15-second countdown sirf homepage popup ke liye hai. */
+    var left=15,cdEl=wrap.querySelector('#swClosedPopCd');
+    tick=setInterval(function(){left--;if(left<=0){close();return;}cdEl.textContent='This pop up will go after '+left+' seconds';},1000);
+    timer=setTimeout(function(){close();},15000);
+  }
+  function close(){if(timer)clearTimeout(timer);if(tick)clearInterval(tick);wrap.remove();}
+  wrap.__swClose=close;
+  /* ✕ se popup band ho sakta hai, lekin shop bandh rehne tak order
+     button disabled hi rahega (renderCart + checkout guard). */
   wrap.querySelector('#swClosedPopX').addEventListener('click',close);
-  wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
+  if(!continuous)wrap.addEventListener('click',function(e){if(e.target===wrap)close();});
 }
 fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(function(r){return r.json();}).then(function(d){
   if(!d.ok)return;window.__swStore=d;
   var banner=document.getElementById('swStoreBanner');
-  if(d.emergency_closed){window.__swClosedState={emergency:true};banner.textContent='🚨 Aaj emergency ki wajah se shop bandh hai';banner.style.display='block';swClosedPopup(true);}
-  else if(!d.shop_open||d.advance_mode){window.__swClosedState={emergency:false};banner.textContent='🌙 Shop abhi band hai — Advance order le rahe hain, shop 6 PM khulegi';banner.style.display='block';swClosedPopup(false);}
+  var _cartOpen=document.getElementById('drawer').classList.contains('show');
+  if(d.emergency_closed){window.__swClosedState={emergency:true};banner.textContent='🚨 Aaj emergency ki wajah se shop bandh hai';banner.style.display='block';swClosedPopup(true,_cartOpen);}
+  else if(!d.shop_open||d.advance_mode){window.__swClosedState={emergency:false};banner.textContent='🌙 Shop abhi band hai — 6 PM ko order chalu honge';banner.style.display='block';swClosedPopup(false,_cartOpen);}
   else if(d.happy_hour){banner.textContent='🔥 '+d.happy_hour_note;banner.style.background='#0d7a3e';banner.style.display='block';}
   (d.sold_out_items||[]).forEach(function(name){
     document.querySelectorAll('.fm-card').forEach(function(card){
@@ -1271,7 +1303,7 @@ fetch('https://shawarma-way-login.shawarmaway.workers.dev/store/status').then(fu
         var btn=card.querySelector('.fm-add,.addbtn,button');if(btn){btn.disabled=true;btn.textContent='Sold Out';}
       }});});
   renderCoForm();renderCart();
-}).catch(function(){var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();if(istH<18){window.__swClosedState={emergency:false};swClosedPopup(false);}});
+}).catch(function(){var istH=new Date(Date.now()+5.5*3600*1000).getUTCHours();if(istH<18){window.__swClosedState={emergency:false};swClosedPopup(false,document.getElementById('drawer').classList.contains('show'));renderCart();}});
 window.__swReorder=function(items){
   (items||[]).forEach(function(it){addToCart(it.name,it.price,it.qty,null,it.opt);});
   openDrawer(true);
