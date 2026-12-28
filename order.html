@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><!-- sw-version: 2026-12-28-direct-price-v4 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><!-- sw-version: 2026-12-28-direct-price-delivery25-v5 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Order Track Karo | Shawarma Way</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
 <style>body{font-family:Archivo,system-ui,sans-serif;background:#fff8ec;color:#2b1608;margin:0;padding:24px 16px}
@@ -61,7 +61,7 @@ function load(){
   var items=Array.isArray(o.items)?o.items:[];
   var h=paidItems(items).map(function(x){return '<div class="row"><span>'+esc(x.it.qty)+'x '+esc(x.it.name)+' ('+esc(x.it.opt)+')'+esc(x.note)+'</span><span>₹'+esc(x.amt)+'</span></div>';}).join('');
   h+='<div class="row"><span>Subtotal</span><span>₹'+esc((o.subtotal||0)-(o.discount||0))+'</span></div>';
-  h+='<div class="row"><span>Delivery fee</span><span>'+(o.delivery_fee?'₹'+esc(o.delivery_fee):'FREE')+'</span></div>';
+  h+='<div class="row"><span>Delivery fee</span><span>'+(o.delivery_fee?'₹'+esc(o.delivery_fee):'₹0')+'</span></div>';
   h+='<div class="row" style="font-size:20px;font-weight:900"><span>Total</span><span>₹'+esc(o.total)+'</span></div>';
   var pmLabel=window.__swRazorpay?window.__swRazorpay.paymentLabel(o.payment_method):(o.payment_method||'');
   if(o.is_advance)h+='<div style="font-weight:900;background:#fff3d6;border-radius:10px;padding:10px;margin:8px 0">🌙 Advance order hai — hamari team shop khulte hi (6 PM) confirm karegi.</div>';
