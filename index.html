@@ -469,6 +469,11 @@ html,body{overflow-x:hidden}
 section[id],.catsec,[id^="cat-"]{scroll-margin-top:96px}
 .pd-bar,.detail-bar{width:100%;box-sizing:border-box}
 .pd-label,.detail-label{text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8)}
+/* checkout drawer guard 2026-12-31: no overlay above drawer, fits mobile */
+.drawer{z-index:200!important;max-width:100vw;overflow-x:hidden}
+.scrim{z-index:199!important}
+.drawer footer{background:#fff8ea;overflow-x:hidden}
+.drawer *{max-width:100%}
 /* P2 drawer single scroll */
 .drawer footer{max-height:78dvh!important;overflow-y:auto!important;flex:0 1 auto;-webkit-overflow-scrolling:touch}
 .cartlist{flex:1 1 auto;min-height:0}
