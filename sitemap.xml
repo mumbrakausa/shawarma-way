@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://shawarmaway.in/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://shawarmaway.in/images/og-home.jpg</image:loc></image:image></url>
 <url><loc>https://shawarmaway.in/offers.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://shawarmaway.in/images/og-offers.jpg</image:loc></image:image></url>
-<url><loc>https://shawarmaway.in/street-food-mumbra.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://shawarmaway.in/images/og-home.jpg</image:loc></image:image></url>
+
 <url><loc>https://shawarmaway.in/burger-recipe.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://shawarmaway.in/images/og-home.jpg</image:loc></image:image></url>
 <url><loc>https://shawarmaway.in/hi.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://shawarmaway.in/images/og-home.jpg</image:loc></image:image></url>
 <url><loc>https://shawarmaway.in/ur.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://shawarmaway.in/images/og-home.jpg</image:loc></image:image></url>
@@ -208,4 +208,14 @@
 <url><loc>https://shawarmaway.in/recipe-shrikhand.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://shawarmaway.in/recipe-amrakhand.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://shawarmaway.in/recipe-basundi.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-afghani-chicken.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-shami-kebab.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-chicken-momos.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-chilli-paneer-dry.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-hummus.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-chicken-pakoda.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-sheer-khurma.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-til-ladoo.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-masala-chai.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://shawarmaway.in/recipe-rabri.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
